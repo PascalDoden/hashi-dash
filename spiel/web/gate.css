@@ -1,0 +1,12 @@
+@font-face{font-family:Grandstander;font-weight:600;font-display:swap;src:url(gs600.woff2) format("woff2")}
+@font-face{font-family:Grandstander;font-weight:800;font-display:swap;src:url(gs800.woff2) format("woff2")}
+body.locked>:not(#hgate){visibility:hidden}
+#hgate,.gover{position:fixed;inset:0;z-index:40;overflow:auto;display:grid;place-items:safe center;padding:16px;background:linear-gradient(#2c1338,#5b2350 60%,#a8446a)}
+.gover{background:#1d0a27d9;z-index:30}#gstop{z-index:50}#hgate[hidden],.gover[hidden]{display:none}
+.gbox{width:min(430px,100%);display:grid;gap:14px;justify-items:stretch;background:#38143f;border-radius:24px;padding:20px;color:#fff3e2}.gbox img{justify-self:center;border-radius:24px}.gbox h1{text-align:center;font-size:44px}.gbox h2{font-size:28px}.gbox p{max-width:none}
+#gform,#gcode,#gload{display:grid;gap:10px}#gform input,.gover input{width:100%;font-size:18px}#gform>div:not(.gpw){display:grid;gap:10px}.gs{font-size:14px;color:#efcfd9}.gpw{display:flex;gap:8px}.gpw button{flex:none}
+#gtabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}#gtabs button{background:#4a1f52;color:#fff3e2;box-shadow:none}#gtabs [aria-selected=true]{background:#7ff0d2;color:#2c0d22}
+#gerr,#amsg{background:#ffd76b;color:#2c0d22;border-radius:12px;padding:8px 12px;font-weight:800}#gforgot{background:none;box-shadow:none;color:#ffc9dd;text-decoration:underline}#gload{text-align:center}
+#gcv{font-size:clamp(19px,5.6vw,27px);letter-spacing:.04em;text-align:center;background:#1d0a27;border:3px dashed #7ff0d2;border-radius:14px;padding:14px 6px;white-space:nowrap}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:14px;color:#efcfd9}details p{font-size:14px;color:#efcfd9}#adel{background:#5d1a2b;color:#ffe3e3;box-shadow:0 4px 0 #2c0d17}
+#goff,#gnew{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:45;background:#ffd76b;color:#2c0d22;border-radius:14px;padding:10px 14px;font-weight:800;max-width:calc(100% - 24px);text-align:center}#gnew button{margin:4px 0 0 8px}

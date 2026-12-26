@@ -1,0 +1,11 @@
+{
+  "owner": "Pascal",
+  "url": "https://pascaldoden.github.io/hashi-dash/",
+  "firebase": {
+    "apiKey": "AIzaSyAYfaUwG_GNJu_uj0cEZXurnlAnERxn-RI",
+    "authDomain": "hashi-dash.firebaseapp.com",
+    "databaseURL": "https://hashi-dash-default-rtdb.europe-west1.firebasedatabase.app",
+    "projectId": "hashi-dash",
+    "appId": "1:718240529572:web:264b13b3b2360c555e3a31"
+  }
+}

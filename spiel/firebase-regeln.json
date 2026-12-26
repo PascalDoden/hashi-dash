@@ -1,0 +1,80 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "names": {
+      "$n": {
+        ".write": "auth != null && ((!data.exists() && newData.val() === auth.uid && !root.child('docs/accounts/' + auth.uid).exists() && newData.parent().parent().child('docs/accounts/' + auth.uid + '/name').val().toLowerCase() === $n) || (data.val() === auth.uid && !newData.exists() && !newData.parent().parent().child('docs/accounts/' + auth.uid).exists()))"
+      }
+    },
+    "saves": {
+      "$u": {
+        ".read": "auth != null && auth.uid === $u",
+        ".write": "auth != null && auth.uid === $u && (!newData.exists() || newData.child('s').val() === root.child('sess/' + $u).val())",
+        ".validate": "newData.child('j').isString() && newData.child('j').val().length < 300000 && newData.child('v').isNumber()"
+      }
+    },
+    "sess": {
+      "$u": {
+        ".read": "auth != null && auth.uid === $u",
+        ".write": "auth != null && auth.uid === $u",
+        ".validate": "newData.isString() && newData.val().length < 40"
+      }
+    },
+    "rec": {
+      "$n": {
+        ".read": true,
+        ".write": "auth != null && root.child('names/' + $n).val() === auth.uid",
+        ".validate": "newData.child('c').isString() && newData.child('c').val().length < 600 && newData.child('s').val().length < 60 && newData.child('v').val().length < 60"
+      }
+    },
+    "docs": {
+      "accounts": {
+        ".read": "auth != null",
+        "$u": {
+          ".write": "auth != null && (((auth != null && auth.token.email === 'pascal@hashidash.example.com') && !newData.exists()) || (auth.uid === $u && ((!data.exists() && newData.exists()) || !newData.exists())))",
+          ".validate": "newData.child('name').isString() && newData.child('name').val().matches(/^[A-Za-zÄÖÜäöüß0-9_-]{3,12}$/) && newData.child('made').isNumber() && newData.parent().parent().parent().child('names/' + newData.child('name').val().toLowerCase()).val() === $u",
+          "$k": { ".validate": "$k === 'name' || $k === 'made'" }
+        }
+      },
+      "scores": {
+        ".read": "auth != null",
+        "$u": {
+          ".write": "auth != null && ((auth != null && auth.token.email === 'pascal@hashidash.example.com') || (auth.uid === $u && (!newData.exists() || ((!root.child('docs/bans/' + auth.uid).exists() || (root.child('docs/bans/' + auth.uid + '/until').val() > 0 && root.child('docs/bans/' + auth.uid + '/until').val() < now)) && root.child('docs/accounts/' + $u).exists()))))",
+          ".validate": "newData.child('j').isString() && newData.child('j').val().length < 2000"
+        }
+      },
+      "events": { ".read": "auth != null", ".write": "(auth != null && auth.token.email === 'pascal@hashidash.example.com')" },
+      "challenges": { ".read": "auth != null", ".write": "(auth != null && auth.token.email === 'pascal@hashidash.example.com')" },
+      "bans": { ".read": "auth != null", ".write": "(auth != null && auth.token.email === 'pascal@hashidash.example.com')" },
+      "passes": { ".read": "(auth != null && auth.token.email === 'pascal@hashidash.example.com')", ".write": "(auth != null && auth.token.email === 'pascal@hashidash.example.com')" },
+      "secret": { ".read": "(auth != null && auth.token.email === 'pascal@hashidash.example.com')", ".write": "(auth != null && auth.token.email === 'pascal@hashidash.example.com')" },
+      "codes": {
+        ".read": "(auth != null && auth.token.email === 'pascal@hashidash.example.com')",
+        "$h": {
+          ".read": "auth != null",
+          ".write": "(auth != null && auth.token.email === 'pascal@hashidash.example.com')",
+          "n": {
+            ".write": "auth != null && (!root.child('docs/bans/' + auth.uid).exists() || (root.child('docs/bans/' + auth.uid + '/until').val() > 0 && root.child('docs/bans/' + auth.uid + '/until').val() < now)) && data.exists() && newData.isNumber() && newData.val() === data.val() + 1 && data.parent().child('off').val() !== true && (data.parent().child('until').val() === 0 || now < data.parent().child('until').val()) && (data.parent().child('max').val() === 0 || newData.val() <= data.parent().child('max').val()) && newData.parent().child('who/' + auth.uid).val() === (data.parent().child('who/' + auth.uid).exists() ? data.parent().child('who/' + auth.uid).val() : 0) + 1"
+          },
+          "who": {
+            "$u": {
+              ".write": "auth != null && auth.uid === $u && (!root.child('docs/bans/' + auth.uid).exists() || (root.child('docs/bans/' + auth.uid + '/until').val() > 0 && root.child('docs/bans/' + auth.uid + '/until').val() < now)) && newData.isNumber() && newData.val() === (data.exists() ? data.val() : 0) + 1 && newData.val() <= data.parent().parent().child('per').val() && newData.parent().parent().child('n').val() === data.parent().parent().child('n').val() + 1"
+            }
+          }
+        }
+      }
+    },
+    "rooms": {
+      "$r": {
+        ".read": "auth != null",
+        "$u": {
+          "$c": {
+            ".write": "auth != null && auth.uid === $u && $r.length < 45 && $c.length < 20 && (!newData.exists() || (!root.child('docs/bans/' + auth.uid).exists() || (root.child('docs/bans/' + auth.uid + '/until').val() > 0 && root.child('docs/bans/' + auth.uid + '/until').val() < now)))",
+            "$k": { ".validate": "$k.length < 10 && newData.isString() && newData.val().length < 4200" }
+          }
+        }
+      }
+    }
+  }
+}

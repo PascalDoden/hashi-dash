@@ -1,0 +1,16 @@
+<div id="hgate"><div class="gbox"><img src="icon-192.png" width="96" height="96" alt=""><h1>Hashi Dash</h1>
+<div id="gload"><p id="gloadt" role="status">Lädt…</p><button id="gretry" hidden>Noch einmal versuchen</button></div>
+<div id="gtabs" role="tablist" hidden><button role="tab" data-g="in">Anmelden</button><button role="tab" data-g="up">Neuer Account</button></div><h2 id="gh" hidden>Passwort vergessen</h2>
+<form id="gform" hidden><label for="gn">Dein Name im Spiel</label><input id="gn" name="username" maxlength="12" autocomplete="username" autocapitalize="off" spellcheck="false"><p class="gs" id="gnh">3 bis 12 Zeichen. Alle sehen diesen Namen, und du kannst ihn später nicht ändern. Nimm nicht deinen echten vollen Namen.</p>
+<div id="grw"><label for="gr">Rettungscode</label><input id="gr" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EFGH-JKLM-NPQR"></div>
+<label for="gp" id="gpl">Passwort</label><div class="gpw"><input id="gp" name="password" type="password" maxlength="100"><button type="button" id="geye">Zeigen</button></div>
+<div id="g2w"><label for="g2">Passwort wiederholen</label><input id="g2" type="password" maxlength="100" autocomplete="new-password"></div>
+<p id="gerr" role="alert" hidden></p><button class="main" id="ggo">Anmelden</button><button type="button" id="gforgot">Passwort vergessen?</button>
+<details><summary>Was wird gespeichert?</summary><p>Dein Spielername, dein Passwort (geschützt bei Google Firebase, niemand im Spiel kann es sehen), dein Spielstand und deine Rekorde. Eine E-Mail-Adresse brauchen wir nicht. Private Nachrichten bleiben nur auf deinem Gerät und dem des Empfängers. Du kannst deinen Account jederzeit unter „Mein Account“ löschen.</p></details></form>
+<div id="gcode" hidden><h2>Dein Rettungscode</h2><p>Damit kommst du wieder rein, falls du dein Passwort vergisst. Schreib ihn auf oder mach einen Screenshot, du siehst ihn nur jetzt.</p><b id="gcv"></b><button id="gcopy">Kopieren</button><button class="main" id="gok">Gespeichert, weiter</button></div>
+</div></div>
+<div id="gstop" class="gover" role="alertdialog" aria-modal="true" hidden><div class="gbox"><h2>Pause</h2><p id="gstopt"></p><button class="main" id="gstopb"></button></div></div>
+<div id="acc2" class="gover" role="dialog" aria-modal="true" aria-labelledby="ah" hidden><div class="gbox"><div class="bar"><h2 id="ah">Mein Account</h2><button class="x" id="ax" aria-label="Schließen">X</button></div><p>Angemeldet als <b id="an"></b>. Dein Spielstand ist auf jedem Gerät gleich, auf dem du dich anmeldest.</p><p id="al" class="gs"></p><button class="main" id="aout">Abmelden</button>
+<label for="apw">Jetziges Passwort</label><input id="apw" type="password" maxlength="100" autocomplete="current-password"><label for="apn">Neues Passwort (mindestens 8 Zeichen)</label><input id="apn" type="password" maxlength="100" autocomplete="new-password"><button id="achg">Passwort ändern</button><button id="adel">Account löschen</button><p id="amsg" role="status" hidden></p></div></div>
+<div id="goff" role="status" hidden>Keine Verbindung. Gespeichert wird, sobald du wieder online bist.</div>
+<div id="gnew" role="status" hidden>Es gibt eine neue Version! <button id="gnewb">Neu laden</button><button id="gnewx">Später</button></div>
