@@ -1,0 +1,31 @@
+# Lädt docs/ bei jedem Update zu Firebase hoch (https://hashi-dash.web.app).
+# Braucht das Secret FIREBASE_SCHLUESSEL: Schlüssel eines Dienstkontos, das nur Firebase Hosting verwalten darf.
+name: Webseite zu Firebase
+on:
+  push:
+    branches: [main]
+    paths: ['docs/**', 'firebase.json', '.github/workflows/webseite.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: webseite
+jobs:
+  hochladen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Hochladen
+        env:
+          SCHLUESSEL: ${{ secrets.FIREBASE_SCHLUESSEL }}
+        run: |
+          if [ -z "$SCHLUESSEL" ]; then echo "::notice::Das Secret FIREBASE_SCHLUESSEL fehlt noch, nichts hochgeladen."; exit 0; fi
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/schluessel.json"
+          printf '%s' "$SCHLUESSEL" > "$GOOGLE_APPLICATION_CREDENTIALS"
+          trap 'rm -f "$GOOGLE_APPLICATION_CREDENTIALS"' EXIT
+          if ! jq -e '.type=="service_account" and .project_id=="hashi-dash"' "$GOOGLE_APPLICATION_CREDENTIALS" >/dev/null 2>&1; then echo "::error::Der Schlüssel ist nicht vollständig oder gehört zu einem anderen Projekt."; exit 1; fi
+          unset SCHLUESSEL
+          npx -y firebase-tools@13.35.1 deploy --only hosting --project hashi-dash --non-interactive
