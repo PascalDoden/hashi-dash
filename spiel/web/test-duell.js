@@ -3,8 +3,8 @@ const DB=async p=>(await fetch('http://127.0.0.1:9000/'+p+'.json?ns=demo-hashi-d
 const dev=async(n,vp={width:1100,height:760})=>{const c=await b.newContext({viewport:vp}),p=await c.newPage();p.setDefaultTimeout(12000);p.on('pageerror',e=>T('Fehler '+n,0,e.message));p.on('console',m=>/error|warning/.test(m.type())&&!/PERMISSION|ERR_INTERNET|400|unload|GPU|WebSocket|frame-ancestors|Account auth/.test(m.text())&&T('Konsole '+n,0,m.text().slice(0,300)));await p.goto(U);await p.waitForSelector('#gform:not([hidden])');await p.click('[data-g=up]');await p.fill('#gn',n);await p.fill('#gp','laterne88');await p.fill('#g2','laterne88');await p.click('#ggo');await p.click('#gok');await ready(p);return p};
 const ready=p=>p.waitForFunction(()=>!document.body.classList.contains('locked')&&!!self.__t,null,{timeout:15000});
 const coins=(p,n)=>p.evaluate(n=>{if(n!=null)__t.save.coins=n;return __t.save.coins},n);
-// Lauf mit fester Punktzahl beenden
-const run=async(p,s)=>{await p.waitForFunction(()=>__t.mode==='play'&&__t.DU&&__t.DU.run!=null&&!__t.P[0].tst,null,{timeout:20000});await p.evaluate(s=>{for(let i=0;i<450;i++)__t.sim(1/120);__t.L.roofs.length=0;__t.L.obs.length=0;__t.L.roofs.push({x:9e6,w:9,y:410,n:0});const q=__t.P[0];q.tst=1;q.alive=true;q.x=s*12+1;q.bonus=0;q.sp=0;q.y=900;q.vy=50},s)};
+// Lauf nach s Metern beenden. Wer weniger weit kommt, bekommt mehr Punkte: zählen dürfen nur die Meter
+const run=async(p,s)=>{await p.waitForFunction(()=>__t.mode==='play'&&__t.DU&&__t.DU.run!=null&&!__t.P[0].tst,null,{timeout:20000});await p.evaluate(s=>{for(let i=0;i<450;i++)__t.sim(1/120);__t.L.roofs.length=0;__t.L.obs.length=0;__t.L.roofs.push({x:9e6,w:9,y:410,n:0});const q=__t.P[0];q.tst=1;q.alive=true;q.x=s*12+1;q.bonus=(1000-s)*20;q.sp=0;q.y=900;q.vy=50},s)};
 const ask=async(A,B,n,bet,l=1)=>{if(!await A.isVisible('#vduel'))await A.click('#navdu');await A.click(`#dul .fr:has-text("${await B.evaluate(()=>__t.save.nick)}") [data-dg]`);await A.fill('#dub',String(bet));await A.click(`[data-dl="${l}"]`);await A.click('[data-du=send]');await B.waitForSelector('#dui:not([hidden])')};
 const over=p=>p.waitForFunction(()=>__t.DU?.end,null,{timeout:20000}),end=p=>p.evaluate(()=>[__t.DU.end.v,__t.DU.end.why,__t.save.coins,__t.save.duel]);
 const A=await dev('Anna'+tag,{width:390,height:800}),B=await dev('Bodo'+tag);await coins(A,600);await coins(B,300);await w(1200);
@@ -44,5 +44,5 @@ const T4=async()=>{
  // Verbindung kurz weg während des Laufs
  await A.waitForFunction(()=>__t.mode==='play');await B.context().setOffline(true);await run(B,900);await run(A,100);await w(4000);await B.context().setOffline(false);await w(3000);T('Runde kommt nach',await A.evaluate(()=>__t.DU.ot.r[0])===900,await A.evaluate(()=>JSON.stringify(__t.DU.ot)));
  await Promise.all([run(A,100),run(B,300)]);await over(A);await over(B);T('Ende',(await end(B))[0]===1&&await coins(A)+await coins(B)===900,[await end(A),await end(B)])};
-try{await({a:T1,b:T2,c:T3,d:T4})[tag]()}catch(e){T('Abbruch',0,e.message.slice(0,400));await A.screenshot({path:o+'xa'+tag+'.png'}).catch(()=>{});await B.screenshot({path:o+'xb'+tag+'.png'}).catch(()=>{})}
+try{await({a:T1,b:T2,c:T3,d:T4})[tag]()}catch(e){T('Abbruch',0,e.message.slice(0,2600));await A.screenshot({path:o+'xa'+tag+'.png'}).catch(()=>{});await B.screenshot({path:o+'xb'+tag+'.png'}).catch(()=>{})}
 console.log(tag,ok+' ok',bad+' falsch');await b.close()})();

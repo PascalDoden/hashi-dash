@@ -395,15 +395,20 @@ const baseV=x=>{const[a,b,c]=by(SPD);return a+Math.min(b,Math.max(0,x)/c)+by([11
 const JUMP=760,JUMP2=650,GRAV=2000,WING=1.5,WUP=620,WFALL=120;
 let L;
 /* Hindernisse: Name, Häufigkeit, ab welchem Dach */
-const KIT=[['fass',2.4,0],['tuch',2.5,0],['glas',.9,1],['spitz',2.4,1],['rabe',2.3,2],['hoch',2.2,2],['feuer',2.4,3],['ballen',2.4,3],['reihe',2.2,4],['pendel',2.5,5],['trommel',.8,1],['funken',.15,0]];
+const KIT=[['fass',2.4,0],['tuch',2.5,0],['glas',.9,1],['spitz',2.4,1],['rabe',2.3,2],['hoch',2.2,2],['feuer',2.4,3],['ballen',2.4,3],['reihe',2.2,4],['pendel',2.5,5],['hammer',2.3,2],['drachen',2.3,3],['dampf',2.2,4],['trommel',.8,1],['funken',.15,0]];
 const roll=o=>Math.sin(time*by([1.7,2,2.4])*(o.q||1)+o.ph),swing=o=>.42*Math.sin(time*by([2.2,2.6,3.1])*(o.q||1)+o.ph),flare=o=>Math.max(0,Math.sin(time*by([2.4,2.8,3.3])*(o.q||1)+o.ph));
+/* Mochi-Hammer: 1 oben, 0 unten, mit kurzer Pause an beiden Enden. Papierdrachen: zieht seine Schleife. Dampfrohr: 0 aus bis 1 voller Strahl */
+const lift=o=>Math.max(0,Math.min(1,.5+.75*Math.sin(time*by([2,2.3,2.7])*(o.q||1)+o.ph))),kite=o=>time*by([1.7,2,2.4])*(o.q||1)+o.ph,zisch=o=>Math.sin(time*by([1.8,2.1,2.5])*(o.q||1)+o.ph),steam=o=>Math.max(0,Math.min(1,(zisch(o)-.1)*4));
 /* In der harten Zone kommen die gemeinen Hindernisse öfter, die gemütlichen seltener */
-const MEAN={hoch:1.8,rabe:1.1,reihe:1.7,feuer:1.6,ballen:1.7,pendel:1.7,spitz:1.2,fass:.7,tuch:.9,glas:.5,trommel:.5,funken:.3};
+const MEAN={hoch:1.8,rabe:1.1,reihe:1.7,feuer:1.6,ballen:1.7,pendel:1.7,hammer:1.6,drachen:1.5,dampf:1.5,spitz:1.2,fass:.7,tuch:.9,glas:.5,trommel:.5,funken:.3};
 /* Trefferfläche, manche Hindernisse bewegen sich */
 function box(o){if(o.t==='rabe')return{x:o.x,y:o.y+Math.sin(time*3+o.x)*6,w:o.w,h:o.h};
  if(o.t==='feuer'){const h=38+72*flare(o);return{x:o.x,y:o.y-h,w:o.w,h}}
  if(o.t==='pendel'){const a=swing(o);return{x:o.x+Math.sin(a)*170-19,y:o.y-224+Math.cos(a)*170,w:38,h:38}}
  if(o.t==='ballen')return{x:o.x+roll(o)*62-19,y:o.y-38,w:38,h:38};
+ if(o.t==='hammer')return{x:o.x-28,y:o.y-46-lift(o)*108,w:56,h:44};
+ if(o.t==='drachen'){const a=kite(o);return{x:o.x+Math.cos(a)*34-22,y:o.y-108+Math.sin(a)*56,w:44,h:42}}
+ if(o.t==='dampf'){const h=steam(o)*104;return h<12?{x:o.x-17,y:o.y+99,w:34,h:0}:{x:o.x-17,y:o.y-h,w:34,h}}
  return o}
 /* Bröckeldächer sacken ab, kurz nachdem jemand darauf gelandet ist */
 function crumble(d){for(const r of L.roofs)if(r.t>0){r.t+=d;const z=by([.5,.44,.36])*(1-.25*(r.q||0));if(r.t>z)r.y+=(r.t-z)*420*d}}
@@ -430,10 +435,13 @@ function grow(to){const r=L.r;for(let guard=0;guard<400;guard++){
   if(k==='feuer')L.obs.push({t:'feuer',x:p,y,w:34,h:0,q:1+.6*dp,ph:r()*6});
   if(k==='ballen')L.obs.push({t:'ballen',x:p+35,y,w:0,h:0,q:1+.6*dp,ph:r()*6});
   if(k==='pendel')L.obs.push({t:'pendel',x:p+40,y,w:0,h:0,q:1+.6*dp,ph:r()*6});
+  if(k==='hammer')L.obs.push({t:'hammer',x:p+28,y,w:0,h:0,q:1+.5*dp,ph:r()*6});
+  if(k==='drachen')L.obs.push({t:'drachen',x:p+40,y,w:0,h:0,q:1+.5*dp,ph:r()*6});
+  if(k==='dampf')L.obs.push({t:'dampf',x:p+17,y,w:0,h:0,q:1+.4*dp,ph:r()*6});
   if(k==='glas'){const n=1+Math.floor(r()*3);for(let j=0;j<n;j++)L.obs.push({t:'glas',x:p+j*70,y:y-190,w:12,h:190,c:Math.floor(r()*3)});for(let j=0;j<3;j++)L.sparks.push({x:p+30+j*45,y:y-28})}
   if(k==='trommel'){L.drums.push({x:p,y,w:58});const px=p+v*.55,pw=v*(1+r());L.pe=px+pw;L.plats.push({x:px,w:pw,y:y-215});for(let s=px+30;s<px+pw;s+=46)L.sparks.push({x:s,y:y-250})}
   if(k==='funken')for(let j=0;j<4;j++)L.sparks.push({x:p+j*40,y:y-28});
-  p+=v*(by([.92-.12*hard+r()*(.3-.17*hard),.86-.13*hard+r()*(.26-.15*hard),.8-.14*hard+r()*(.2-.12*hard)])-by([.29,.25,.2])*dp)+(k==='trommel'?v*.3:k==='glas'?100:k==='ballen'?45:0)}
+  p+=v*(by([.92-.12*hard+r()*(.3-.17*hard),.86-.13*hard+r()*(.26-.15*hard),.8-.14*hard+r()*(.2-.12*hard)])-by([.29,.25,.2])*dp)+(k==='trommel'?v*.3:k==='glas'?100:k==='ballen'||k==='drachen'?45:0)}
 }}
 /* ---------- Spieler ---------- */
 let P=[],peersNow=[],mode='menu',time=0,count=0,camX=0,paused=false,round=0,fx=[],endT=0;
@@ -453,7 +461,7 @@ function press(p,k){if(k==='up')p.buf=.12;
  if(k==='bell'&&p.bellN>0&&p.bell<=0){use('b');p.bellN--;p.bell=4;sfx('bell')}
  /* Flügelschlag: ein Schub nach oben, danach segelt man. Der Doppelsprung bleibt dabei erhalten */
  if(k==='wing'&&p.wingN>0&&p.wing<WING-.35){use('l');p.wingN--;p.wing=WING;p.dash=0;if(p.ground||p.coy>0)p.jumps=1;p.vy=-WUP;p.coy=0;p.ground=false;p.launch=false;sfx('wing');for(let i=0;i<9;i++)fx.push({x:p.x-8,y:p.y-30,c:i%3?'#fff':'#ffe9a8',l:.9,vx:(Math.random()-.7)*220,vy:-Math.random()*120+40})}}
-const WHY={fass:'In die Regentonne geplumpst',tuch:'Im nassen Tuch hängen geblieben',rabe:'Vom Raben ausgepustet',spitz:'In die Bambusspitzen getreten',feuer:'Am Feuerkorb verbrannt',ballen:'Vom Strohballen überrollt',pendel:'Von der Pendelglocke erwischt'};
+const WHY={fass:'In die Regentonne geplumpst',tuch:'Im nassen Tuch hängen geblieben',rabe:'Vom Raben ausgepustet',spitz:'In die Bambusspitzen getreten',feuer:'Am Feuerkorb verbrannt',ballen:'Vom Strohballen überrollt',pendel:'Von der Pendelglocke erwischt',hammer:'Vom Mochi-Hammer geplättet',drachen:'Im Papierdrachen verheddert',dampf:'Vom heißen Dampf erwischt'};
 const GLASS=['#a5e3ff','#ffc9dd','#b8f5d8'];
 function shatter(o,p){for(let i=0;i<30;i++)fx.push({x:o.x+6,y:o.y+Math.random()*o.h,c:i%4?GLASS[o.c]:'#fff',l:.9,vx:p.vx*(.5+Math.random()*.8),vy:-Math.random()*240+40,z:5+Math.random()*9,a:Math.random()*6})}
 function die(p,why){if(!p.alive)return;p.alive=false;p.why=why;puff(p.x,p.y-25,p.c,26);if(!p.bot)sfx('out')}
@@ -492,7 +500,7 @@ function bot(p){const v=p.vx||330;p.k.up=true;p.k.down=false;
  if(p.ground&&roof&&p.y===roof.y&&roof.x+roof.w-p.x<v*.05)p.buf=.05;
  if(p.ground&&!roof&&!L.plats.some(r=>p.x>r.x&&p.x<r.x+r.w-v*.05))p.buf=.05;
  for(const o of L.obs){if(o.gone||o.t==='glas')continue;const q=box(o),dx=q.x-p.x;if(dx<-q.w-14||dx>v*.35)continue;
-  if(o.t==='tuch'||o.t==='rabe'){if(dx<v*.13&&p.y>q.y)p.k.down=true}
+  if(o.t==='tuch'||o.t==='rabe'||(o.t==='hammer'||o.t==='drachen')&&o.y-q.y-q.h>30){if(dx<v*.13&&p.y>q.y)p.k.down=true}
   else if(p.ground&&dx>0&&dx<v*(q.h>50?.26:.2))p.buf=.05}
  if(!p.ground&&p.jumps<2&&p.vy>330){const next=L.roofs.find(r=>r.x+r.w>p.x+10);if(next&&p.x<next.x-8){const h=Math.max(0,next.y-p.y),t=(-p.vy+Math.sqrt(p.vy*p.vy+2*GRAV*h))/GRAV;if(p.x+v*t<next.x+10||p.y>next.y-24)p.buf=.05}}}
 /* ---------- Ablauf ---------- */
@@ -508,13 +516,13 @@ function menu(){mode='menu';paused=false;scene();$('menu').hidden=false;$('over'
 let overAt=0;
 function finish(){mode='over';$('oev').textContent=$('och').textContent='';$('oevb').hidden=$('ochb').hidden=true;$('touch').className='';$('sound').className='';$('over').hidden=false;const me=P[0];
  if(kind==='solo'||kind==='net'){const lv=level(save.xp);const gain=earn(me);evEarn(me);chEarn(me);save.sparks+=gain;save.coins+=gain;save.runs++;save.dist+=Math.max(0,Math.floor(me.x/12));save.mc=Math.max(save.mc,me.mc);save.xp+=score(me);const mt=mOf(me);save.top=[...save.top,[mt,lvl]].sort((a,b)=>b[0]-a[0]).slice(0,5);const nl=level(save.xp);$('olv').textContent=nl>lv?'Aufgestiegen: Du bist jetzt Stufe '+nl+'!':'';const rec=mt>save.hs[lvl];if(rec)save.hs[lvl]=mt;save.best=Math.max(...save.hs);wkRoll();const wrec=mt>save.wk.m[lvl];if(wrec)save.wk.m[lvl]=mt;store();
-  $('ot').textContent=rec?'Neuer Rekord auf '+LV[lvl]+'!':wrec?'Dein bester Lauf der Woche!':'Flamme aus';$('os').textContent=me.why+'. '+tsd(mt)+' m weit, '+tsd(score(me))+' Punkte. '+me.sp+' Funken gesammelt, auf '+LV[lvl]+' zählen sie '+mulT(lvl)+(RUNEV?.x>1?', mit Event-Bonus doppelt':'')+': '+gain+' Funken für dich. Übrig: '+(+save.w||0)+'x Windstoß, '+(+save.b||0)+'x Glasglocke, '+(+save.l||0)+'x Flügelschlag.'}
- else{const s=[...P].sort((a,b)=>score(b)-score(a));$('ot').textContent=s[0].name+' gewinnt!';$('os').textContent=$('olv').textContent=''}
- $('again').firstChild.textContent=kind==='net'?'Neues Rennen für alle':'Nochmal';overAt=performance.now();ranks();if(DU)duFin(score(me))}
+  $('ot').textContent=rec?'Neuer Rekord auf '+LV[lvl]+'!':wrec?'Dein bester Lauf der Woche!':'Flamme aus';$('os').textContent=me.why+'. '+tsd(mt)+' m weit'+(kind==='net'?'':', '+tsd(score(me))+' Punkte')+'. '+me.sp+' Funken gesammelt, auf '+LV[lvl]+' zählen sie '+mulT(lvl)+(RUNEV?.x>1?', mit Event-Bonus doppelt':'')+': '+gain+' Funken für dich. Übrig: '+(+save.w||0)+'x Windstoß, '+(+save.b||0)+'x Glasglocke, '+(+save.l||0)+'x Flügelschlag.'}
+ else{const s=[...P].sort((a,b)=>mOf(b)-mOf(a));$('ot').textContent=mOf(s[0])===mOf(s[1])?'Gleich weit!':s[0].name+' gewinnt!';$('os').textContent=$('olv').textContent=''}
+ $('again').firstChild.textContent=kind==='net'?'Neues Rennen für alle':'Nochmal';overAt=performance.now();if(kind==='net')send(false);ranks();if(DU)duFin(DU.d.m?mOf(me):score(me))}
 function ranks(){const ol=$('ol');ol.textContent='';let l=[];
  if(kind==='net')l=others().filter(o=>o.r===round).map(o=>[o.n+(o.a?' (läuft noch)':''),o.s]);
- if(kind!=='solo')l.push(...P.map(p=>[p.name,score(p)]));
- l.sort((a,b)=>b[1]-a[1]).forEach(([n,s])=>{const li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('span');a.textContent=n;b.textContent=s;li.append(a,b);ol.append(li)})}
+ if(kind!=='solo')l.push(...P.map(p=>[p.name,mOf(p)]));
+ l.sort((a,b)=>b[1]-a[1]).forEach(([n,s])=>{const li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('span');a.textContent=n;b.textContent=tsd(s)+' m';li.append(a,b);ol.append(li)})}
 let view='start';
 
 let slot='h',ask=false,flt='all',all=false;
@@ -889,7 +897,7 @@ function banCheck(){const b=!!uid0&&!owner&&isBan(uid0);if(b){const u=bans[uid0]
  if(b===banned)return;banned=b;$('vban').hidden=!b;if(b){cBack=false;view='start';$('vacc').hidden=true;askLv(null);menu();if(R)$('leave').click();$('menu').inert=true}else $('menu').inert=false}
 const place=()=>DU&&!DU.end?'duell':mode==='play'?'lauf':mode==='chill'||cBack&&view!=='trade'?'garten':mode==='menu'&&view==='trade'?'markt':mode==='menu'&&view==='slots'?'slots':'menu';
 /* Eigener Stand für die Lobby: Name, Ort und Freunde */
-function lobbySync(){banCheck();if(!room?.presence||banned)return;const v={acc:save.acc&&(accReady||!db)?save.acc.n:null,at:place(),b:save.p,hm:scMine(),...wkMine(),pf:pfMine(),fr:[...save.fr].sort((a,b)=>!!a.ok-!!b.ok).map(f=>f.id).slice(0,40),...(WEB?{du:duOut&&!duOut.no?{i:duOut.i,t:duOut.t,b:duOut.b,l:duOut.l}:null,dn:duNo}:{})};while(JSON.stringify(v).length>2600)v.fr.pop();
+function lobbySync(){banCheck();if(!room?.presence||banned)return;const v={acc:save.acc&&(accReady||!db)?save.acc.n:null,at:place(),b:save.p,hm:scMine(),...wkMine(),pf:pfMine(),fr:[...save.fr].sort((a,b)=>!!a.ok-!!b.ok).map(f=>f.id).slice(0,40),...(WEB?{dm:duOut&&!duOut.no?{i:duOut.i,t:duOut.t,b:duOut.b,l:duOut.l}:null,dn:duNo}:{})};while(JSON.stringify(v).length>2600)v.fr.pop();
  scSelf();const k=JSON.stringify(v);if(k!==lKey){lKey=k;room.presence(v)?.catch?.(()=>{lKey=''})}}
 setInterval(lobbySync,700);
 /* Liegt der Tab im Hintergrund, meldet sich die Lobby nicht von selbst. So speichert der Mod trotzdem weiter */
@@ -1075,7 +1083,7 @@ $('dmform').onsubmit=e=>{e.preventDefault();const id=dmId,t=plainT($('dmin').val
 /* ---------- Online ---------- */
 let room=null,R=null,code='',netT=0,off=null;const net=t=>$('net').textContent=t;
 const num=(v,a,b)=>typeof v==='number'&&isFinite(v)?Math.max(a,Math.min(b,v)):0;
-const others=()=>peersNow.filter(okP).map(p=>{const q=p.presence||{};return{id:p.peer,n:nameP(p),c:SKINS[num(q.c,0,4)|0][0],x:num(q.x,-1e3,1e7),y:num(q.y,-1e3,2e3),f:num(q.f,0,1)|0,hat:num(q.h,0,HATS.length-1)|0,o:Object.fromEntries(PARTS.map((k,i)=>[k,num(Array.isArray(q.o)?q.o[i]:0,0,RAR[k].length-1)|0])),h:q.d?28:52,wing:q.g===1?1:0,s:num(q.s,0,1e7)|0,a:!!q.a,r:num(q.r,0,1e6)|0}});
+const others=()=>peersNow.filter(okP).map(p=>{const q=p.presence||{};return{id:p.peer,n:nameP(p),c:SKINS[num(q.c,0,4)|0][0],x:num(q.x,-1e3,1e7),y:num(q.y,-1e3,2e3),f:num(q.f,0,1)|0,hat:num(q.h,0,HATS.length-1)|0,o:Object.fromEntries(PARTS.map((k,i)=>[k,num(Array.isArray(q.o)?q.o[i]:0,0,RAR[k].length-1)|0])),h:q.d?28:52,wing:q.g===1?1:0,s:mOf({x:num(q.x,0,1e7)}),a:!!q.a,r:num(q.r,0,1e6)|0}});
 const ghosts={};
 $('join').onclick=async()=>{if(!save.acc)return openAcc(()=>$('join').click());const c=$('code').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');if(!c)return net('Denk dir einen Raumcode aus, zum Beispiel dach42.');
  $('join').disabled=true;net('Verbinde…');
@@ -1094,7 +1102,7 @@ function goNet(){begin('net',hash(code+':'+round),round%3);send(true)}
 /* Die Schwierigkeit steckt in der Rundennummer (Rest durch 3), so haben alle dieselbe Strecke */
 function startNet(l){if(!R)return menu();round=(Math.floor(Math.max(round,...others().map(p=>p.r))/3)+1)*3+l;goNet()}
 $('start').onclick=()=>askLv(startNet);
-function send(a){const p=P[0];R?.presence({n:nameOf(save.nick),c:save.skin,f:save.f,h:save.h,o:PARTS.map(k=>save[k]),x:Math.round(p.x),y:Math.round(p.y),d:p.h<40,g:p.wing>0?1:0,s:score(p),a,r:round})?.catch?.(()=>{})}
+function send(a){const p=P[0];R?.presence({n:nameOf(save.nick),c:save.skin,f:save.f,h:save.h,o:PARTS.map(k=>save[k]),x:Math.floor(p.x),y:Math.round(p.y),d:p.h<40,g:p.wing>0?1:0,s:mOf(p),a,r:round})?.catch?.(()=>{})}
 /* ---------- Gutscheine und Mod-Bereich ----------
    codes/<Prüfsumme>: für alle lesbar, nur der Besitzer schreibt. Der Klartext steht nur in secret/, das sieht nur der Besitzer.
    who zählt bei Codes mit Gesamtlimit, wer wie oft eingelöst hat. Nur die Seite des Besitzers trägt dort ein. */
@@ -1499,6 +1507,17 @@ function world(){
   if(o.t==='ballen'){const q=box(o);g.save();g.translate(q.x+19,q.y+19);g.rotate(roll(o)*62/19);g.beginPath();g.arc(0,0,20,0,TAU);fill('#e8b84f');g.strokeStyle='#8f5a22';g.lineWidth=2.5;g.stroke();g.lineWidth=2;g.beginPath();for(const w of[14,8.5,3.5]){g.moveTo(w,0);g.arc(0,0,w,0,5.2)}g.stroke();g.fillStyle='#fff0b8';for(let j=0;j<5;j++){g.save();g.rotate(j*1.26);g.fillRect(17,-1.5,7,3);g.restore()}g.restore()}
   if(o.t==='pendel'){const q=box(o),cx=q.x+19,cy=q.y+19;g.fillStyle='#37153f';g.fillRect(o.x-52,o.y-212,104,7);g.fillRect(o.x-52,o.y-212,6,212);g.fillRect(o.x+46,o.y-212,6,212);g.strokeStyle='#ffe3cf';g.lineWidth=3;g.beginPath();g.moveTo(o.x,o.y-205);g.lineTo(cx,cy-16);g.stroke();
    g.beginPath();g.moveTo(cx-19,cy+15);g.quadraticCurveTo(cx-15,cy-19,cx,cy-19);g.quadraticCurveTo(cx+15,cy-19,cx+19,cy+15);g.closePath();fill('#d99a3c');g.fillStyle='#8f5a22';g.fillRect(cx-20,cy+11,40,6);g.beginPath();g.arc(cx,cy+18,4,0,TAU);g.fill()}
+  if(o.t==='hammer'){const q=box(o),u=lift(o),x=o.x,y=q.y,e=(1-u)*9;g.fillStyle='#4a2433';g.fillRect(x-46,o.y-218,7,218);g.fillRect(x+39,o.y-218,7,218);g.fillStyle='#c23a56';g.fillRect(x-56,o.y-222,112,9);g.fillRect(x-48,o.y-206,96,5);
+   g.beginPath();g.ellipse(x,o.y-3,27+e,5,0,0,TAU);fill('#fff3e2');g.fillStyle='#c99a62';g.fillRect(x-5,o.y-213,10,y-o.y+215);g.fillStyle='#8f5a22';g.fillRect(x+2,o.y-213,3,y-o.y+215);
+   rr(q.x,y,56,44,7);fill('#e0b071');g.fillStyle='#8f5a22';g.fillRect(q.x+1,y+7,54,4);g.fillRect(q.x+1,y+29,54,4);g.fillStyle='#fff3e2';g.beginPath();g.ellipse(x,y+42,23,4,0,0,TAU);g.fill()}
+  if(o.t==='drachen'){const q=box(o),cx=q.x+22,cy=q.y+21,a=kite(o);g.strokeStyle='#fff3e2aa';g.lineWidth=1.5;g.beginPath();g.moveTo(cx,cy+18);g.quadraticCurveTo(o.x+30,(cy+o.y)/2+20,o.x+52,o.y-14);g.stroke();g.fillStyle='#4a2433';g.fillRect(o.x+50,o.y-18,5,18);
+   g.save();g.translate(cx,cy);g.rotate(Math.cos(a)*.22);g.strokeStyle='#ffd76b';g.lineWidth=3.5;for(const t of[-8,8]){g.beginPath();g.moveTo(t,16);g.quadraticCurveTo(t+Math.sin(time*7+t)*8,28,t+Math.cos(time*6+t)*7,40);g.stroke()}
+   g.beginPath();g.moveTo(0,-24);g.lineTo(25,-3);g.lineTo(0,22);g.lineTo(-25,-3);g.closePath();fill('#7a4fc4');g.beginPath();g.moveTo(0,-24);g.lineTo(25,-3);g.lineTo(0,-3);g.closePath();fill('#ff6b57');g.beginPath();g.moveTo(0,22);g.lineTo(-25,-3);g.lineTo(0,-3);g.closePath();fill('#ff6b57');g.strokeStyle='#2c0d22';g.lineWidth=2;g.beginPath();g.moveTo(0,-24);g.lineTo(25,-3);g.lineTo(0,22);g.lineTo(-25,-3);g.closePath();g.moveTo(0,-24);g.lineTo(0,22);g.moveTo(-25,-3);g.lineTo(25,-3);g.stroke();
+   for(const x of[-8,8]){g.beginPath();g.arc(x,-4,4.6,0,TAU);fill('#fff');g.beginPath();g.arc(x-1.4,-3.4,2,0,TAU);fill('#2c0d22')}g.restore()}
+  if(o.t==='dampf'){const u=steam(o),w=zisch(o),x=o.x;if(u*104>=12){const h=u*104;g.globalAlpha=.55;g.beginPath();g.moveTo(x-9,o.y-6);g.quadraticCurveTo(x-20,o.y-h*.6,x-17,o.y-h+8);g.quadraticCurveTo(x,o.y-h-8,x+17,o.y-h+8);g.quadraticCurveTo(x+20,o.y-h*.6,x+9,o.y-6);g.closePath();fill('#dff4ff');g.globalAlpha=.85;for(let j=0;j<6;j++){const k=(time*1.9+j/6)%1;g.beginPath();g.arc(x+Math.sin(j*2.4+time*5)*9,o.y-8-k*(h-14),6+k*7,0,TAU);fill(j%2?'#fff':'#bfe6f7')}g.globalAlpha=1}
+   /* Vorwarnung: erst zischt es nur leise */
+   else if(w>-.55&&Math.cos(time*by([1.8,2.1,2.5])*(o.q||1)+o.ph)>0){g.globalAlpha=.8;for(let j=0;j<3;j++){const k=(time*2.2+j/3)%1;g.beginPath();g.arc(x+(j-1)*6,o.y-8-k*20,2+k*3.5,0,TAU);fill('#fff')}g.globalAlpha=1}
+   rr(x-19,o.y-8,38,9,3);fill('#8a5a34');g.fillStyle='#2c0d22';for(const j of[-12,-4,4,12])g.fillRect(x+j-2,o.y-6,4,5);g.fillStyle='#e0995a';g.fillRect(x-19,o.y-8,38,2)}
   if(o.t==='rabe'){const y=o.y+Math.sin(time*3+o.x)*6+15,f=Math.sin(time*13)*17;g.fillStyle='#1d0a27';g.beginPath();g.ellipse(o.x+22,y,20,10,0,0,TAU);g.fill();g.beginPath();g.arc(o.x+6,y-5,9,0,TAU);g.fill();g.beginPath();g.moveTo(o.x+12,y-3);g.lineTo(o.x+34,y-f-4);g.lineTo(o.x+34,y);g.fill();g.beginPath();g.moveTo(o.x-2,y-7);g.lineTo(o.x-13,y-2);g.lineTo(o.x-1,y);fill('#ff6b57');g.fillStyle='#fff';g.fillRect(o.x+2,y-9,3,3)}}
  const me=P[0];for(const s of L.sparks){if(s.x<camX-20||s.x>camX+W+20||(P.length>1?P.some(p=>p.got.has(s)):me.got.has(s)))continue;const y=s.y+Math.sin(time*4+s.x)*3;if(RUNEV&&mode!=='menu'&&s.tk){evTok(RUNEV.t,s.x,y,1.25);continue}g.beginPath();g.arc(s.x,y,11,0,TAU);fill('#ffe3a855');g.beginPath();g.moveTo(s.x,y-9);g.quadraticCurveTo(s.x+9,y+2,s.x,y+7);g.quadraticCurveTo(s.x-9,y+2,s.x,y-9);fill('#fff0b8')}}
 /* Aussehen der Spurteilchen je Spur */
@@ -1661,12 +1680,12 @@ function draw(){g.setTransform(sc,0,0,sc,0,cv.height-H*sc);if(cv.height>H*sc+1){
  for(const p of P)if(p.alive){figure(p);if(P.length>1)txt(p.name,p.x,p.y-72,14,p.c,'center')}
  for(const f of fx){g.globalAlpha=Math.min(1,f.l*2);if(f.t)txt(f.t,f.x,f.y,20,f.c,'center');else if(f.k)bit(f);else if(f.z){g.save();g.translate(f.x,f.y);g.rotate(f.a+f.l*7);g.beginPath();g.moveTo(-f.z,f.z*.5);g.lineTo(f.z*.7,f.z*.6);g.lineTo(0,-f.z);g.closePath();fill(f.c);g.restore()}else{g.fillStyle=f.c;g.fillRect(f.x-3,f.y-3,6,6)}}g.globalAlpha=1;g.restore();
  if(mode==='menu')return;
- P.forEach((p,i)=>{const x=18+i*W/Math.max(1,P.length);const solo=kind==='solo'&&!DU&&P.length===1,big=solo?tsd(mOf(p))+' m':(P.length>1?p.name+'  ':'')+score(p);txt(big,x,38,P.length>1?20:30,p.alive?'#fff3e2':'#b58aa5');txt((DU?'':'Wind '+p.dashN+'   Glocke '+p.bellN+'   Flügel '+p.wingN+'   ')+'Funken '+earn(p),x,60,14,p.c);if(P.length===1)txt(solo?tsd(score(p))+' Punkte':tsd(mOf(p))+' m',x+Math.max(74,big.length*(solo?17:19)+16),38,18,p.x>=DEEP?'#ff8a70':'#ffe3cf');
+ P.forEach((p,i)=>{const x=18+i*W/Math.max(1,P.length);const solo=kind==='solo'&&!DU&&P.length===1,big=(P.length>1?p.name+'  ':'')+tsd(mOf(p))+' m';txt(big,x,38,P.length>1?20:30,p.alive?'#fff3e2':'#b58aa5');txt((DU?'':'Wind '+p.dashN+'   Glocke '+p.bellN+'   Flügel '+p.wingN+'   ')+'Funken '+earn(p),x,60,14,p.c);if(solo)txt(tsd(score(p))+' Punkte',x+Math.max(74,big.length*17+16),38,18,p.x>=DEEP?'#ff8a70':'#ffe3cf');
   if(p.combo>2){rr(x,70,120,8,4);fill('#2c133899');rr(x,70,120*Math.max(0,p.ct/1.6),8,4);fill('#ffc9dd');txt('Kombo '+p.combo,x+128,79,14,'#ffc9dd')}});
  if(RUNEV){evTok(RUNEV.t,32,112,1);txt(evAmt(P[0])+'',52,119,20,'#ffd76b')}
  if(RUNCH&&P.length===1){const v=chVal(RUNCH,P[0]),ok=v>=RUNCH.n;txt('Challenge: '+(ok?'geschafft!':tsd(v)+' von '+tsd(RUNCH.n)+(CHK[RUNCH.k].u||'')),18,RUNEV?146:112,14,ok?'#7ff0d2':'#ffd76b')}
  if(P.length===1&&W>700)txt('Tempo '+Math.round(P[0].vx/12)+' m/s',W-18,34,16,'#fff3e2','right');if(W>700)txt(LV[L.l],W-18,P.length===1?56:34,14,['#7ff0d2','#ffd76b','#ff6b57'][L.l],'right');
- if(DU&&mode==='play'){const[a,b]=duWins(DU.me,DU.ot),o=duLive();txt('Duell '+a+' : '+b,W/2,30,20,'#ffd76b','center');txt(DU.d.n+': '+(DU.ot.r[DU.run]!=null?tsd(DU.ot.r[DU.run])+' (fertig)':o&&o.r===round?tsd(num(o.s,0,2e5)|0):'startet'),W/2,50,14,'#ffc9dd','center')}
+ if(DU&&mode==='play'){const[a,b]=duWins(DU.me,DU.ot),o=duLive();txt('Duell '+a+' : '+b,W/2,30,20,'#ffd76b','center');txt(DU.d.n+': '+(DU.ot.r[DU.run]!=null?tsd(DU.ot.r[DU.run])+(DU.d.m?' m':'')+' (fertig)':o&&o.r===round?tsd(mOf({x:num(o.x,0,2e6)}))+' m':'startet'),W/2,50,14,'#ffc9dd','center')}
  if(deepT>0){deepT-=1/60;g.globalAlpha=Math.min(1,deepT*2);txt('5.000 m!',W/2,140,64,'#ff6b57','center');txt('Ab jetzt wird es richtig schwer',W/2,176,24,'#ffd76b','center');g.globalAlpha=1}
  if(count>0)txt(Math.ceil(count),W/2,190,110,'#ff6b57','center');else if(time<.8&&mode==='play')txt('Los!',W/2,150,80,'#7ff0d2','center');
  if(paused)txt('Pause: Klick oder Taste',W/2,H/2,40,'#fff3e2','center')}
@@ -1745,18 +1764,18 @@ addEventListener('keydown',e=>{if(!kCap||view!=='keys'||mode!=='menu')return;e.p
  const l=KEYS[kT][a],o=l.indexOf(c);if(o>=0&&o!==i)l.splice(o,1);l[Math.min(i,l.length)]=c;kCap=null;kSay('„'+kName(c)+'“ ist jetzt '+nm+'.'+from);kSave()},true);
 kHint();kTouch();
 /* ---------- Duell um Funken ----------
-   Einladung: Feld du in der Lobby {i Duell, t an wen, b Einsatz, l Schwierigkeit}, abgelehnt wird mit dn. Danach zählt nur noch
+   Einladung: Feld dm in der Lobby {i Duell, t an wen, b Einsatz, l Schwierigkeit}, abgelehnt wird mit dn. Danach zählt nur noch
    der Stand auf dem Server (WEB.duel), der auch bleibt, wenn jemand die Seite schließt. Jeder schreibt nur seinen eigenen Teil:
-   in dabei, c zurückgetreten, g bereit für Runde, p angefangene Runde, r Punkte je Runde, gu aufgegeben, cl „der andere ist weg“,
-   f 'w' = deshalb gewonnen, z abgerechnet. Der Einsatz liegt ab dem Beitritt in save.duel und wird genau einmal ausgezahlt.
+   in dabei, c zurückgetreten, g bereit für Runde, p angefangene Runde, r Meter je Runde, gu aufgegeben, cl „der andere ist weg“,
+   f 'w' = deshalb gewonnen, z abgerechnet. m in save.duel: zählt Meter (Duelle von vor der Umstellung zählen noch Punkte zu Ende). Der Einsatz liegt ab dem Beitritt in save.duel und wird genau einmal ausgezahlt.
    Damit beide immer zum selben Ergebnis kommen: erst den eigenen Teil schreiben, dann frisch vom Server lesen, dann entscheiden.
-   cl und die letzten Punkte können sich so nicht übersehen, und wer cl beim anderen sieht, wartet dessen Entscheidung ab.
+   cl und die letzten Meter können sich so nicht übersehen, und wer cl beim anderen sieht, wartet dessen Entscheidung ab.
    Der Gastgeber (h) tritt erst bei, wenn der andere dabei ist. Hat der andere c gesetzt, gilt das Duell nie. */
 const DMIN=10,DMAX=500,DAWAY=30000;let DU=null,duOut=null,duTo=null,duL=0,duNo=[],duKey='',duIK='',dlKey='',duHeard='';
 if(save.duel&&!(typeof save.duel.i==='string'&&typeof save.duel.o==='string'&&save.duel.b>=DMIN&&save.duel.b<=DMAX))save.duel=null;save.duw=+save.duw||0;save.dul=+save.dul||0;
 const duBusy=()=>!!(save.duel||duOut&&!duOut.no||DU&&!DU.end),duCl=q=>{q=q&&typeof q==='object'?q:{};return{...q,g:num(q.g,0,3)|0,p:num(q.p,0,3)|0,r:(Array.isArray(q.r)?q.r:[]).slice(0,3).map(v=>num(v,0,2e5)|0)}};
 const duN=(a,b)=>Math.min(a.r.length,b.r.length),duWins=(a,b)=>{const w=[0,0];for(let k=0;k<duN(a,b);k++)if(a.r[k]!==b.r[k])w[a.r[k]>b.r[k]?0:1]++;return w};
-/* 1 gewonnen, -1 verloren, 0 unentschieden, null läuft noch. Bei gleich vielen Runden zählen alle Punkte zusammen */
+/* 1 gewonnen, -1 verloren, 0 unentschieden, null läuft noch. Bei gleich vielen Runden zählen alle Meter zusammen */
 function duRes(a,b){const[x,y]=duWins(a,b),sum=q=>q.r.reduce((n,v)=>n+v,0);if(x>1)return 1;if(y>1)return-1;return duN(a,b)<3?null:Math.sign(x-y||sum(a)-sum(b))}
 /* Warte ich (a) gerade auf den anderen (b)? */
 const duWait=(a,b)=>{const k=duN(a,b);return a.r.length>k||b.r.length===k&&a.g>k&&b.g<=k};
@@ -1768,10 +1787,10 @@ function duForm(id){if(!WEB||mode==='play'||duBusy())return;if(!whereIs(id))retu
 function duF(){const v=+$('dub').value;for(const b of $('duf').querySelectorAll('[data-db]')){b.setAttribute('aria-pressed',+b.dataset.db===v);b.disabled=+b.dataset.db>save.coins}for(const b of $('duf').querySelectorAll('[data-dl]'))b.setAttribute('aria-pressed',+b.dataset.dl===duL);const bad=!Number.isInteger(v)||v<DMIN||v>DMAX;
  $('dum').textContent=save.coins<DMIN?'Du brauchst mindestens 10 Funken.':bad?'Der Einsatz geht von 10 bis 500 Funken.':v>save.coins?'So viele Funken hast du nicht. Du hast '+tsd(save.coins)+'.':'Der Gewinner bekommt '+tsd(v*2)+' Funken. Du hast '+tsd(save.coins)+'.';const go=$('duf').querySelector('[data-du=send]');go.disabled=bad||v>save.coins;return!go.disabled&&v}
 $('dub').oninput=duF;$('dub').onkeydown=e=>{if(e.key==='Enter')$('duf').querySelector('[data-du=send]').click()};
-const invOf=()=>{for(const p of lOn()){const q=p.presence?.du;if(q&&typeof q==='object'&&q.t===uid0&&!isBlk(p.by)&&typeof q.i==='string'&&/^[a-z0-9]{8,24}$/.test(q.i)&&Number.isInteger(q.b)&&q.b>=DMIN&&q.b<=DMAX&&[0,1,2].includes(q.l)&&!duNo.includes(q.i))return{i:q.i,o:p.by,n:nameOn(p.by),b:q.b,l:q.l}}return null};
+const invOf=()=>{for(const p of lOn()){const q=p.presence?.dm;if(q&&typeof q==='object'&&q.t===uid0&&!isBlk(p.by)&&typeof q.i==='string'&&/^[a-z0-9]{8,24}$/.test(q.i)&&Number.isInteger(q.b)&&q.b>=DMIN&&q.b<=DMAX&&[0,1,2].includes(q.l)&&!duNo.includes(q.i))return{i:q.i,o:p.by,n:nameOn(p.by),b:q.b,l:q.l,m:1}}return null};
 function duSend(o,b,l){if(duBusy()||save.coins<b||mode==='play')return;const v=invOf();if(v&&v.o===o&&v.b===b&&v.l===l)return duJoin(v);
  const i=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>'abcdefghijklmnopqrstuvwxyz234567'[x&31]).join(''),rec=WEB.duel(i);if(DU?.end)DU=null;save.dub=b;store();
- duOut={i,t:o,n:nameOn(o),b,l,rec,till:Date.now()+45000,no:''};rec.on(q=>{const a=q[o];if(duOut?.i!==i||duOut.no||!a?.in||a.c)return;if(save.coins<b||save.duel)return duBack('Du hast nicht mehr genug Funken.');rec.close();const d={i,o,n:duOut.n,b,l,h:1};duOut=null;duPay(d)});duKey='';lobbySync();duDraw();duShow('g');$('dug').querySelector('button')?.focus()}
+ duOut={i,t:o,n:nameOn(o),b,l,rec,till:Date.now()+45000,no:''};rec.on(q=>{const a=q[o];if(duOut?.i!==i||duOut.no||!a?.in||a.c)return;if(save.coins<b||save.duel)return duBack('Du hast nicht mehr genug Funken.');rec.close();const d={i,o,n:duOut.n,b,l,h:1,m:1};duOut=null;duPay(d)});duKey='';lobbySync();duDraw();duShow('g');$('dug').querySelector('button')?.focus()}
 function duBack(t){if(!duOut)return;duOut.rec.close();duOut.no=t||'x';lobbySync();if(t)duDraw();else{duOut=null;duClose()}}
 /* Einsatz hinlegen und beitreten */
 function duPay(d){save.coins-=d.b;save.duel=d;store();if(mode==='menu')drawMenu();audio();sfx('go');duOpen(d)}
@@ -1793,7 +1812,7 @@ async function duGo(D){const d=D.d,now=Date.now();if(D.end)return;
  if(D.ot.f==='w')return duEnd(D,-1,'weg');if(D.me.f==='w')return duEnd(D,1,'weg');if(D.me.gu)return duEnd(D,-1,'auf');if(D.ot.gu)return duEnd(D,1,'auf');
  if(D.me.cl){await duRead(D);if(D.ot.f==='w'||D.ot.gu){D.more=true;return}D.at=0;if(!duWait(D.me,D.ot))return duPut(D,{cl:0});await duPut(D,{f:'w'});return duEnd(D,1,'weg')}
  if(D.ot.cl)return;
- /* Eine angefangene Runde, die es auf dieser Seite nicht mehr gibt, zählt 0 Punkte. Sonst könnte man sie einfach wiederholen */
+ /* Eine angefangene Runde, die es auf dieser Seite nicht mehr gibt, zählt 0 Meter. Sonst könnte man sie einfach wiederholen */
  if(D.run==null&&D.sc==null&&D.me.p>D.me.r.length)D.sc=0;
  if(D.sc!=null){await duPut(D,{r:[...D.me.r,D.sc]});D.sc=null;D.run=null}
  let v=duRes(D.me,D.ot);if(v!=null){await duRead(D);if(D.ot.cl||D.ot.f){D.more=!!D.ot.f;return}v=duRes(D.me,D.ot);if(v!=null)return duEnd(D,v,'');return}
@@ -1812,15 +1831,15 @@ setInterval(()=>{const D=DU,now=Date.now();if(D&&!D.end){if(now-D.tick>5000)D.at
  if(duOut&&!duOut.no){const p=lOn().find(p=>p.by===duOut.t);if(lOn().some(p=>p.by===duOut.t&&Array.isArray(p.presence?.dn)&&p.presence.dn.includes(duOut.i)))duBack(duOut.n+' hat abgelehnt.');else if(!p)duBack(duOut.n+' ist nicht mehr online.');else if(now>duOut.till)duBack(duOut.n+' hat nicht geantwortet.');else duDraw()}},500);
 function duDraw(){if(mode==='play'&&!(DU&&DU.end))return;if(duOut||!DU?.end)delete $('dug').parentNode.dataset.e;let h='',x=null;const bt=(a,t,c='')=>`<button class="${c}" data-du="${a}" data-k2="${a}">${t}</button>`;
  if(duOut)h=duOut.no?`<h2>Kein Duell</h2><p role="status">${esc(duOut.no)}</p><div class="row">${bt('ok','Schließen','main')}</div>`:`<h2>Warte auf ${esc(duOut.n)}</h2><p>${duOut.b} Funken Einsatz, ${LV[duOut.l]}. Noch ${Math.max(0,Math.ceil((duOut.till-Date.now())/1000))} Sekunden.</p><div class="row">${bt('off','Zurückziehen')}</div>`;
- else if(DU){const D=DU,d=D.d,me=D.me,ot=D.ot,[a,b]=duWins(me,ot),k=duN(me,ot),n=esc(d.n),l=duLive(),mine=D.sc!=null&&me.r.length===k?[...me.r,D.sc]:me.r,E=D.end;let t='';
-  if(E)t=E.why==='void'?n+(d.h?' ist abgesprungen.':' ist nicht beigetreten.')+' Du hast deinen Einsatz zurück.':E.v>0?(E.why==='weg'?n+' ist nicht zurückgekommen. ':E.why==='auf'?n+' hat aufgegeben. ':'')+'Der ganze Einsatz gehört dir: '+tsd(d.b)+' von dir und '+tsd(d.b)+' von '+n+'.':E.v<0?(E.why==='weg'?'Du warst zu lange weg. ':E.why==='auf'?'Du hast aufgegeben. ':'')+'Dein Einsatz geht an '+n+'.':'Genau gleich viele Punkte! Jeder bekommt seinen Einsatz zurück.';
+ else if(DU){const D=DU,d=D.d,me=D.me,ot=D.ot,[a,b]=duWins(me,ot),k=duN(me,ot),n=esc(d.n),l=duLive(),mine=D.sc!=null&&me.r.length===k?[...me.r,D.sc]:me.r,E=D.end,u=d.m?' m':'';let t='';
+  if(E)t=E.why==='void'?n+(d.h?' ist abgesprungen.':' ist nicht beigetreten.')+' Du hast deinen Einsatz zurück.':E.v>0?(E.why==='weg'?n+' ist nicht zurückgekommen. ':E.why==='auf'?n+' hat aufgegeben. ':'')+'Der ganze Einsatz gehört dir: '+tsd(d.b)+' von dir und '+tsd(d.b)+' von '+n+'.':E.v<0?(E.why==='weg'?'Du warst zu lange weg. ':E.why==='auf'?'Du hast aufgegeben. ':'')+'Dein Einsatz geht an '+n+'.':'Genau gleich weit! Jeder bekommt seinen Einsatz zurück.';
   else if(!D.ok)t='Verbinde…';else if(!ot.in)t='Warte, bis '+n+' beitritt…';else if(ot.cl)t='Prüfe die Verbindung…';
   else if(duRes(me,ot)!=null)t='Ergebnis wird geprüft…';
   else if(mine.length>k||me.g>k){const s=D.at&&Date.now()-D.at>8000?Math.max(0,Math.ceil((DAWAY-(Date.now()-D.at))/1000)):-1;t=s>=0?n+' meldet sich nicht. Noch '+s+' Sekunden, dann gewinnst du.':mine.length>k?n+' läuft noch…':'Warte auf '+n+'…'}
   else t='Runde '+(k+1)+' startet in '+Math.max(0,Math.ceil(((D.auto||Date.now()+5000)-Date.now())/1000))+' Sekunden.';
   const can=!E&&D.ok&&ot.in&&!ot.cl&&!me.cl&&mine.length===k&&D.run==null&&duRes(me,ot)==null;
   const tab=`<div class="duv"><b>Du</b><strong>${a} : ${b}</strong><b>${n}</b></div>
-  <ol class="dur">${[0,1,2].map(i=>{const p=mine[i],q=ot.r[i],f=p!=null&&q!=null;return`<li><span class="${f&&p>q?'w':''}">${p!=null?tsd(p):'–'}</span><small>Runde ${i+1}</small><span class="${f&&q>p?'w':''}">${q!=null&&(p!=null||E)?tsd(q):q!=null?'fertig':!E&&i===k&&p!=null&&l?.r===i+1?tsd(num(l.s,0,2e5)|0)+' …':'–'}</span></li>`}).join('')}</ol>`,row=E?(E.why!=='void'&&save.coins>=d.b&&whereIs(d.o)?bt('re','Revanche','main'):'')+bt('ok','Schließen',E.why==='void'||save.coins<d.b?'main':''):can?(me.g<=k?bt('rdy','Bereit','main'):'')+bt('gu',D.sure?'Wirklich aufgeben und den Einsatz verlieren?':'Aufgeben'):'';
+  <ol class="dur">${[0,1,2].map(i=>{const p=mine[i],q=ot.r[i],f=p!=null&&q!=null;return`<li><span class="${f&&p>q?'w':''}">${p!=null?tsd(p)+u:'–'}</span><small>Runde ${i+1}</small><span class="${f&&q>p?'w':''}">${q!=null&&(p!=null||E)?tsd(q)+u:q!=null?'fertig':!E&&i===k&&p!=null&&l?.r===i+1?tsd(mOf({x:num(l.x,0,2e6)}))+u+' …':'–'}</span></li>`}).join('')}</ol>`,row=E?(E.why!=='void'&&save.coins>=d.b&&whereIs(d.o)?bt('re','Revanche','main'):'')+bt('ok','Schließen',E.why==='void'||save.coins<d.b?'main':''):can?(me.g<=k?bt('rdy','Bereit','main'):'')+bt('gu',D.sure?'Wirklich aufgeben und den Einsatz verlieren?':'Aufgeben'):'';
   /* Das Ergebnis wird einmal gezeichnet, danach ändern sich nur noch die Knöpfe. Sonst liefe der Funkenregen immer wieder von vorn */
   if(E){$('dug').parentNode.dataset.e=E.v;const u=E.v>0?'+'+tsd(d.b*2):E.v<0?'−'+tsd(d.b):'+'+tsd(d.b);h=`<div class="duw" role="alert" tabindex="-1"><h2>${E.why==='void'?'Kein Duell':E.v>0?'Du hast gewonnen!':E.v<0?'Du hast verloren':'Unentschieden'}</h2><canvas data-k="$" data-i="0" aria-hidden="true"></canvas><b class="dup">${u} Funken</b><p>${t}</p><span class="duk">Du hast jetzt ${tsd(E.c)} Funken</span></div>${E.why==='void'?'':tab}<div class="row" id="durow"></div>${E.v>0?`<div class="dux" aria-hidden="true">${Array.from({length:22},(_,i)=>`<i style="left:${i*7-55}%;animation-delay:${(i*37%22)/14}s;scale:${.7+i%4*.25}"></i>`).join('')}</div>`:''}`;
    if(h!==duKey){duKey=h;D.row='';patch($('dug'),h);paint($('dug'))}if(D.row!==row){D.row=row;patch($('durow'),row)}return}
