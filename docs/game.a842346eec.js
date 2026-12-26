@@ -1345,7 +1345,7 @@ function duRes(a,b){const[x,y]=duWins(a,b),sum=q=>q.r.reduce((n,v)=>n+v,0);if(x>
 /* Warte ich (a) gerade auf den anderen (b)? */
 const duWait=(a,b)=>{const k=duN(a,b);return a.r.length>k||b.r.length===k&&a.g>k&&b.g<=k};
 const duLive=()=>DU&&peersNow.find(p=>p.by===DU.d.o)?.presence||null;
-const duShow=v=>{const o=$('vdu').hidden;$('vdu').hidden=!v;$('duf').hidden=v!=='f';$('dug').hidden=v!=='g';if(o!==!v)ovSync()};
+const duShow=v=>{if(v==='f')delete $('dug').parentNode.dataset.e;const o=$('vdu').hidden;$('vdu').hidden=!v;$('duf').hidden=v!=='f';$('dug').hidden=v!=='g';if(o!==!v)ovSync()};
 const duClose=()=>{duShow('');if(mode==='over')menu();else if(mode==='menu')document.querySelector(view==='start'?'#dustart':'#v'+view+' .x')?.focus({preventScroll:true})};
 /* Einladen */
 function duForm(id){if(!WEB||mode==='play'||duBusy())return;if(!whereIs(id))return toast('Der Spieler ist gerade nicht online.');duTo=id;duL=save.lvl||0;$('duh').textContent='Duell gegen '+nameOn(id);$('dub').value=Math.max(DMIN,Math.min(DMAX,save.dub||50,save.coins|0));duF();duShow('f');$('dub').focus()}
@@ -1389,23 +1389,26 @@ async function duGo(D){const d=D.d,now=Date.now();if(D.end)return;
 function duEnd(D,v,why){if(D.end)return;D.end={v,why};const d=D.d;if(save.duel?.i===d.i){save.duel=null;save.coins+=v>0?d.b*2:v<0?0:d.b;if(why!=='void'){if(v>0)save.duw++;if(v<0)save.dul++}store()}
  if(mode==='play'){mode='over';$('touch').className='';$('sound').className=''}if(R){const r=R;R=null;peersNow=[];r.leave().catch(()=>{})}
  D.rec.put({z:1}).catch(()=>{}).then(()=>{D.out=true;if(D.ot.z||!D.ot.in){D.rec.close();D.rec.drop()}else setTimeout(()=>D.rec.close(),60000)});
- if(mode==='menu')drawMenu();if(v>0)sfx('bell');else if(v<0)sfx('out');duKey='';duDraw();duShow('g');$('dug').querySelector('button')?.focus()}
+ if(mode==='menu')drawMenu();audio();if(v>0){sfx('bell');sfx('go')}else if(v<0)sfx('out');D.end.c=save.coins;duKey='';duDraw();duShow('g');/* nicht auf einen Knopf, sonst löst der letzte Sprung mit der Leertaste ihn aus */$('dug').querySelector('.duw')?.focus()}
 /* Ein Lauf im Duell ist vorbei */
 function duFin(v){$('over').hidden=true;const D=DU;if(D.end)return;D.sc=v;D.sure=false;duKey='';duDraw();duShow('g');duStep()}
 setInterval(()=>{const D=DU,now=Date.now();if(D&&!D.end){if(now-D.tick>5000)D.at=0;D.tick=now;if(mode!=='play'||duN(D.me,D.ot)<D.me.r.length)duStep()}
  if(duOut&&!duOut.no){const p=lOn().find(p=>p.by===duOut.t);if(lOn().some(p=>p.by===duOut.t&&Array.isArray(p.presence?.dn)&&p.presence.dn.includes(duOut.i)))duBack(duOut.n+' hat abgelehnt.');else if(!p)duBack(duOut.n+' ist nicht mehr online.');else if(now>duOut.till)duBack(duOut.n+' hat nicht geantwortet.');else duDraw()}},500);
-function duDraw(){if(mode==='play'&&!(DU&&DU.end))return;let h='',x=null;const bt=(a,t,c='')=>`<button class="${c}" data-du="${a}" data-k2="${a}">${t}</button>`;
+function duDraw(){if(mode==='play'&&!(DU&&DU.end))return;if(duOut||!DU?.end)delete $('dug').parentNode.dataset.e;let h='',x=null;const bt=(a,t,c='')=>`<button class="${c}" data-du="${a}" data-k2="${a}">${t}</button>`;
  if(duOut)h=duOut.no?`<h2>Kein Duell</h2><p role="status">${esc(duOut.no)}</p><div class="row">${bt('ok','Schließen','main')}</div>`:`<h2>Warte auf ${esc(duOut.n)}</h2><p>${duOut.b} Funken Einsatz, ${LV[duOut.l]}. Noch ${Math.max(0,Math.ceil((duOut.till-Date.now())/1000))} Sekunden.</p><div class="row">${bt('off','Zurückziehen')}</div>`;
  else if(DU){const D=DU,d=D.d,me=D.me,ot=D.ot,[a,b]=duWins(me,ot),k=duN(me,ot),n=esc(d.n),l=duLive(),mine=D.sc!=null&&me.r.length===k?[...me.r,D.sc]:me.r,E=D.end;let t='';
-  if(E)t=E.why==='void'?n+(d.h?' ist abgesprungen.':' ist nicht beigetreten.')+' Du hast deinen Einsatz zurück.':E.v>0?(E.why==='weg'?n+' ist nicht zurückgekommen. ':E.why==='auf'?n+' hat aufgegeben. ':'')+'Du bekommst den ganzen Einsatz: '+tsd(d.b*2)+' Funken!':E.v<0?(E.why==='weg'?'Du warst zu lange weg. ':E.why==='auf'?'Du hast aufgegeben. ':'')+n+' bekommt den Einsatz.':'Genau gleich viele Punkte! Jeder bekommt seinen Einsatz zurück.';
+  if(E)t=E.why==='void'?n+(d.h?' ist abgesprungen.':' ist nicht beigetreten.')+' Du hast deinen Einsatz zurück.':E.v>0?(E.why==='weg'?n+' ist nicht zurückgekommen. ':E.why==='auf'?n+' hat aufgegeben. ':'')+'Der ganze Einsatz gehört dir: '+tsd(d.b)+' von dir und '+tsd(d.b)+' von '+n+'.':E.v<0?(E.why==='weg'?'Du warst zu lange weg. ':E.why==='auf'?'Du hast aufgegeben. ':'')+'Dein Einsatz geht an '+n+'.':'Genau gleich viele Punkte! Jeder bekommt seinen Einsatz zurück.';
   else if(!D.ok)t='Verbinde…';else if(!ot.in)t='Warte, bis '+n+' beitritt…';else if(ot.cl)t='Prüfe die Verbindung…';
   else if(duRes(me,ot)!=null)t='Ergebnis wird geprüft…';
   else if(mine.length>k||me.g>k){const s=D.at&&Date.now()-D.at>8000?Math.max(0,Math.ceil((DAWAY-(Date.now()-D.at))/1000)):-1;t=s>=0?n+' meldet sich nicht. Noch '+s+' Sekunden, dann gewinnst du.':mine.length>k?n+' läuft noch…':'Warte auf '+n+'…'}
   else t='Runde '+(k+1)+' startet in '+Math.max(0,Math.ceil(((D.auto||Date.now()+5000)-Date.now())/1000))+' Sekunden.';
   const can=!E&&D.ok&&ot.in&&!ot.cl&&!me.cl&&mine.length===k&&D.run==null&&duRes(me,ot)==null;
-  h=`<h2>${E?E.why==='void'?'Kein Duell':E.v>0?'Duell gewonnen!':E.v<0?'Duell verloren':'Unentschieden':'Duell um '+tsd(d.b*2)+' Funken'}</h2><div class="duv"><b>Du</b><strong>${a} : ${b}</strong><b>${n}</b></div>
-  <ol class="dur">${[0,1,2].map(i=>{const p=mine[i],q=ot.r[i],f=p!=null&&q!=null;return`<li><span class="${f&&p>q?'w':''}">${p!=null?tsd(p):'–'}</span><small>Runde ${i+1}</small><span class="${f&&q>p?'w':''}">${q!=null&&(p!=null||E)?tsd(q):q!=null?'fertig':!E&&i===k&&p!=null&&l?.r===i+1?tsd(num(l.s,0,2e5)|0)+' …':'–'}</span></li>`}).join('')}</ol><p role="status">${t}</p>
-  <div class="row">${E?(E.why!=='void'&&save.coins>=d.b&&whereIs(d.o)?bt('re','Revanche','main'):'')+bt('ok','Schließen',E.why==='void'||save.coins<d.b?'main':''):can?(me.g<=k?bt('rdy','Bereit','main'):'')+bt('gu',D.sure?'Wirklich aufgeben und den Einsatz verlieren?':'Aufgeben'):''}</div>`}
+  const tab=`<div class="duv"><b>Du</b><strong>${a} : ${b}</strong><b>${n}</b></div>
+  <ol class="dur">${[0,1,2].map(i=>{const p=mine[i],q=ot.r[i],f=p!=null&&q!=null;return`<li><span class="${f&&p>q?'w':''}">${p!=null?tsd(p):'–'}</span><small>Runde ${i+1}</small><span class="${f&&q>p?'w':''}">${q!=null&&(p!=null||E)?tsd(q):q!=null?'fertig':!E&&i===k&&p!=null&&l?.r===i+1?tsd(num(l.s,0,2e5)|0)+' …':'–'}</span></li>`}).join('')}</ol>`,row=E?(E.why!=='void'&&save.coins>=d.b&&whereIs(d.o)?bt('re','Revanche','main'):'')+bt('ok','Schließen',E.why==='void'||save.coins<d.b?'main':''):can?(me.g<=k?bt('rdy','Bereit','main'):'')+bt('gu',D.sure?'Wirklich aufgeben und den Einsatz verlieren?':'Aufgeben'):'';
+  /* Das Ergebnis wird einmal gezeichnet, danach ändern sich nur noch die Knöpfe. Sonst liefe der Funkenregen immer wieder von vorn */
+  if(E){$('dug').parentNode.dataset.e=E.v;const u=E.v>0?'+'+tsd(d.b*2):E.v<0?'−'+tsd(d.b):'+'+tsd(d.b);h=`<div class="duw" role="alert" tabindex="-1"><h2>${E.why==='void'?'Kein Duell':E.v>0?'Du hast gewonnen!':E.v<0?'Du hast verloren':'Unentschieden'}</h2><canvas data-k="$" data-i="0" aria-hidden="true"></canvas><b class="dup">${u} Funken</b><p>${t}</p><span class="duk">Du hast jetzt ${tsd(E.c)} Funken</span></div>${E.why==='void'?'':tab}<div class="row" id="durow"></div>${E.v>0?`<div class="dux" aria-hidden="true">${Array.from({length:22},(_,i)=>`<i style="left:${i*7-55}%;animation-delay:${(i*37%22)/14}s;scale:${.7+i%4*.25}"></i>`).join('')}</div>`:''}`;
+   if(h!==duKey){duKey=h;D.row='';patch($('dug'),h);paint($('dug'))}if(D.row!==row){D.row=row;patch($('durow'),row)}return}
+  h=`<h2>Duell um ${tsd(d.b*2)} Funken</h2>${tab}<p role="status">${t}</p><div class="row">${row}</div>`}
  else return;if(h!==duKey){duKey=h;patch($('dug'),h)}}
 $('vdu').onclick=async e=>{const b=e.target.closest('button'),a=b?.dataset;if(!a)return;const D=DU;
  if(a.db){$('dub').value=a.db;return duF()}if(a.dl){duL=+a.dl;return duF()}
