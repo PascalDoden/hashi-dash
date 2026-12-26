@@ -4,7 +4,9 @@
 import{initializeApp}from'firebase/app';
 import{initializeAuth,browserLocalPersistence,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,deleteUser,updatePassword,reauthenticateWithCredential,EmailAuthProvider,connectAuthEmulator}from'firebase/auth';
 import{getDatabase,ref,get,set,update,remove,onValue,onDisconnect,serverTimestamp,increment,connectDatabaseEmulator}from'firebase/database';
-/* global CONFIG, OWNER, GAME, VERSION, EMU */
+/* global CONFIG, OWNER, GAME, VERSION, EMU, HOME */
+/* Die erste Adresse bei GitHub leitet auf die richtige weiter */
+const MOVED=location.hostname.endsWith('.github.io');if(MOVED)location.replace(HOME);
 const app=initializeApp(CONFIG),auth=initializeAuth(app,{persistence:browserLocalPersistence}),dbase=getDatabase(app);
 if(EMU){connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});connectDatabaseEmulator(dbase,'127.0.0.1',9000)}
 const $=i=>document.getElementById(i),R=p=>ref(dbase,p),low=n=>n.toLowerCase(),wait=t=>new Promise(r=>setTimeout(r,t));
@@ -66,7 +68,7 @@ addEventListener('pagehide',()=>flush());document.addEventListener('visibilitych
 function stop(t,b){if(dead)return;dead=true;clearTimeout(timer);$('gstopt').textContent=t;$('gstopb').textContent=b;$('gstop').hidden=false;$('gstopb').focus()}
 $('gstopb').onclick=()=>location.reload();
 
-async function boot(u){if(running||!u)return;running=true;uid=u.uid;load('Dein Spielstand wird geladen…');
+async function boot(u){if(running||!u||MOVED)return;running=true;uid=u.uid;load('Dein Spielstand wird geladen…');
  try{sid=rnd(16);await limit(set(R('sess/'+uid),sid));const[sv,ac]=await limit(Promise.all([get(R('saves/'+uid)),get(R('docs/accounts/'+uid))]));
   name=ac.val()?.name||'';login=login||localStorage.getItem('hd-login')||name;const c=sv.val();let j=c?.j||'',L=null;rev=ack=+c?.v||0;sent=j;try{L=JSON.parse(localStorage.getItem(loc())||'null')}catch(e){}
   if(L?.d&&typeof L.j==='string'&&L.b===rev)j=L.j;let st={};try{st=JSON.parse(j||'{}')||{}}catch(e){}

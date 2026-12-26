@@ -26,7 +26,7 @@ shutil.rmtree(out,ignore_errors=True);os.makedirs(out);h=lambda t:hashlib.sha256
 game='game.%s.js'%h(js);open(f'{out}/{game}','w').write(js);css='style.%s.css'%h(style);open(f'{out}/{css}','w').write(style)
 web=open(B+'/web.js').read();ver=h(js+style+web+open(B+'/gate.html').read()+json.dumps(cfg));nm=os.environ.get('NM',SRC+'/node_modules')
 tmp=out+'/_w.js';open(tmp,'w').write(web+'\n'+rude+'self.HDrude=rude;\n')
-d={'CONFIG':cfg['firebase'],'OWNER':owner,'GAME':game,'VERSION':ver,'EMU':test}
+d={'CONFIG':cfg['firebase'],'OWNER':owner,'GAME':game,'VERSION':ver,'EMU':test,'HOME':cfg.get('url','')}
 subprocess.run([nm+'/.bin/esbuild',tmp,'--bundle','--minify','--format=iife','--target=es2020','--log-level=warning',f'--outfile={out}/web.js',*[f'--define:{k}={json.dumps(v)}'for k,v in d.items()]],check=True,env={**os.environ,'NODE_PATH':nm})
 os.remove(tmp);web=f'web.{ver}.js';os.rename(out+'/web.js',f'{out}/{web}')
 for w in(600,800):shutil.copy(f'{nm}/@fontsource/grandstander/files/grandstander-latin-{w}-normal.woff2',f'{out}/gs{w}.woff2')
