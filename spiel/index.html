@@ -257,7 +257,7 @@ ol li{display:flex;justify-content:space-between;padding:7px 12px;border-bottom:
 /* Rangliste: Wochen und Preise */
 #rkt{margin-block:14px 8px!important}#rkw{margin-block:0 14px!important}#rkw button[aria-pressed=true]{background:#ffd76b;box-shadow:0 4px 0 #b98a2a}#rke{font-weight:800;color:#ffd76b;margin-block:0 6px!important}#rkm{margin-block:0 12px!important}#rkz{background:#25103f;border:3px solid #ffb52e;border-radius:20px;padding:12px 14px;margin-bottom:14px!important}#rkz[hidden]{display:none}#rkz h3{margin:0 0 10px;font-size:18px}#rkz>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#rkz>div>div{display:grid;gap:8px;align-content:start}#rkz b{display:flex;align-items:center;gap:8px}#rkz .tls{justify-content:flex-start}
 #rkz .md,#wit .md{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#2c0d22;background:#ffcf3f;box-shadow:inset 0 0 0 3px #c9801a}#rkz .p2 .md,#wit .md.p2{background:#e3e8f2;box-shadow:inset 0 0 0 3px #8d97ad}#rkz .p3 .md,#wit .md.p3{background:#e39a5f;box-shadow:inset 0 0 0 3px #9a5426}@media(max-width:560px){#rkz>div{grid-template-columns:minmax(0,1fr)}#rkz>div>div{grid-template-columns:104px minmax(0,1fr);align-items:center}}
-.win{position:fixed;inset:0;z-index:8;background:#1d0a27d9;display:grid;place-items:center;padding:12px;overflow:auto}.win[hidden]{display:none}.win .sheet{background:#4a3208;color:#fff3e2;border:4px solid #ffd23f;box-shadow:0 0 50px #ffb52e88;text-align:center;justify-items:center}.win p,.win h2{margin:0}.win h2{font-size:clamp(26px,7vw,38px);line-height:1.1;color:#ffe37a}#wit{width:100%;display:grid;gap:10px;margin:0;padding:0;list-style:none}#wit li{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center;text-align:left;background:#0005;border:0;border-radius:16px;padding:10px 12px}#wit li::before,#wit li::after{display:none}#wit .tls{grid-column:1/-1;justify-content:flex-start}
+.wpop{position:fixed;inset:0;z-index:8;background:#1d0a27d9;display:grid;place-items:center;padding:12px;overflow:auto}.wpop[hidden]{display:none}.wpop .sheet{background:#4a3208;color:#fff3e2;border:4px solid #ffd23f;box-shadow:0 0 50px #ffb52e88;text-align:center;justify-items:center}.wpop p,.wpop h2{margin:0}.wpop h2{font-size:clamp(26px,7vw,38px);line-height:1.1;color:#ffe37a}#wit{width:100%;display:grid;gap:10px;margin:0;padding:0;list-style:none}#wit li{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center;text-align:left;background:#0005;border:0;border-radius:16px;padding:10px 12px}#wit li::before,#wit li::after{display:none}#wit .tls{grid-column:1/-1;justify-content:flex-start}
 #rkbox [aria-pressed=true]:not([data-rg]){background:#7ff0d2;box-shadow:0 4px 0 #2f9c86}#rkbox .lab{display:block}#rpi{max-height:330px;overflow:auto;padding:6px;align-content:start}#rpv p{margin:0 0 4px}
 /* Duell um Funken */
 #vdu{position:fixed;inset:0;z-index:8;background:#1d0a27d9;display:grid;place-items:center;padding:12px;overflow:auto}#vdu[hidden],#duf[hidden],#dug[hidden]{display:none}#vdu .sheet{background:#451019;color:#fff3e2;min-width:0;border:4px solid #ffb52e}#vdu .sheet>div{display:grid;gap:14px;min-width:0}#vdu p,#vdu h2,#vdu h3{margin:0}#vdu .sheet button:not(.main):not(.x){background:#fff3e2;color:#3a1748}
@@ -327,8 +327,8 @@ button.who,.fr button.bnr{min-height:44px;box-shadow:none;align-items:center;col
 <button class="lv" data-l="1"><b>Normal</b><span>Schneller, engere Hindernisse, größere Lücken.</span><em>Funken zählen 1,5-fach</em></button>
 <button class="lv" data-l="2"><b>Schwer</b><span>Sehr schnell, alles kommt früh und dicht. Nur für Profis.</span><em>Funken zählen doppelt</em></button></div></div>
 <section class="panel" id="over" hidden><h2 id="ot"></h2><p id="os"></p><p id="olv"></p><p id="oev"></p><button class="evbtn" id="oevb" hidden>Belohnung abholen</button><p id="och"></p><button class="evbtn" id="ochb" hidden>Challenge-Belohnung abholen</button><ol id="ol"></ol><div class="row" style="justify-content:center"><button class="main" id="again"><span>Nochmal</span><kbd>Leertaste</kbd></button><button id="olvl">Andere Schwierigkeit</button><button id="back">Zum Menü</button></div></section>
-<div id="vakw" class="win" role="dialog" aria-modal="true" aria-labelledby="akh" hidden><div class="sheet"><p>Auktionshaus</p><h2 id="akh" tabindex="-1"></h2><div class="tls" id="akt"></div><p id="akp"></p><div class="row" style="justify-content:center"><button class="main" id="akon">Gleich anziehen</button><button id="akok">Super!</button></div></div></div>
-<div id="vwin" class="win" role="dialog" aria-modal="true" aria-labelledby="wih" hidden><div class="sheet"><p>Rangliste der letzten Woche</p><h2 id="wih"></h2><ol id="wit"></ol><button class="main" id="wigo">Preis abholen</button></div></div>
+<div id="vakw" class="wpop" role="dialog" aria-modal="true" aria-labelledby="akh" hidden><div class="sheet"><p>Auktionshaus</p><h2 id="akh" tabindex="-1"></h2><div class="tls" id="akt"></div><p id="akp"></p><div class="row" style="justify-content:center"><button class="main" id="akon">Gleich anziehen</button><button id="akok">Super!</button></div></div></div>
+<div id="vwin" class="wpop" role="dialog" aria-modal="true" aria-labelledby="wih" hidden><div class="sheet"><p>Rangliste der letzten Woche</p><h2 id="wih"></h2><ol id="wit"></ol><button class="main" id="wigo">Preis abholen</button></div></div>
 <div id="vdu" role="dialog" aria-modal="true" aria-labelledby="duh" hidden><div class="sheet"><div id="duf" hidden><div class="bar"><h2 id="duh">Duell</h2><button class="x" data-du="x" aria-label="Schließen">X</button></div>
 <div><label class="lab" for="dub" style="display:block;margin-bottom:6px">Einsatz in Funken (10 bis 500)</label><div class="row" style="margin:0"><input id="dub" type="number" min="10" max="500" step="1" inputmode="numeric"><button data-db="10">10</button><button data-db="50">50</button><button data-db="100">100</button><button data-db="250">250</button><button data-db="500">500</button></div></div>
 <div class="row" style="margin:0" role="group" aria-label="Schwierigkeit"><button data-dl="0">Leicht</button><button data-dl="1">Normal</button><button data-dl="2">Schwer</button></div><p id="dum" role="status"></p><button class="main" data-du="send">Herausfordern</button></div><div id="dug" hidden></div></div></div>
@@ -364,8 +364,11 @@ const LANDS=[['Abendrot',0],['Morgendunst',900],['Regennacht',1400],['Blütenzei
 /* Skins für die Profilkarte: Name, Preis, Farben oben/unten, Schrift */
 const PROFS=[['Profil Türkis',0,'#1f8f8a','#1f8f8a'],['Profil Rot',400,'#d8404f','#9c1f3a'],['Profil Gelb',400,'#ffd34d','#eba62a'],['Profil Pink',400,'#f796c2','#e2709f'],['Profil 2027',2500,'#0b1038','#5a2470'],['Hashi Dash Team',30000,'#14060c','#6e0f22']];
 const PAL=[['#3a1748','#a8446a','#ffa07a','#ffe3cf','#f7c9bd','#8c3b68','#64295c','#471c4f'],['#2f6f8f','#8fc9c0','#ffe3c2','#fff6e0','#ffdcae','#6aa6a8','#4a868f','#2f6173'],['#10142e','#2b3566','#5a6aa0','#cfd8f5','#9fabd6','#34407a','#262f60','#191f45'],['#7a3f7d','#e58fb0','#ffd9dc','#fff3e2','#ffe0e6','#c46f9d','#9a4f86','#6f3569']];
-/* Kürzel, Name, Preis, wie oft pro Runde */
-const PMAX=5,EXTRA=[['w','Windstoß',70,1],['b','Glasglocke',120,1],['l','Flügelschlag',80,3]];
+/* Powerups kauft man einmal, danach sind sie in jeder Runde wieder voll (save.pu). Kürzel, Name, Preis, wie oft pro Runde, Wert eines Stücks.
+   Einzelne Stücke gibt es noch als Startgeschenk und Belohnung (save.w, .b, .l), sie verbrauchen sich. Wer das Powerup schon hat, bekommt dafür Funken. */
+const EXTRA=[['w','Windstoß',1500,1,70],['b','Glasglocke',2500,1,120],['l','Flügelschlag',2000,3,80]];
+const hasP=k=>!!save.pu?.[k],perRun=k=>{const m=EXTRA.find(q=>q[0]===k)[3];return hasP(k)?m:Math.min(m,+save[k]||0)};
+const swapP=x=>{const y={...x};for(const[k,,,,v]of EXTRA)if(y[k]>0&&hasP(k)){y.coins=(+y.coins||0)+Math.floor(y[k])*v;y[k]=0}return y};
 const SKINS=[['#ff6b57','Koralle',0],['#7ff0d2','Minze',600],['#ffc9dd','Kirsche',1500],['#b9a2ff','Flieder',4500],['#fff3e2','Mond',6500]];
 if(!save.v2){Object.assign(save,{v2:1,coins:save.sparks,own:[0,60,150,300,600].flatMap((k,i)=>k&&save.sparks>=k?['c'+i]:[]),f:0,h:0,t:0,w:0,b:0,top:save.best?[save.best]:[],runs:0,dist:0,mc:0,xp:save.best})}
 save.l=Math.max(0,Math.floor(+save.l||0));
@@ -458,8 +461,8 @@ function say(x,y,t,c){fx.push({x,y,t,c,l:1.1,vx:0,vy:-45})}
 function puff(x,y,c,n){for(let i=0;i<n;i++)fx.push({x,y,c,l:.7,vx:(Math.random()-.5)*300,vy:-Math.random()*260})}
 function press(p,k){if(k==='up')p.buf=.12;
  if(mode!=='play'||count>0||!p.alive)return;
- const own=kind==='solo'||kind==='net',use=q=>{if(own){save[q]=Math.max(0,(+save[q]||0)-1);store()}};
- const no=own&&{dash:!p.dashN&&'w',bell:!p.bellN&&'b',wing:!p.wingN&&'l'}[k];if(no){const[,nm,,mx]=EXTRA.find(q=>q[0]===no);say(p.x,p.y-100,DU?'Im Duell ohne Powerups':save[no]>0?'Nur '+mx+'x pro Runde':nm+' ist leer','#ffc9dd')}
+ const own=kind==='solo'||kind==='net',use=q=>{if(own&&!hasP(q)){save[q]=Math.max(0,(+save[q]||0)-1);store()}};
+ const no=own&&{dash:!p.dashN&&'w',bell:!p.bellN&&'b',wing:!p.wingN&&'l'}[k];if(no){const[,nm,,mx]=EXTRA.find(q=>q[0]===no);say(p.x,p.y-100,DU?'Im Duell ohne Powerups':hasP(no)||save[no]>0?'Nur '+mx+'x pro Runde':nm+' gibt es im Shop','#ffc9dd')}
  if(k==='dash'&&p.dashN>0&&p.dash<=0){use('w');p.dashN--;p.dash=.32;p.vy=0;sfx('dash');puff(p.x,p.y-25,'#7ff0d2',8)}
  if(k==='bell'&&p.bellN>0&&p.bell<=0){use('b');p.bellN--;p.bell=4;sfx('bell')}
  /* Flügelschlag: ein Schub nach oben, danach segelt man. Der Doppelsprung bleibt dabei erhalten */
@@ -510,16 +513,16 @@ function bot(p){const v=p.vx||330;p.k.up=true;p.k.down=false;
 const COL=['#ff6b57','#7ff0d2','#b9a2ff'];let kind='solo',seedNow=1;
 function begin(k,seed,l=lvl){askLv(null);cBack=false;leaveChill();lvl=l;kind=k;seedNow=seed;newLevel(seed,l);fx=[];deepT=0;time=0;endT=0;paused=false;count=3;mode='play';evCalc();RUNEV=k==='solo'||k==='net'?EV:null;chTick();RUNCH=(k==='solo'||k==='net')&&chOk(CH)&&!chMine().got?CH:null;
  P=k==='local2'||k==='local3'?COL.slice(0,k==='local2'?2:3).map((c,i)=>newP(c,'Spieler '+(i+1),i)):[dress(newP('',save.nick||'Du',0))];
- /* Jedes Powerup geht nur einmal pro Runde. Allein und online kommt es aus dem eigenen Vorrat */
+ /* Jedes Powerup geht nur einmal pro Runde. Gekaufte sind in jeder Runde wieder voll */
  if(DU)P[0].dashN=P[0].bellN=P[0].wingN=0;
- else if(k==='solo'||k==='net'){P[0].dashN=Math.min(1,+save.w||0);P[0].bellN=Math.min(1,+save.b||0);P[0].wingN=Math.min(3,+save.l||0)}
+ else if(k==='solo'||k==='net'){P[0].dashN=perRun('w');P[0].bellN=perRun('b');P[0].wingN=perRun('l')}
  for(const p of P)p.vx=baseV(0);camX=-W*(P.length>1?.5:.16);$('menu').hidden=$('over').hidden=true;$('sound').hidden=false;$('touch').className='on';$('sound').className='play';document.activeElement?.blur();audio()}
 function scene(){newLevel(7+Math.floor(Math.random()*999));P=[Object.assign(dress(newP('','',0)),{bot:true})];count=time=endT=0;fx=[];camX=-W*.68}
 function menu(){mode='menu';paused=false;scene();$('menu').hidden=false;$('over').hidden=true;$('touch').className='';$('sound').className='';$('vchill').hidden=true;if(!cBack)leaveChill();drawMenu()}
 let overAt=0;
 function finish(){mode='over';$('oev').textContent=$('och').textContent='';$('oevb').hidden=$('ochb').hidden=true;$('touch').className='';$('sound').className='';$('over').hidden=false;const me=P[0];
  if(kind==='solo'||kind==='net'){const lv=level(save.xp);const gain=earn(me);evEarn(me);chEarn(me);save.sparks+=gain;save.coins+=gain;save.runs++;save.dist+=Math.max(0,Math.floor(me.x/12));save.mc=Math.max(save.mc,me.mc);save.xp+=score(me);const mt=mOf(me);save.top=[...save.top,[mt,lvl]].sort((a,b)=>b[0]-a[0]).slice(0,5);const nl=level(save.xp);$('olv').textContent=nl>lv?'Aufgestiegen: Du bist jetzt Stufe '+nl+'!':'';const rec=mt>save.hs[lvl];if(rec)save.hs[lvl]=mt;save.best=Math.max(...save.hs);wkRoll();const wrec=mt>save.wk.m[lvl];if(wrec)save.wk.m[lvl]=mt;store();
-  $('ot').textContent=rec?'Neuer Rekord auf '+LV[lvl]+'!':wrec?'Dein bester Lauf der Woche!':'Flamme aus';$('os').textContent=me.why+'. '+tsd(mt)+' m weit'+(kind==='net'?'':', '+tsd(score(me))+' Punkte')+'. '+me.sp+' Funken gesammelt, auf '+LV[lvl]+' zählen sie '+mulT(lvl)+(RUNEV?.x>1?', mit Event-Bonus doppelt':'')+': '+gain+' Funken für dich. Übrig: '+(+save.w||0)+'x Windstoß, '+(+save.b||0)+'x Glasglocke, '+(+save.l||0)+'x Flügelschlag.'}
+  $('ot').textContent=rec?'Neuer Rekord auf '+LV[lvl]+'!':wrec?'Dein bester Lauf der Woche!':'Flamme aus';$('os').textContent=me.why+'. '+tsd(mt)+' m weit'+(kind==='net'?'':', '+tsd(score(me))+' Punkte')+'. '+me.sp+' Funken gesammelt, auf '+LV[lvl]+' zählen sie '+mulT(lvl)+(RUNEV?.x>1?', mit Event-Bonus doppelt':'')+': '+gain+' Funken für dich.'+(l=>l.length?' Noch übrig: '+l.join(', ')+'.':'')(EXTRA.filter(q=>!hasP(q[0])&&save[q[0]]>0).map(q=>save[q[0]]+'x '+q[1]))}
  else{const s=[...P].sort((a,b)=>mOf(b)-mOf(a));$('ot').textContent=mOf(s[0])===mOf(s[1])?'Gleich weit!':s[0].name+' gewinnt!';$('os').textContent=$('olv').textContent=''}
  $('again').firstChild.textContent=kind==='net'?'Neues Rennen für alle':'Nochmal';overAt=performance.now();if(kind==='net')send(false);ranks();if(DU)duFin(DU.d.m?mOf(me):score(me))}
 function ranks(){const ol=$('ol');ol.textContent='';let l=[];
@@ -603,10 +606,10 @@ function drawMenu(){if(view!=='slots')settle();
   el.innerHTML=`<div class="bar"><h2>Kleiderkammer</h2><button class="x" data-id="x" data-v="start" aria-label="Schließen">X</button></div>
   <div id="doll"><div class="col">${['f','c','h','e','m'].map(sb).join('')}</div><div id="gate"><canvas id="stage" width="560" height="560" aria-label="Deine Figur"></canvas>${sb('g')}${sb('p')}</div><div class="col">${['i','s','r','n','t'].map(sb).join('')}</div></div>
   <div id="drawer"><div class="bar"><h3>${all?'Alle deine Sachen':t+': '+l[worn(slot)][0]}</h3><button data-id="all" data-all="1" aria-pressed="${all}">${all?'Nur eine Kategorie':'Alle Sachen zeigen'}</button></div>${(all?KINDS:KINDS.filter(q=>q[0]===slot)).map(([k,kt,kl])=>`${all?`<h3 style="margin-top:12px">${kt}: ${kl[worn(k)][0]}</h3>`:''}<div class="its">${kl.map(([n,p],i)=>has(k,i,p)?`<button class="it" data-r="${RAR[k][i]}" title="${n}" aria-label="${n}, ${RN[RAR[k][i]]}" data-id="w${k}${i}" data-wear="${k}" data-i="${i}" aria-pressed="${worn(k)===i}"><canvas data-k="${k}" data-i="${i}"></canvas>${cnt(many(k+i))}</button>`:'').join('')}</div>`).join('')}<button data-id="more" data-v="shop" style="margin-top:12px">Mehr im Shop</button>
-  <h3 style="margin-top:14px">Powerups</h3><div class="tls" style="justify-content:flex-start">${EXTRA.map(([k,n])=>tl(k,0,(+save[k]||0)+'x '+n.split(' ')[0])).join('')}</div></div>`;el.scrollTop=top}
+  <h3 style="margin-top:14px">Powerups</h3><div class="tls" style="justify-content:flex-start">${EXTRA.map(([k,n])=>tl(k,0,hasP(k)?n:(+save[k]||0)+'x '+n)).join('')}</div></div>`;el.scrollTop=top}
  else{const get=Math.floor(save.xp/50);
   el.innerHTML=`<div id="stall"><div id="awn"></div><div class="bar"><h2>Marktstand</h2><b>${tsd(+save.coins||0)} Funken</b><button class="x" data-id="x" data-v="start" aria-label="Schließen">X</button></div><div id="flt">${FILTER.map(([v,n])=>`<button data-id="f${v}" data-flt="${v}" aria-pressed="${flt===v}">${n}</button>`).join('')}</div><div id="shelf" tabindex="-1">
-  ${flt!=='all'?'':`<h3>Powerups</h3><p class="small" style="margin:0 0 8px">Höchstens 5 von jedem. Was du benutzt, ist weg. Der Flügelschlag gibt dir in der Luft Schwung nach oben und lässt dich kurz segeln.</p><div class="items">${EXTRA.map(([k,n,p,mx])=>`<div class="item"><canvas data-k="${k}" data-i="0"></canvas><b>${n}</b><span class="small">Du hast ${+save[k]||0} von ${PMAX}</span><span class="small">${mx}x pro Runde</span><button data-id="x${k}" data-x="${k}" ${save.coins<p||save[k]>=PMAX?'disabled':''}>${save[k]>=PMAX?'Voll':tsd(p)+' Funken'}</button></div>`).join('')}</div>`}
+  ${flt!=='all'?'':`<h3>Powerups</h3><p class="small" style="margin:0 0 8px">Einmal kaufen, für immer behalten: In jeder Runde sind sie wieder voll. Der Flügelschlag gibt dir in der Luft Schwung nach oben und lässt dich kurz segeln.</p><div class="items">${EXTRA.map(([k,n,p,mx])=>`<div class="item"><canvas data-k="${k}" data-i="0"></canvas><b>${n}</b><span class="small">${mx}x pro Runde</span>${hasP(k)?'<span class="got">Gehört dir</span>':`${save[k]>0?`<span class="small">Noch ${save[k]} übrig</span>`:''}<button data-id="x${k}" data-x="${k}" ${save.coins<p?'disabled':''} aria-label="${n} kaufen, ${p} Funken">${tsd(p)} Funken</button>`}</div>`).join('')}</div>`}
   <h3>${flt==='all'?'Alle Sachen':FILTER.find(q=>q[0]===flt)[1]}</h3><div class="items">${SHOPL.filter(q=>flt==='all'||q[4]===flt).map(([n,p,i,q,k,t])=>`<div class="item" data-r="${q}"><canvas data-k="${k}" data-i="${i}"></canvas><b>${n}</b><span class="rar">${t}</span>${has(k,i,p)?`<span class="got">${many(k+i)>1?'Du hast '+many(k+i):'Gehört dir'}</span>`:`<button data-id="b${k}${i}" data-buy="${k}" data-i="${i}" ${save.coins<p?'disabled':''} aria-label="${n} kaufen, ${p} Funken">${tsd(p)} Funken</button>`}</div>`).join('')}</div>
   <p class="small">Goldene Items gibt es nur noch im Auktionshaus, jede volle Stunde zwei Stück. Rare, Event und Ultra gibt es auch nicht im Shop: Event-Items bekommst du bei Events, den Rest über Gutscheine oder beim Tauschen.</p>
   <div id="swap"><b>Wechselstube: ${+save.xp||0} XP gegen ${get} Funken</b><span>Du fängst danach wieder bei Stufe 1 an. Highscore und Sachen bleiben.</span>${ask?'<div class="row"><button data-id="yes" data-xp="yes">Ja, alles tauschen</button><button data-id="no" data-xp="no">Lieber nicht</button></div>':`<button data-id="ask" data-xp="ask" ${get?'':'disabled'}>XP tauschen</button>`}</div></div></div>`;
@@ -626,7 +629,7 @@ $('menu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
  else if(d.buy){const p=KINDS.find(q=>q[0]===d.buy)[2][+d.i][1];if(save.coins<p||has(d.buy,+d.i,p)||!SHOP.includes(RAR[d.buy][+d.i]))return;save.coins-=p;save.own.push(d.buy+d.i);save[d.buy==='c'?'skin':d.buy]=+d.i;audio();sfx('bell')}
  else if(d.bet){if(spinT)return;save.bet=+d.bet}
  else if(b.id==='spin')return spin();
- else if(d.x){const p=EXTRA.find(q=>q[0]===d.x)[2];if(save.coins<p||save[d.x]>=PMAX)return;save.coins-=p;save[d.x]++;audio();sfx('spark')}
+ else if(d.x){const[k,n,p,,v]=EXTRA.find(q=>q[0]===d.x),l=+save[k]||0;if(save.coins<p||hasP(k))return;save.coins+=l*v-p;save[k]=0;(save.pu||={})[k]=1;audio();sfx('spark');toast(n+' gehört jetzt dir und ist in jeder Runde wieder voll.'+(l?' Für deine übrigen '+l+' Stück bekommst du '+tsd(l*v)+' Funken.':''))}
  else return;
  store();dress(P[0]);drawMenu();
  if(d.v==='slots')$('spin').focus({preventScroll:true});
@@ -746,7 +749,7 @@ const evTops=(e,n)=>evTop(e,n).map(([q,l])=>`<span class="evtp">${itemTl(q)}<sma
 function evCalc(){const n=Date.now();EV=evs.find(e=>e.start<=n&&n<e.end)||null;EVN=evs.filter(e=>e.start>n).sort((a,b)=>a.start-b.start)[0]||null}
 const left=(t,nom)=>{const s=Math.max(0,Math.ceil((t-Date.now())/1000)),d=Math.floor(s/86400),h=Math.floor(s/3600)%24,m=Math.floor(s/60)%60,q=(n,a,b)=>n+' '+(n===1?a:b);return d?q(d,'Tag',nom?'Tage':'Tagen')+(h?' und '+q(h,'Stunde','Stunden'):''):h?q(h,'Stunde','Stunden')+(m?' und '+q(m,'Minute','Minuten'):''):m?q(m,'Minute','Minuten'):q(s,'Sekunde','Sekunden')};
 /* Mehrere Belohnungen auf einmal gutschreiben, gibt die Summe zurück */
-function evPay(l){const x={coins:0,xp:0,w:0,b:0,l:0,items:[]};for(const y of l){for(const k of['coins','xp','w','b','l'])x[k]+=y[k]||0;x.items.push(...y.items||[])}for(const k of['coins','xp','w','b','l'])save[k]=(+save[k]||0)+x[k];for(const i of x.items)if(many(i)<999)save.own.push(i);store();if(mode==='menu')drawMenu();return x}
+function evPay(l){l=l.map(swapP);const x={coins:0,xp:0,w:0,b:0,l:0,items:[]};for(const y of l){for(const k of['coins','xp','w','b','l'])x[k]+=y[k]||0;x.items.push(...y.items||[])}for(const k of['coins','xp','w','b','l'])save[k]=(+save[k]||0)+x[k];for(const i of x.items)if(many(i)<999)save.own.push(i);store();if(mode==='menu')drawMenu();return x}
 /* Nach dem Ende: Rest gutschreiben und Stand leeren */
 function evSettle(){const v=save.ev;if(!v||!evReady||mode==='play'||EV?.id===v.id)return;const e=evs.find(e=>e.id===v.id)||{g:evG(v.g),p:evPs(v.p,v.t)},o=evOpen(v,e);save.ev=null;if(!o.length)return store();
  toast('Das Event ist vorbei. Diese Belohnungen waren noch offen und gehören jetzt dir:',evPay(o.map(l=>e.p[l-1])))}
@@ -1122,12 +1125,12 @@ const limit=(p,ms=10000)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(
 let toastT;function toast(t,x){$('toast').textContent=t;if(x){const d=document.createElement('div');d.className='tls';d.innerHTML=gift(x);$('toast').append(d);paint(d)}$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>$('toast').hidden=true,5000)}
 const item=id=>{const k=KINDS.find(q=>q[0]===id[0]),e=k?.[2][+id.slice(1)];return e&&e[1]?e:null};
 const describe=x=>[x.coins&&x.coins+' Funken',x.xp&&x.xp+' XP',x.w&&x.w+'x Windstoß',x.b&&x.b+'x Glasglocke',x.l&&x.l+'x Flügelschlag',...(x.items||[]).map(i=>item(i)?.[0])].filter(Boolean).join(', ');
-function grant(x){const n=(v,m)=>Math.floor(num(v,0,m));save.coins+=n(x.coins,1e6);save.xp+=n(x.xp,1e6);save.w+=n(x.w,99);save.b+=n(x.b,99);save.l+=n(x.l,99);
+function grant(x){x=swapP(x);const n=(v,m)=>Math.floor(num(v,0,m));save.coins+=n(x.coins,1e6);save.xp+=n(x.xp,1e6);save.w+=n(x.w,99);save.b+=n(x.b,99);save.l+=n(x.l,99);
  for(const i of Array.isArray(x.items)?x.items:[])if(typeof i==='string'&&item(i)&&many(i)<999)save.own.push(i);store();if(mode==='menu')drawMenu()}
 /* Warum ein Code nicht geht, oder leer */
 function barred(d){if(d.off)return'Dieser Code ist gerade gestoppt.';if(d.until&&Date.now()>d.until)return'Dieser Code ist abgelaufen.';return''}
 const keyOf=(h,d)=>h.slice(0,16)+'.'+d.made;
-function pay(h,d){const k=keyOf(h,d);save.red[k]=(save.red[k]||0)+1;save.wait=save.wait.filter(w=>w.h!==h);won=d.r||{};grant(won);claims();return'Eingelöst! Du bekommst: '+describe(d.r||{})+'.'}
+function pay(h,d){const k=keyOf(h,d);save.red[k]=(save.red[k]||0)+1;save.wait=save.wait.filter(w=>w.h!==h);won=swapP(d.r||{});grant(won);claims();return'Eingelöst! Du bekommst: '+describe(won)+'.'}
 /* Offene Anfragen stehen in der eigenen Anwesenheit, die Seite des Besitzers liest sie */
 const claims=()=>WEB?0:room?.presence?.({claims:save.wait.slice(0,8).map(w=>({p:save.pid,h:w.h,m:w.m,n:w.n}))})?.catch?.(()=>{});
 let queue=Promise.resolve(),won=null;
@@ -1183,7 +1186,7 @@ async function create(){const msg=t=>$('nmsg').textContent=t,code=($('nc').value
  catch(e){msg('Speichern hat nicht geklappt. Versuch es noch einmal.')}
  $('ngo').disabled=false}
 $('vmod').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!owner)return;const d=b.dataset;
- if(b.id==='gcgo'){const x={coins:iv('gc',1e6),xp:iv('gx',1e6),w:iv('gw',99),b:iv('gb',99),l:iv('gl',99)};if(describe(x)){grant(x);toast('Du bekommst: '+describe(x))}}
+ if(b.id==='gcgo'){const x=swapP({coins:iv('gc',1e6),xp:iv('gx',1e6),w:iv('gw',99),b:iv('gb',99),l:iv('gl',99)});if(describe(x)){grant(x);toast('Du bekommst: '+describe(x))}}
  if(d.give){grant({items:[d.give]});chips();toast(item(d.give)[0]+': Du hast jetzt '+many(d.give)+'.',{items:[d.give]})}
  if(b.id==='tgive'||b.id==='ttake'){take=b.id==='ttake';takeAll=false;chips()}
  if(d.take&&many(d.take)){lose([d.take]);store();takeAll=false;chips();($('gi').querySelector(`[data-take="${d.take}"]`)||$('ttake')).focus({preventScroll:true});toast(item(d.take)[0]+' entfernt. Du hast noch '+many(d.take)+'.')}
