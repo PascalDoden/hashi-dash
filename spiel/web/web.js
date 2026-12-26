@@ -105,6 +105,11 @@ function mkRoom(room){const conn=rnd(8).toLowerCase(),mine=R(`rooms/${room}/${ui
    peers.push({peer:u.key.slice(0,20)+c.key,by:u.key,sameTab:u.key===uid&&c.key===conn,isMe:u.key===uid,kind:'viewer',presence:o})})});if(seen.size>5000)seen.clear();ready();if(!cbT)cbT=setTimeout(()=>{cbT=0;if(!gone)for(const c of cbs)try{c.f({peers})}catch(e){console.error(e)}},15)},e=>{for(const c of cbs)c.no?.(e)});
  return{start,presence:async v=>{Object.assign(me,JSON.parse(JSON.stringify(v)));if(!t)t=setTimeout(push,Math.max(0,at+95-Date.now()))},peers:()=>peers,onPeers(f,no){cbs.add({f,no});f({peers})},
   leave:async()=>{if(gone)return;gone=true;again.delete(rejoin);clearTimeout(t);off();onDisconnect(mine).cancel().catch(()=>{});await limit(remove(mine),3000).catch(()=>{})}}}
+/* ---------- Duell um Funken ----------
+   rooms/w-<Duell>/<uid>/s bleibt liegen, auch wenn jemand die Seite schließt. Jeder schreibt nur seinen eigenen Teil.
+   read() fragt wirklich den Server: Solange jemand zuhört, würde get() nur den gemerkten Stand liefern. */
+function duel(id){const all=R('rooms/w-'+id),mine=R(`rooms/w-${id}/${uid}/s`),val=q=>{const o={};q.forEach(u=>{const p={};u.child('s').forEach(f=>{try{p[f.key]=JSON.parse(f.val())}catch(e){}});o[u.key]=p});return o};let f=null,off=null;const listen=()=>{if(f&&!off)off=onValue(all,q=>f?.(val(q)),()=>{})},mute=()=>{off?.();off=null};
+ return{put:o=>dead?Promise.reject(Error('zu')):update(mine,Object.fromEntries(Object.entries(o).map(([k,v])=>[k,JSON.stringify(v)]))),read:async()=>{mute();try{return val(await limit(get(all)))}finally{listen()}},on:g=>{f=g;listen()},close:()=>{f=null;mute()},drop:()=>remove(mine).catch(()=>{})}}
 let lobby=null;const roomApi=()=>{lobby??=mkRoom('lobby');return{...lobby,join:async r=>{const m=mkRoom('r-'+String(r).replace(/[^\w-]/g,'').slice(0,36));try{await limit(m.start,8000)}catch(e){m.leave();throw e}return m}}};
 
 /* ---------- Mein Account ---------- */
@@ -120,7 +125,7 @@ $('adel').onclick=e=>{const b=e.target;if(!$('apw').value)return amsg('Gib zuers
 /* Anmeldename aus der gebauten Adresse */
 const mailName=()=>mail().split('@')[0].replace(/\+([0-9a-f]{2,3})/g,(_,h)=>String.fromCharCode(parseInt(h,16)));
 
-const HD=self.HD={start:{},save,claim,rename,account,use:async n=>n==='db'?db:n==='room'?roomApi():{id:async()=>uid,isOwner:async()=>auth.currentUser?.email===mailOf(OWNER)}};
+const HD=self.HD={start:{},save,claim,rename,account,duel,online:()=>online&&!dead,use:async n=>n==='db'?db:n==='room'?roomApi():{id:async()=>uid,isOwner:async()=>auth.currentUser?.email===mailOf(OWNER)}};
 /* Neue Version? Dann im Menü Bescheid geben, nie mitten im Lauf */
 setInterval(async()=>{if(document.hidden||dead)return;try{const v=(await(await fetch('version.json?'+Date.now(),{cache:'no-store'})).text()).trim();if(v&&v!==VERSION&&!$('menu').hidden)$('gnew').hidden=false}catch(e){}},EMU?1500:180000);
 $('gnewb').onclick=()=>{flush();location.reload()};$('gnewx').onclick=()=>{$('gnew').hidden=true};

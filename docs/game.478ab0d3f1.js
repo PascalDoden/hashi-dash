@@ -108,7 +108,7 @@ function puff(x,y,c,n){for(let i=0;i<n;i++)fx.push({x,y,c,l:.7,vx:(Math.random()
 function press(p,k){if(k==='up')p.buf=.12;
  if(mode!=='play'||count>0||!p.alive)return;
  const own=kind==='solo'||kind==='net',use=q=>{if(own){save[q]=Math.max(0,(+save[q]||0)-1);store()}};
- if(own&&(k==='dash'&&!p.dashN||k==='bell'&&!p.bellN))say(p.x,p.y-100,(k==='dash'?save.w:save.b)>0?'Nur 1x pro Runde':k==='dash'?'Kein Windstoß mehr':'Keine Glasglocke mehr','#ffc9dd');
+ if(own&&(k==='dash'&&!p.dashN||k==='bell'&&!p.bellN))say(p.x,p.y-100,DU?'Im Duell ohne Powerups':(k==='dash'?save.w:save.b)>0?'Nur 1x pro Runde':k==='dash'?'Kein Windstoß mehr':'Keine Glasglocke mehr','#ffc9dd');
  if(k==='dash'&&p.dashN>0&&p.dash<=0){use('w');p.dashN--;p.dash=.32;p.vy=0;sfx('dash');puff(p.x,p.y-25,'#7ff0d2',8)}
  if(k==='bell'&&p.bellN>0&&p.bell<=0){use('b');p.bellN--;p.bell=4;sfx('bell')}}
 const WHY={fass:'In die Regentonne geplumpst',tuch:'Im nassen Tuch hängen geblieben',rabe:'Vom Raben ausgepustet',spitz:'In die Bambusspitzen getreten',feuer:'Am Feuerkorb verbrannt',ballen:'Vom Strohballen überrollt',pendel:'Von der Pendelglocke erwischt'};
@@ -155,15 +155,17 @@ const COL=['#ff6b57','#7ff0d2','#b9a2ff'];let kind='solo',seedNow=1;
 function begin(k,seed,l=lvl){askLv(null);cBack=false;leaveChill();lvl=l;kind=k;seedNow=seed;newLevel(seed,l);fx=[];deepT=0;time=0;endT=0;paused=false;count=3;mode='play';evCalc();RUNEV=k==='solo'||k==='net'?EV:null;chTick();RUNCH=(k==='solo'||k==='net')&&chOk(CH)&&!chMine().got?CH:null;
  P=k==='local2'||k==='local3'?COL.slice(0,k==='local2'?2:3).map((c,i)=>newP(c,'Spieler '+(i+1),i)):[dress(newP('',save.nick||'Du',0))];
  /* Jedes Powerup geht nur einmal pro Runde. Allein und online kommt es aus dem eigenen Vorrat */
- if(k==='solo'||k==='net'){P[0].dashN=Math.min(1,+save.w||0);P[0].bellN=Math.min(1,+save.b||0)}
+ if(DU)P[0].dashN=P[0].bellN=0;
+ else if(k==='solo'||k==='net'){P[0].dashN=Math.min(1,+save.w||0);P[0].bellN=Math.min(1,+save.b||0)}
  for(const p of P)p.vx=baseV(0);camX=-W*(P.length>1?.5:.16);$('menu').hidden=$('over').hidden=true;$('sound').hidden=false;$('touch').className='on';$('sound').className='play';document.activeElement?.blur();audio()}
 function scene(){newLevel(7+Math.floor(Math.random()*999));P=[Object.assign(dress(newP('','',0)),{bot:true})];count=time=endT=0;fx=[];camX=-W*.68}
 function menu(){mode='menu';paused=false;scene();$('menu').hidden=false;$('over').hidden=true;$('touch').className='';$('sound').className='';$('vchill').hidden=true;if(!cBack)leaveChill();drawMenu()}
+let overAt=0;
 function finish(){mode='over';$('oev').textContent=$('och').textContent='';$('oevb').hidden=$('ochb').hidden=true;$('touch').className='';$('sound').className='';$('over').hidden=false;const me=P[0];
  if(kind==='solo'||kind==='net'){const lv=level(save.xp);const gain=earn(me);evEarn(me);chEarn(me);save.sparks+=gain;save.coins+=gain;save.runs++;save.dist+=Math.max(0,Math.floor(me.x/12));save.mc=Math.max(save.mc,me.mc);save.xp+=score(me);save.top=[...save.top,[score(me),lvl]].sort((a,b)=>b[0]-a[0]).slice(0,5);const nl=level(save.xp);$('olv').textContent=nl>lv?'Aufgestiegen: Du bist jetzt Stufe '+nl+'!':'';const rec=score(me)>save.hs[lvl];if(rec)save.hs[lvl]=score(me);save.best=Math.max(...save.hs);store();
   $('ot').textContent=rec?'Neuer Rekord auf '+LV[lvl]+'!':'Flamme aus';$('os').textContent=me.why+'. '+score(me)+' Punkte. '+me.sp+' Funken gesammelt, auf '+LV[lvl]+' zählen sie '+mulT(lvl)+(RUNEV?.x>1?', mit Event-Bonus doppelt':'')+': '+gain+' Funken für dich. Übrig: '+(+save.w||0)+'x Windstoß, '+(+save.b||0)+'x Glasglocke.'}
  else{const s=[...P].sort((a,b)=>score(b)-score(a));$('ot').textContent=s[0].name+' gewinnt!';$('os').textContent=$('olv').textContent=''}
- $('again').textContent=kind==='net'?'Neues Rennen für alle':'Nochmal';ranks()}
+ $('again').firstChild.textContent=kind==='net'?'Neues Rennen für alle':'Nochmal';overAt=performance.now();ranks();if(DU)duFin(score(me))}
 function ranks(){const ol=$('ol');ol.textContent='';let l=[];
  if(kind==='net')l=others().filter(o=>o.r===round).map(o=>[o.n+(o.a?' (läuft noch)':''),o.s]);
  if(kind!=='solo')l.push(...P.map(p=>[p.name,score(p)]));
@@ -231,7 +233,7 @@ const ALLID=()=>KINDS.flatMap(([k,,l])=>l.map((q,i)=>k+i)).filter(item);
 function drawMenu(){if(view!=='slots')settle();
  $('purse').textContent=tsd((+save.coins||0)-pend)+' Funken';
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===view));
- $('vslots').hidden=view!=='slots';$('vinv').hidden=view!=='inv';$('vshop').hidden=view!=='shop';$('vcode').hidden=view!=='code';$('vmod').hidden=view!=='mod';$('vfr').hidden=view!=='friends';$('vev').hidden=view!=='event';$('vrk').hidden=view!=='rank';if(view==='rank')drawRk();evHead();if(view==='event')drawEv();$('vcol').hidden=view!=='coll';drawCol();drawCh();$('evb').inert=view!=='start';if(view==='friends')drawFr();$('vtrade').hidden=view!=='trade';if(view!=='trade')queueMicrotask(closeMarket);$('sound').hidden=view!=='start';$('vstart').inert=document.querySelector('#menu nav').inert=view!=='start';
+ $('vslots').hidden=view!=='slots';$('vinv').hidden=view!=='inv';$('vshop').hidden=view!=='shop';$('vcode').hidden=view!=='code';$('vmod').hidden=view!=='mod';$('vfr').hidden=view!=='friends';$('vev').hidden=view!=='event';$('vrk').hidden=view!=='rank';if(view==='rank')drawRk();evHead();if(view==='event')drawEv();$('vcol').hidden=view!=='coll';drawCol();$('vkey').hidden=view!=='keys';drawKeys();$('vduel').hidden=view!=='duel';drawDl();drawCh();$('evb').inert=view!=='start';if(view==='friends')drawFr();$('vtrade').hidden=view!=='trade';if(view!=='trade')queueMicrotask(closeMarket);$('sound').hidden=view!=='start';$('vstart').inert=document.querySelector('#menu nav').inert=view!=='start';
  $('pname').textContent=save.nick||'Namenlos';accHead();$('card').dataset.p=save.p;
  const l=level(save.xp),lo=150*(l-1)**2,hi=150*l*l;$('plev').textContent='Stufe '+l+', noch '+(hi-save.xp)+' XP bis Stufe '+(l+1);$('bar').firstChild.style.width=(save.xp-lo)/(hi-lo)*100+'%';
  $('stats').innerHTML=[['Rekord Leicht',save.hs[0]],['Rekord Normal',save.hs[1]],['Rekord Schwer',save.hs[2]],['Läufe',save.runs],['Beste Kombo',save.mc],['Meter',save.dist],['Funken gesamt',save.sparks],['XP',save.xp],['Trades',save.trades],['Sammlung',colN()]].map(([a,b])=>`<div><dt>${a}</dt><dd>${+b||0}</dd></div>`).join('');
@@ -278,7 +280,8 @@ $('menu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
  if(d.v==='friends'){frDel='';$('frmsg').hidden=true;$('vfr').querySelector('.x').focus()}
  if(d.v==='trade')openTrade();
  if(d.v==='code'){$('cmsg').textContent='';$('cwin').textContent='';$('cin').focus()}
- if(d.v==='mod')drawMod()});
+ if(d.v==='mod')drawMod();
+ if(d.v==='keys'||d.v==='duel')$(d.v==='keys'?'vkey':'vduel').querySelector('.x').focus()});
 /* ---------- Slotmaschine ----------
    Zeichen, Gewinn mal Einsatz, Chance 1 zu n, Gewicht bei Nieten. Zuerst wird das Ergebnis gezogen, genau mit den
    Chancen aus der Tabelle. Zwei Laternen bringen den Einsatz zurück. Im Schnitt kommen etwa 89 % der Einsätze zurück. */
@@ -534,14 +537,14 @@ function register(id,name){if(WEB||!owner||!accReady||!okId(id)||accs[id]||!okNa
  regQ=regQ.then(async()=>{const ref=db.doc('accounts/'+id);if(!accIdx.has(low(name))&&!(await limit(ref.get())).exists){await limit(ref.set({name,made:Date.now()}));if(!accs[id]){accs[id]={name};accIdx.set(low(name),id)}}}).catch(()=>{}).then(()=>setTimeout(()=>regBusy.delete(id),3000))}
 function banCheck(){const b=!!uid0&&!owner&&isBan(uid0);if(b){const u=bans[uid0].until;$('batx').textContent=u?'Die Sperre endet am '+new Date(u).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'})+'.':'Die Sperre gilt für immer.'}
  if(b===banned)return;banned=b;$('vban').hidden=!b;if(b){cBack=false;view='start';$('vacc').hidden=true;askLv(null);menu();if(R)$('leave').click();$('menu').inert=true}else $('menu').inert=false}
-const place=()=>mode==='play'?'lauf':mode==='chill'||cBack&&view!=='trade'?'garten':mode==='menu'&&view==='trade'?'markt':mode==='menu'&&view==='slots'?'slots':'menu';
+const place=()=>DU&&!DU.end?'duell':mode==='play'?'lauf':mode==='chill'||cBack&&view!=='trade'?'garten':mode==='menu'&&view==='trade'?'markt':mode==='menu'&&view==='slots'?'slots':'menu';
 /* Eigener Stand für die Lobby: Name, Ort und Freunde */
-function lobbySync(){banCheck();if(!room?.presence||banned)return;const v={acc:save.acc&&(accReady||!db)?save.acc.n:null,at:place(),b:save.p,hs:scMine(),pf:pfMine(),fr:[...save.fr].sort((a,b)=>!!a.ok-!!b.ok).map(f=>f.id).slice(0,40)};while(JSON.stringify(v).length>2600)v.fr.pop();
+function lobbySync(){banCheck();if(!room?.presence||banned)return;const v={acc:save.acc&&(accReady||!db)?save.acc.n:null,at:place(),b:save.p,hs:scMine(),pf:pfMine(),fr:[...save.fr].sort((a,b)=>!!a.ok-!!b.ok).map(f=>f.id).slice(0,40),...(WEB?{du:duOut&&!duOut.no?{i:duOut.i,t:duOut.t,b:duOut.b,l:duOut.l}:null,dn:duNo}:{})};while(JSON.stringify(v).length>2600)v.fr.pop();
  scSelf();const k=JSON.stringify(v);if(k!==lKey){lKey=k;room.presence(v)?.catch?.(()=>{lKey=''})}}
 setInterval(lobbySync,700);
 /* Liegt der Tab im Hintergrund, meldet sich die Lobby nicht von selbst. So speichert der Mod trotzdem weiter */
 setInterval(()=>{if(document.hidden&&room?.peers){lp=[...room.peers()];lobbyTick()}},2000);
-const PLACE={garten:'Im Dachgarten',markt:'Im Tauschmarkt',lauf:'Im Lauf',slots:'An den Slots',menu:'Im Menü'},PORD=Object.keys(PLACE);
+const PLACE={duell:'Im Duell',garten:'Im Dachgarten',markt:'Im Tauschmarkt',lauf:'Im Lauf',slots:'An den Slots',menu:'Im Menü'},PORD=Object.keys(PLACE);
 const lOn=()=>lp.filter(p=>okP(p)&&okId(p.by)&&p.by!==uid0),frOf=p=>Array.isArray(p.presence?.fr)?p.presence.fr.slice(0,40):[];
 /* Ort eines Spielers, bei mehreren offenen Fenstern der spannendste. null heißt offline */
 const whereIs=id=>{const l=lOn().filter(p=>p.by===id).map(p=>PORD.indexOf(p.presence?.at)).map(i=>i<0?PORD.length-1:i);return l.length?PORD[Math.min(...l)]:null};
@@ -551,7 +554,7 @@ const told=new Set;
 function lobbyTick(){if(uid0){let ch=false;for(const f of save.fr){const l=lOn().filter(p=>p.by===f.id&&Array.isArray(p.presence?.fr)),n=nameOn(f.id);if(n!=='Gast'&&n!==f.n){f.n=n;ch=true}if(l.length){const ok=l.some(p=>frOf(p).includes(uid0));if(ok!==!!f.ok){f.ok=ok;ch=true;if(ok){$('frmsg').hidden=true;toast(f.n+' und du seid jetzt Freunde!')}}}}if(ch)store();
   for(const i of asks())if(!told.has(i)&&mode!=='play'){told.add(i);toast(nameOn(i)+' möchte mit dir befreundet sein.')}}
  if(owner&&accReady)for(const p of lp)if(!p.sameTab&&p.kind==='viewer'&&p.by&&!isBan(p.by)&&typeof p.presence?.acc==='string')register(p.by,p.presence.acc);
- if(owner&&!WEB)for(const p of lOn())scPut(p.by,p.presence?.hs,banP(p),pfCl(p.presence?.pf));seenTick();drawRk();drawPv();
+ if(owner&&!WEB)for(const p of lOn())scPut(p.by,p.presence?.hs,banP(p),pfCl(p.presence?.pf));seenTick();drawRk();drawPv();drawDl();duInv();
  const n=asks().length;$('frn').hidden=!n;$('frn').textContent=n;drawFr();drawPl()}
 function addFr(id,out){const say=t=>{out?.(t);$('frmsg').textContent=t;$('frmsg').hidden=false};if(id===uid0)return say('Das bist du selbst.');if(save.fr.some(f=>f.id===id))return say(nameOn(id)+' steht schon in deiner Liste.');if(save.fr.length>=40)return say('Du hast schon 40 Freunde. Entferne erst jemanden.');
  const ok=asks().includes(id);save.no=save.no.filter(i=>i!==id);save.blk=save.blk.filter(i=>i!==id);save.fr.push({id,n:nameOn(id),ok});store();say(ok?nameOn(id)+' und du seid jetzt Freunde!':'Anfrage an '+nameOn(id)+' verschickt. Sie kommt an, sobald ihr beide online seid.');lobbySync();lobbyTick()}
@@ -616,7 +619,7 @@ function lobbyStart(){seenLoad();room?.onPeers?.(c=>{lp=c.peers;lobbyTick()},()=
 /* ---------- Profilfenster ---------- */
 const isBlk=i=>!!i&&save.blk.includes(i);let pvId=null,pvPf=null,pvKey='',pvSure=false,ovBack=null;
 const ovOn=()=>!$('vpv').hidden||!$('vdm').hidden;
-function ovSync(){const o=ovOn();for(const i of['menu','over','vchill'])$(i).inert=o||i==='menu'&&banned;if(o)for(const k in CK)CK[k]=0}
+function ovSync(){const o=ovOn(),q=!$('vdu').hidden;$('vpv').inert=$('vdm').inert=q;for(const i of['menu','over','vchill'])$(i).inert=o||q||i==='menu'&&banned;if(o)for(const k in CK)CK[k]=0}
 function ovShow(el){if(!ovOn())ovBack=document.activeElement;$('vpv').hidden=el!=='vpv';$('vdm').hidden=el!=='vdm';ovSync()}
 function ovClose(){$('vpv').hidden=$('vdm').hidden=true;pvId=null;dmId=null;ovSync();if(ovBack?.isConnected)ovBack.focus({preventScroll:true});else if(mode==='menu')document.querySelector(view==='start'?'nav button':'#v'+view+' .x')?.focus({preventScroll:true});ovBack=null}
 /* Solange ein Fenster offen ist, bekommt das Spiel dahinter keine Tasten */
@@ -626,10 +629,10 @@ function openPv(id){if(!okId(id)||mode==='play')return;pvId=id;pvKey='';pvSure=f
 function drawPv(){if(!pvId||$('vpv').hidden)return;const id=pvId,me=id===uid0,l=lOn().find(p=>p.by===id&&p.presence?.pf)||lOn().find(p=>p.by===id),w=me?null:whereIs(id),q=scores[id],z=seen[id],pf=me?pfCl(pfMine()):pfCl(l?.presence?.pf)||q?.pf||z?.pf||null,hs=scNew(id,me?save.hs:l?.presence?.hs||z?.s),fr=save.fr.find(f=>f.id===id),ask=asks().includes(id),n=me?nameOf(save.nick):nameOn(id)!=='Gast'?nameOn(id):seenOk(id)?z.n:'Gast',b=banOf(id);
  pvPf=pf;const key=JSON.stringify([id,w,pf,hs,fr,ask,n,b,isBlk(id),isBan(id),pvSure,!!uid0]);if(key===pvKey)return;pvKey=key;$('pvc').dataset.p=b;$('pvn').textContent=n;$('pvw').textContent=me?'Das bist du':isBan(id)?'Gesperrt':w?'Online: '+PLACE[w]:'Offline';$('pvl').textContent=pf?'Stufe '+level(pf.x):'';
  $('pvs').innerHTML=[...LV.map((t,i)=>['Rekord '+t,hs[i]]),...(pf?[['Läufe',pf.r],['Beste Kombo',pf.m],['Meter',pf.d],['Trades',pf.t],['XP',pf.x],...(pf.k?[['Sammlung',pf.k]]:[])]:[])].map(([a,b])=>`<div><dt>${a}</dt><dd>${tsd(+b||0)}</dd></div>`).join('');
- patch($('pva'),me||!uid0?'':(isBlk(id)?'':`<button class="main" data-pa="dm" data-k2="dm">Anschreiben</button>`+(fr?.ok?'<button disabled>Ihr seid Freunde</button>':fr?'<button disabled>Anfrage verschickt</button>':`<button data-pa="fr" data-k2="fr">${ask?'Freundschaft annehmen':'Freundschaft anfragen'}</button>`)+(fr?.ok&&(w==='garten'||w==='markt')&&mode==='menu'?`<button data-pa="go" data-k2="go">${w==='garten'?'Zum Dachgarten':'Zum Tauschmarkt'}</button>`:''))+`<button data-pa="blk" data-k2="blk">${isBlk(id)?'Nicht mehr blockieren':pvSure?'Wirklich blockieren?':'Blockieren'}</button>`)}
+ patch($('pva'),me||!uid0?'':(isBlk(id)?'':`<button class="main" data-pa="dm" data-k2="dm">Anschreiben</button>`+(fr?.ok?'<button disabled>Ihr seid Freunde</button>':fr?'<button disabled>Anfrage verschickt</button>':`<button data-pa="fr" data-k2="fr">${ask?'Freundschaft annehmen':'Freundschaft anfragen'}</button>`)+(fr?.ok&&(w==='garten'||w==='markt')&&mode==='menu'?`<button data-pa="go" data-k2="go">${w==='garten'?'Zum Dachgarten':'Zum Tauschmarkt'}</button>`:''))+(WEB&&w&&mode!=='play'&&!isBlk(id)?`<button data-pa="du" data-k2="du" ${w==='duell'||duBusy()?'disabled':''}>${w==='duell'?'Ist gerade im Duell':'Zum Duell fordern'}</button>`:'')+`<button data-pa="blk" data-k2="blk">${isBlk(id)?'Nicht mehr blockieren':pvSure?'Wirklich blockieren?':'Blockieren'}</button>`)}
 $('pvx').onclick=()=>ovClose();
 $('pva').onclick=e=>{const a=e.target.closest('button')?.dataset.pa,id=pvId;if(!a||!id)return;const say=t=>{$('pvm').textContent=t;$('pvm').hidden=false};
- if(a==='dm')return openDm(id);if(a==='fr')addFr(id,say);if(a==='go'){ovClose();return goFr(id)}
+ if(a==='dm')return openDm(id);if(a==='du'){ovClose();return duForm(id)}if(a==='fr')addFr(id,say);if(a==='go'){ovClose();return goFr(id)}
  if(a==='blk'){if(isBlk(id)){save.blk=save.blk.filter(i=>i!==id);say('Nicht mehr blockiert.')}else if(!pvSure){pvSure=true;say('Du siehst dann keine Nachrichten und Anfragen mehr von diesem Spieler.')}else{pvSure=false;save.blk=[id,...save.blk].slice(0,200);save.fr=save.fr.filter(f=>f.id!==id);say('Blockiert.');for(const c of[TC2,CC]){c.log=c.log.filter(m=>m.by!==id);chatDraw(c)}}store();lobbyTick()}pvKey='';drawPv()};
 /* ---------- Private Nachrichten ----------
    Alle hören denselben Raum (POSTR), deshalb ist jede Nachricht Ende zu Ende verschlüsselt: jede Seite erzeugt beim Laden ein
@@ -975,16 +978,26 @@ function cDraw(){const w0=W,x0=camX,now=performance.now(),dp=cv.width/innerWidth
   g.restore()}finally{W=w0;camX=x0}}
 let cDock=64;
 /* ---------- Eingabe ---------- */
-const MAP=[{ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',Enter:'dash',Period:'bell'},{KeyW:'up',KeyS:'down',KeyA:'left',KeyD:'right',KeyE:'dash',KeyQ:'bell'},{KeyI:'up',KeyK:'down',KeyJ:'left',KeyL:'right',KeyO:'dash',KeyU:'bell'}];
-function key(e,on){if(mode!=='play'||e.target.matches?.('input'))return;
- if(on&&paused&&e.code!=='KeyP'&&!e.repeat&&(e.code==='Space'||MAP.some(m=>m[e.code]))){paused=false;e.preventDefault();return}
- if(on&&!e.repeat&&e.code==='KeyP'&&kind!=='net'){paused=!paused;return}
- let hit=false;const one=P.length===1;
- MAP.forEach((m,i)=>{const p=one?(i<2?P[0]:null):P[i],k=m[e.code]||(e.code==='Space'&&i===0?'up':0);if(p&&k){hit=true;if(on&&!e.repeat)press(p,k);p.k[k]=on}});
+/* Belegung: 0 allein und online, 1 bis 3 für mehrere Spieler an einer Tastatur. Bis zu drei Tasten je Aktion.
+   save.keys gibt es erst, wenn jemand etwas geändert hat. KM ist umgedreht: Taste zu Aktion */
+const KACT=[['up','Springen'],['down','Rutschen'],['left','Bremsen'],['right','Gas geben'],['dash','Windstoß'],['bell','Glasglocke'],['pause','Pause']],TACT={down:'Rutschen',dash:'Wind',bell:'Glocke',up:'Sprung'};
+const KDEF=()=>[{up:['ArrowUp','KeyW','Space'],down:['ArrowDown','KeyS'],left:['ArrowLeft','KeyA'],right:['ArrowRight','KeyD'],dash:['KeyE','Enter'],bell:['KeyQ','Period'],pause:['KeyP']},{up:['ArrowUp','Space'],down:['ArrowDown'],left:['ArrowLeft'],right:['ArrowRight'],dash:['Enter'],bell:['Period']},{up:['KeyW'],down:['KeyS'],left:['KeyA'],right:['KeyD'],dash:['KeyE'],bell:['KeyQ']},{up:['KeyI'],down:['KeyK'],left:['KeyJ'],right:['KeyL'],dash:['KeyO'],bell:['KeyU']}];
+const kOk=c=>typeof c==='string'&&/^[A-Za-z0-9]{1,20}$/.test(c),kActs=t=>KACT.filter(([a])=>!t||a!=='pause');
+let KEYS=KDEF(),KM=[];if(Array.isArray(save.keys))KEYS=KEYS.map((d,t)=>{const o=save.keys[t];if(!o||typeof o!=='object')return d;return Object.fromEntries(kActs(t).map(([a])=>[a,Array.isArray(o[a])?o[a].filter(kOk).slice(0,3):d[a]]))});
+const kMap=()=>{KM=KEYS.map(k=>{const m={};for(const a in k)for(const c of k[a])m[c]??=a;return m})};kMap();
+if(!save.klab||typeof save.klab!=='object')save.klab={};
+function key(e,on){if(mode!=='play'||e.target.matches?.('input')||on&&(e.ctrlKey&&!e.code.startsWith('Control')||e.metaKey))return;
+ const ms=P.length===1?[KM[0]]:KM.slice(1,P.length+1),hits=ms.map(m=>m[e.code]),hit=hits.some(k=>k&&k!=='pause'),stop=!hit&&KM[0][e.code]==='pause';
+ if(on&&paused&&!stop&&!e.repeat&&(e.code==='Space'||hit)){paused=false;e.preventDefault();return}
+ if(stop){e.preventDefault();if(on&&!e.repeat&&kind!=='net')paused=!paused;return}
+ hits.forEach((k,i)=>{const p=P[i];if(p&&k){if(on&&!e.repeat)press(p,k);p.k[k]=on}});
  if(hit)e.preventDefault()}
 addEventListener('keydown',e=>key(e,true));addEventListener('keyup',e=>key(e,false));
+/* Nach dem Lauf startet die Leertaste sofort neu. Kurz warten, damit der letzte Sprung nicht schon zählt. Im Online-Raum erst, wenn alle fertig sind */
+addEventListener('keydown',e=>{if(e.code!=='Space'||mode!=='over'||$('over').hidden||$('over').inert||lvGo)return;const a=document.activeElement;if(a&&a!==document.body&&a!==$('again')&&$('over').contains(a))return;e.preventDefault();
+ if(e.repeat||performance.now()-overAt<350)return;if(kind==='net'&&others().some(o=>o.a&&o.r===round))return toast('Es laufen noch nicht alle ins Ziel. Warte kurz.');$('again').click()});
 addEventListener('blur',()=>{for(const p of P)if(!p.bot)p.k={};if(mode==='play'&&kind!=='net')paused=true});
-$('touch').querySelectorAll('button').forEach(b=>{const k=b.dataset.k;b.onpointerdown=e=>{e.preventDefault();if(paused){paused=false;return}press(P[0],k);P[0].k[k]=true};b.onpointerup=b.onpointercancel=b.onpointerleave=()=>{P[0].k[k]=false}});
+$('touch').querySelectorAll('button').forEach(b=>{b.onpointerdown=e=>{const k=b.dataset.k;e.preventDefault();if(paused){paused=false;return}press(P[0],k);P[0].k[k]=true};b.onpointerup=b.onpointercancel=b.onpointerleave=()=>{P[0].k[b.dataset.k]=false}});
 cv.onpointerdown=e=>{if(mode==='chill')return cTap(e);if(paused){paused=false;return}if(mode==='play'){press(P[0],'up');P[0].k.up=true}};cv.onpointerup=cv.onpointercancel=()=>{if(!P[0].bot)P[0].k.up=false};
 /* ---------- Ton: eigene Musik aus dem Synthesizer ---------- */
 let A=null,out,beat=0,nextT=0,noise;
@@ -1237,6 +1250,7 @@ function draw(){g.setTransform(sc,0,0,sc,0,cv.height-H*sc);if(cv.height>H*sc+1){
  if(RUNEV){evTok(RUNEV.t,32,112,1);txt(evAmt(P[0])+'',52,119,20,'#ffd76b')}
  if(RUNCH&&P.length===1){const v=chVal(RUNCH,P[0]),ok=v>=RUNCH.n;txt('Challenge: '+(ok?'geschafft!':tsd(v)+' von '+tsd(RUNCH.n)+(CHK[RUNCH.k].u||'')),18,RUNEV?146:112,14,ok?'#7ff0d2':'#ffd76b')}
  if(P.length===1&&W>700)txt('Tempo '+Math.round(P[0].vx/12)+' m/s',W-18,34,16,'#fff3e2','right');if(W>700)txt(LV[L.l],W-18,P.length===1?56:34,14,['#7ff0d2','#ffd76b','#ff6b57'][L.l],'right');
+ if(DU&&mode==='play'){const[a,b]=duWins(DU.me,DU.ot),o=duLive();txt('Duell '+a+' : '+b,W/2,30,20,'#ffd76b','center');txt(DU.d.n+': '+(DU.ot.r[DU.run]!=null?tsd(DU.ot.r[DU.run])+' (fertig)':o&&o.r===round?tsd(num(o.s,0,2e5)|0):'startet'),W/2,50,14,'#ffc9dd','center')}
  if(deepT>0){deepT-=1/60;g.globalAlpha=Math.min(1,deepT*2);txt('5.000 m!',W/2,140,64,'#ff6b57','center');txt('Ab jetzt wird es richtig schwer',W/2,176,24,'#ffd76b','center');g.globalAlpha=1}
  if(count>0)txt(Math.ceil(count),W/2,190,110,'#ff6b57','center');else if(time<.8&&mode==='play')txt('Los!',W/2,150,80,'#7ff0d2','center');
  if(paused)txt('Pause: Klick oder Taste',W/2,H/2,40,'#fff3e2','center')}
@@ -1288,6 +1302,127 @@ function drawCol(){if(view!=='coll')return;const el=$('vcol'),key=JSON.stringify
  ${COLG.map(([q,t,h])=>{const a=COLL.filter(i=>q.includes(rarOf(i))),c=a.filter(i=>o.has(i)).length,l=a.filter(i=>!colF||(colF===1)===o.has(i));return`<section class="cols" data-r="${q[q.length-1]}"><div class="colt"><h3>${t}</h3><b>${c===a.length?'Komplett!':c+' von '+a.length}</b></div>${bar(c,a.length)}<p class="small">${h}</p>${l.length?`<ul class="ccs">${l.map(card).join('')}</ul>`:`<p>${colF===1?'Hier hast du noch nichts.':'Hier fehlt dir nichts mehr.'}</p>`}</section>`}).join('')}
  <section class="cols team"><div class="colt"><h3>Nur für das Team</h3></div><p class="small">Zählt nicht zur Sammlung. Diesen Skin bekommen nur Leute aus dem Team.</p><ul class="ccs"><li class="cc ${o.has(TEAMI)?'on':'off lk'}" data-r="5"><canvas data-k="p" data-i="5"></canvas>${o.has(TEAMI)?'':LOCK}<b>${item(TEAMI)[0]}</b><small>${o.has(TEAMI)?'Profil':'Gesperrt'}</small></li></ul></section>`);paint(el);el.scrollTop=top}
 $('vcol').addEventListener('click',e=>{const b=e.target.closest('button');if(b?.dataset.cf){colF=+b.dataset.cf;drawCol()}});
+/* ---------- Steuerung ändern ---------- */
+let kT=0,kCap=null,kSwap=-1,LAY=null;navigator.keyboard?.getLayoutMap?.().then(m=>{LAY=m;kHint();if(view==='keys')drawKeys()}).catch(()=>{});
+const KN={ArrowUp:'Pfeil hoch',ArrowDown:'Pfeil runter',ArrowLeft:'Pfeil links',ArrowRight:'Pfeil rechts',Space:'Leertaste',Enter:'Enter',NumpadEnter:'Num Enter',Period:'Punkt',Comma:'Komma',ShiftLeft:'Shift links',ShiftRight:'Shift rechts',ControlLeft:'Strg links',ControlRight:'Strg rechts',Backspace:'Rücktaste',Delete:'Entf',Insert:'Einfg',Home:'Pos1',End:'Ende',PageUp:'Bild auf',PageDown:'Bild ab'};
+const kName=c=>{if(KN[c])return KN[c];const q=LAY?.get?.(c)||save.klab[c];if(/^Numpad\d$/.test(c))return'Num '+c.slice(6);if(typeof q==='string'&&q.trim()&&q.length<3)return q.toUpperCase();return c.replace(/^(Key|Digit)/,'')};
+const orT=(t,a)=>{const l=KEYS[t][a].map(kName);return l.length?l.length>1?l.slice(0,-1).join(', ')+' oder '+l[l.length-1]:l[0]:'keine Taste'};
+function kHint(){$('khint').textContent=kActs(0).map(([a,n])=>n+': '+orT(0,a)).join('. ')+'. Zweimal springen macht einen Doppelsprung.'}
+function kTouch(){const d=['down','dash','bell','up'],t=Array.isArray(save.tb)&&save.tb.length===4&&d.every(a=>save.tb.includes(a))?save.tb:d;[...$('touch').children].forEach((b,i)=>{b.dataset.k=t[i];b.textContent=TACT[t[i]]});return t}
+function drawKeys(){if(view!=='keys'){kCap=null;kSwap=-1;return}for(const b of $('ktabs').children)b.setAttribute('aria-pressed',+b.dataset.kt===kT);
+ $('kinfo').textContent=kT?'Diese Tasten gelten, wenn ihr zu zweit oder zu dritt an einer Tastatur spielt.':'Diese Tasten gelten, wenn du allein, online oder im Duell spielst. Tippe ein Feld an und drück dann die Taste, die du haben willst.';
+ patch($('klist'),kActs(kT).map(([a,n])=>`<div class="kr"><b>${n}${KEYS[kT][a].length?'':'<small>Keine Taste belegt</small>'}</b>${[0,1,2].map(i=>{const c=KEYS[kT][a][i],on=kCap&&kCap.a===a&&kCap.i===i;return`<button data-ka="${a}" data-ki="${i}" data-k2="${a+i}" class="${c?'':'no'}" aria-pressed="${!!on}" aria-label="${n}, Taste ${i+1}: ${c?esc(kName(c)):'leer'}">${on?'Drück…':c?esc(kName(c)):'+'}</button>`}).join('')}</div>`).join(''));$('kclear').hidden=!(kCap&&KEYS[kT][kCap.a][kCap.i]);
+ patch($('ktouch'),kTouch().map((a,i)=>`<button data-ts="${i}" data-k2="t${i}" aria-pressed="${kSwap===i}">${TACT[a]}</button>`).join(''))}
+const kSay=t=>$('kmsg').textContent=t,kSave=()=>{save.keys=KEYS;kMap();kHint();store();drawKeys()};
+$('vkey').addEventListener('click',e=>{const b=e.target.closest('button'),d=b?.dataset;if(!d||d.v)return;
+ if(d.kt){kT=+d.kt;kCap=null;kSay('')}
+ else if(d.ka){kCap={a:d.ka,i:+d.ki};kSay('Drück jetzt die Taste für „'+KACT.find(q=>q[0]===d.ka)[1]+'“. Esc bricht ab.')}
+ else if(d.ts){const i=+d.ts;if(kSwap<0)kSwap=i;else{const t=[...kTouch()];[t[i],t[kSwap]]=[t[kSwap],t[i]];kSwap=-1;save.tb=t;store()}}
+ else if(b.id==='kclear'&&kCap){KEYS[kT][kCap.a].splice(kCap.i,1);kCap=null;kSay('Taste entfernt.');return kSave()}
+ else if(b.id==='kdef'){KEYS[kT]=KDEF()[kT];kCap=null;kSay('Die Standardtasten sind wieder da.');return kSave()}
+ drawKeys()});
+/* Wartet das Fenster auf eine Taste, bekommt sie sonst niemand. Liegt sie schon woanders, wandert sie hierher */
+addEventListener('keydown',e=>{if(!kCap||view!=='keys'||mode!=='menu')return;e.preventDefault();e.stopImmediatePropagation();if(e.repeat)return;const c=e.code;
+ if(c==='Escape'){kCap=null;kSay('');return drawKeys()}if(!kOk(c)||/^(F\d+|Tab|Meta.*|Alt.*|ContextMenu|CapsLock|PrintScreen|Unidentified)$/.test(c))return kSay('Diese Taste geht nicht. Nimm eine andere.');
+ const{a,i}=kCap,nm=KACT.find(q=>q[0]===a)[1];let from='';if(e.key?.length===1&&e.key.trim())save.klab[c]=e.key;
+ for(const t of kT?[1,2,3]:[0])for(const q in KEYS[t]){const j=KEYS[t][q].indexOf(c);if(j<0||t===kT&&q===a)continue;KEYS[t][q].splice(j,1);from=' Bei „'+KACT.find(z=>z[0]===q)[1]+'“'+(t!==kT?' von Spieler '+t:'')+' ist sie jetzt weg.'}
+ const l=KEYS[kT][a],o=l.indexOf(c);if(o>=0&&o!==i)l.splice(o,1);l[Math.min(i,l.length)]=c;kCap=null;kSay('„'+kName(c)+'“ ist jetzt '+nm+'.'+from);kSave()},true);
+kHint();kTouch();
+/* ---------- Duell um Funken ----------
+   Einladung: Feld du in der Lobby {i Duell, t an wen, b Einsatz, l Schwierigkeit}, abgelehnt wird mit dn. Danach zählt nur noch
+   der Stand auf dem Server (WEB.duel), der auch bleibt, wenn jemand die Seite schließt. Jeder schreibt nur seinen eigenen Teil:
+   in dabei, c zurückgetreten, g bereit für Runde, p angefangene Runde, r Punkte je Runde, gu aufgegeben, cl „der andere ist weg“,
+   f 'w' = deshalb gewonnen, z abgerechnet. Der Einsatz liegt ab dem Beitritt in save.duel und wird genau einmal ausgezahlt.
+   Damit beide immer zum selben Ergebnis kommen: erst den eigenen Teil schreiben, dann frisch vom Server lesen, dann entscheiden.
+   cl und die letzten Punkte können sich so nicht übersehen, und wer cl beim anderen sieht, wartet dessen Entscheidung ab.
+   Der Gastgeber (h) tritt erst bei, wenn der andere dabei ist. Hat der andere c gesetzt, gilt das Duell nie. */
+const DMIN=10,DMAX=500,DAWAY=30000;let DU=null,duOut=null,duTo=null,duL=0,duNo=[],duKey='',duIK='',dlKey='',duHeard='';
+if(save.duel&&!(typeof save.duel.i==='string'&&typeof save.duel.o==='string'&&save.duel.b>=DMIN&&save.duel.b<=DMAX))save.duel=null;save.duw=+save.duw||0;save.dul=+save.dul||0;
+const duBusy=()=>!!(save.duel||duOut&&!duOut.no||DU&&!DU.end),duCl=q=>{q=q&&typeof q==='object'?q:{};return{...q,g:num(q.g,0,3)|0,p:num(q.p,0,3)|0,r:(Array.isArray(q.r)?q.r:[]).slice(0,3).map(v=>num(v,0,2e5)|0)}};
+const duN=(a,b)=>Math.min(a.r.length,b.r.length),duWins=(a,b)=>{const w=[0,0];for(let k=0;k<duN(a,b);k++)if(a.r[k]!==b.r[k])w[a.r[k]>b.r[k]?0:1]++;return w};
+/* 1 gewonnen, -1 verloren, 0 unentschieden, null läuft noch. Bei gleich vielen Runden zählen alle Punkte zusammen */
+function duRes(a,b){const[x,y]=duWins(a,b),sum=q=>q.r.reduce((n,v)=>n+v,0);if(x>1)return 1;if(y>1)return-1;return duN(a,b)<3?null:Math.sign(x-y||sum(a)-sum(b))}
+/* Warte ich (a) gerade auf den anderen (b)? */
+const duWait=(a,b)=>{const k=duN(a,b);return a.r.length>k||b.r.length===k&&a.g>k&&b.g<=k};
+const duLive=()=>DU&&peersNow.find(p=>p.by===DU.d.o)?.presence||null;
+const duShow=v=>{const o=$('vdu').hidden;$('vdu').hidden=!v;$('duf').hidden=v!=='f';$('dug').hidden=v!=='g';if(o!==!v)ovSync()};
+const duClose=()=>{duShow('');if(mode==='over')menu();else if(mode==='menu')document.querySelector(view==='start'?'#dustart':'#v'+view+' .x')?.focus({preventScroll:true})};
+/* Einladen */
+function duForm(id){if(!WEB||mode==='play'||duBusy())return;if(!whereIs(id))return toast('Der Spieler ist gerade nicht online.');duTo=id;duL=save.lvl||0;$('duh').textContent='Duell gegen '+nameOn(id);$('dub').value=Math.max(DMIN,Math.min(DMAX,save.dub||50,save.coins|0));duF();duShow('f');$('dub').focus()}
+function duF(){const v=+$('dub').value;for(const b of $('duf').querySelectorAll('[data-db]')){b.setAttribute('aria-pressed',+b.dataset.db===v);b.disabled=+b.dataset.db>save.coins}for(const b of $('duf').querySelectorAll('[data-dl]'))b.setAttribute('aria-pressed',+b.dataset.dl===duL);const bad=!Number.isInteger(v)||v<DMIN||v>DMAX;
+ $('dum').textContent=save.coins<DMIN?'Du brauchst mindestens 10 Funken.':bad?'Der Einsatz geht von 10 bis 500 Funken.':v>save.coins?'So viele Funken hast du nicht. Du hast '+tsd(save.coins)+'.':'Der Gewinner bekommt '+tsd(v*2)+' Funken. Du hast '+tsd(save.coins)+'.';const go=$('duf').querySelector('[data-du=send]');go.disabled=bad||v>save.coins;return!go.disabled&&v}
+$('dub').oninput=duF;$('dub').onkeydown=e=>{if(e.key==='Enter')$('duf').querySelector('[data-du=send]').click()};
+const invOf=()=>{for(const p of lOn()){const q=p.presence?.du;if(q&&typeof q==='object'&&q.t===uid0&&!isBlk(p.by)&&typeof q.i==='string'&&/^[a-z0-9]{8,24}$/.test(q.i)&&Number.isInteger(q.b)&&q.b>=DMIN&&q.b<=DMAX&&[0,1,2].includes(q.l)&&!duNo.includes(q.i))return{i:q.i,o:p.by,n:nameOn(p.by),b:q.b,l:q.l}}return null};
+function duSend(o,b,l){if(duBusy()||save.coins<b||mode==='play')return;const v=invOf();if(v&&v.o===o&&v.b===b&&v.l===l)return duJoin(v);
+ const i=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>'abcdefghijklmnopqrstuvwxyz234567'[x&31]).join(''),rec=WEB.duel(i);if(DU?.end)DU=null;save.dub=b;store();
+ duOut={i,t:o,n:nameOn(o),b,l,rec,till:Date.now()+45000,no:''};rec.on(q=>{const a=q[o];if(duOut?.i!==i||duOut.no||!a?.in||a.c)return;if(save.coins<b||save.duel)return duBack('Du hast nicht mehr genug Funken.');rec.close();const d={i,o,n:duOut.n,b,l,h:1};duOut=null;duPay(d)});duKey='';lobbySync();duDraw();duShow('g');$('dug').querySelector('button')?.focus()}
+function duBack(t){if(!duOut)return;duOut.rec.close();duOut.no=t||'x';lobbySync();if(t)duDraw();else{duOut=null;duClose()}}
+/* Einsatz hinlegen und beitreten */
+function duPay(d){save.coins-=d.b;save.duel=d;store();if(mode==='menu')drawMenu();audio();sfx('go');duOpen(d)}
+function duJoin(v){if(save.duel||DU&&!DU.end||mode==='play'||save.coins<v.b)return;if(duOut){duOut.rec.close();duOut=null}ovClose();askLv(null);duPay({...v,h:0});duInv();lobbySync()}
+function duInv(){const v=WEB&&mode!=='play'&&!save.duel&&!(DU&&!DU.end)&&!banned?invOf():null,k=JSON.stringify([v,v&&save.coins>=v.b]);if(k===duIK)return;duIK=k;$('dui').hidden=!v;if(!v)return;if(duHeard!==v.i){duHeard=v.i;if(A)sfx('bell')}
+ patch($('dui'),`<p><b>${esc(v.n)}</b> fordert dich zum Duell heraus: <b>${v.b} Funken</b> Einsatz, ${LV[v.l]}, bis zu 3 Runden.</p>${save.coins<v.b?'<p>Dafür hast du nicht genug Funken.</p>':''}<div class="row"><button class="main" data-du="yes" data-k2="y" ${save.coins<v.b?'disabled':''}>Annehmen</button><button data-du="no" data-k2="n">Ablehnen</button></div>`)}
+$('dui').onclick=e=>{const a=e.target.closest('button')?.dataset.du,v=invOf();if(!a)return;if(!v)return duInv();if(a==='yes')return duJoin(v);duNo=[v.i,...duNo].slice(0,5);lobbySync();duInv()};
+/* Verbinden, auch wieder nach dem Neuladen */
+function duOpen(d){const rec=WEB.duel(d.i),D=DU={d,rec,me:duCl(),ot:duCl(),ok:false,t0:Date.now(),run:null,sc:null,auto:0,rdy:false,at:0,sig:'',tick:Date.now(),busy:false,more:false,end:null,sure:false,out:false};if(R){const r=R;R=null;peersNow=[];$('lobby').hidden=true;net('Raum verlassen.');r.leave().catch(()=>{})}
+ rec.on(q=>{if(DU!==D&&!D.end)return;duTake(D,q);if(D.end){if(D.out&&(D.ot.z||!D.ot.in)){rec.close();rec.drop()}return}duStep()});
+ const live=async()=>{try{room=room||await cap('room');const m=await room.join('duell-'+d.i);if(DU!==D||D.end)return m.leave();R=m;m.onPeers(c=>{if(R===m){peersNow=c.peers;if(mode!=='play')duDraw()}},()=>{})}catch(e){if(DU===D&&!D.end)setTimeout(live,3000)}};live();duKey='';duDraw();duShow('g')}
+const duTake=(D,q)=>{D.me=duCl(q[uid0]);D.ot=duCl(q[D.d.o]);D.ok=true},duPut=async(D,o)=>{await D.rec.put(o);Object.assign(D.me,o)},duRead=async D=>duTake(D,await D.rec.read());
+async function duStep(){const D=DU;if(!D||D.end||!D.ok)return duDraw();if(D.busy){D.more=true;return}D.busy=true;
+ try{do{D.more=false;await duGo(D)}while(D.more&&!D.end)}catch(e){}D.busy=false;duDraw()}
+async function duGo(D){const d=D.d,now=Date.now();if(D.end)return;
+ if(D.me.c||D.ot.c)return duEnd(D,0,'void');
+ if(d.h){if(!D.ot.in)return duEnd(D,0,'void');if(!D.me.in)await duPut(D,{in:1})}
+ else{if(!D.me.in)await duPut(D,{in:1});if(!D.ot.in){if(now-D.t0<15000)return;await duPut(D,{c:1});return duEnd(D,0,'void')}}
+ if(D.ot.f==='w')return duEnd(D,-1,'weg');if(D.me.f==='w')return duEnd(D,1,'weg');if(D.me.gu)return duEnd(D,-1,'auf');if(D.ot.gu)return duEnd(D,1,'auf');
+ if(D.me.cl){await duRead(D);if(D.ot.f==='w'||D.ot.gu){D.more=true;return}D.at=0;if(!duWait(D.me,D.ot))return duPut(D,{cl:0});await duPut(D,{f:'w'});return duEnd(D,1,'weg')}
+ if(D.ot.cl)return;
+ /* Eine angefangene Runde, die es auf dieser Seite nicht mehr gibt, zählt 0 Punkte. Sonst könnte man sie einfach wiederholen */
+ if(D.run==null&&D.sc==null&&D.me.p>D.me.r.length)D.sc=0;
+ if(D.sc!=null){await duPut(D,{r:[...D.me.r,D.sc]});D.sc=null;D.run=null}
+ let v=duRes(D.me,D.ot);if(v!=null){await duRead(D);if(D.ot.cl||D.ot.f){D.more=!!D.ot.f;return}v=duRes(D.me,D.ot);if(v!=null)return duEnd(D,v,'');return}
+ const k=duN(D.me,D.ot);
+ if(D.me.r.length===k&&D.run==null){if(D.me.g<=k){D.auto||=now+(k?8000:5000);if(now<D.auto&&!D.rdy)return;await duPut(D,{g:k+1});D.auto=0;D.rdy=false;D.more=true;return}
+  if(D.ot.g>k){D.run=k;try{await duPut(D,{p:k+1})}catch(e){D.run=null;throw e}if(D.end)return;D.at=0;D.sure=false;duShow('');round=k+1;begin('net',hash(d.i+':'+k),d.l);send(true);return}}
+ /* Rührt sich der andere zu lange nicht, gewinne ich. Eigene Aussetzer zählen nicht mit */
+ if(!duWait(D.me,D.ot)){D.at=0;D.sig='';return}const l=duLive(),sig=JSON.stringify([D.ot.g,D.ot.p,D.ot.r,l&&l.x,l&&l.r]);if(sig!==D.sig||!D.at||!WEB.online()){D.sig=sig;D.at=now}else if(now-D.at>DAWAY){await duPut(D,{cl:1});D.more=true}}
+function duEnd(D,v,why){if(D.end)return;D.end={v,why};const d=D.d;if(save.duel?.i===d.i){save.duel=null;save.coins+=v>0?d.b*2:v<0?0:d.b;if(why!=='void'){if(v>0)save.duw++;if(v<0)save.dul++}store()}
+ if(mode==='play'){mode='over';$('touch').className='';$('sound').className=''}if(R){const r=R;R=null;peersNow=[];r.leave().catch(()=>{})}
+ D.rec.put({z:1}).catch(()=>{}).then(()=>{D.out=true;if(D.ot.z||!D.ot.in){D.rec.close();D.rec.drop()}else setTimeout(()=>D.rec.close(),60000)});
+ if(mode==='menu')drawMenu();if(v>0)sfx('bell');else if(v<0)sfx('out');duKey='';duDraw();duShow('g');$('dug').querySelector('button')?.focus()}
+/* Ein Lauf im Duell ist vorbei */
+function duFin(v){$('over').hidden=true;const D=DU;if(D.end)return;D.sc=v;D.sure=false;duKey='';duDraw();duShow('g');duStep()}
+setInterval(()=>{const D=DU,now=Date.now();if(D&&!D.end){if(now-D.tick>5000)D.at=0;D.tick=now;if(mode!=='play'||duN(D.me,D.ot)<D.me.r.length)duStep()}
+ if(duOut&&!duOut.no){const p=lOn().find(p=>p.by===duOut.t);if(lOn().some(p=>p.by===duOut.t&&Array.isArray(p.presence?.dn)&&p.presence.dn.includes(duOut.i)))duBack(duOut.n+' hat abgelehnt.');else if(!p)duBack(duOut.n+' ist nicht mehr online.');else if(now>duOut.till)duBack(duOut.n+' hat nicht geantwortet.');else duDraw()}},500);
+function duDraw(){if(mode==='play'&&!(DU&&DU.end))return;let h='',x=null;const bt=(a,t,c='')=>`<button class="${c}" data-du="${a}" data-k2="${a}">${t}</button>`;
+ if(duOut)h=duOut.no?`<h2>Kein Duell</h2><p role="status">${esc(duOut.no)}</p><div class="row">${bt('ok','Schließen','main')}</div>`:`<h2>Warte auf ${esc(duOut.n)}</h2><p>${duOut.b} Funken Einsatz, ${LV[duOut.l]}. Noch ${Math.max(0,Math.ceil((duOut.till-Date.now())/1000))} Sekunden.</p><div class="row">${bt('off','Zurückziehen')}</div>`;
+ else if(DU){const D=DU,d=D.d,me=D.me,ot=D.ot,[a,b]=duWins(me,ot),k=duN(me,ot),n=esc(d.n),l=duLive(),mine=D.sc!=null&&me.r.length===k?[...me.r,D.sc]:me.r,E=D.end;let t='';
+  if(E)t=E.why==='void'?n+(d.h?' ist abgesprungen.':' ist nicht beigetreten.')+' Du hast deinen Einsatz zurück.':E.v>0?(E.why==='weg'?n+' ist nicht zurückgekommen. ':E.why==='auf'?n+' hat aufgegeben. ':'')+'Du bekommst den ganzen Einsatz: '+tsd(d.b*2)+' Funken!':E.v<0?(E.why==='weg'?'Du warst zu lange weg. ':E.why==='auf'?'Du hast aufgegeben. ':'')+n+' bekommt den Einsatz.':'Genau gleich viele Punkte! Jeder bekommt seinen Einsatz zurück.';
+  else if(!D.ok)t='Verbinde…';else if(!ot.in)t='Warte, bis '+n+' beitritt…';else if(ot.cl)t='Prüfe die Verbindung…';
+  else if(duRes(me,ot)!=null)t='Ergebnis wird geprüft…';
+  else if(mine.length>k||me.g>k){const s=D.at&&Date.now()-D.at>8000?Math.max(0,Math.ceil((DAWAY-(Date.now()-D.at))/1000)):-1;t=s>=0?n+' meldet sich nicht. Noch '+s+' Sekunden, dann gewinnst du.':mine.length>k?n+' läuft noch…':'Warte auf '+n+'…'}
+  else t='Runde '+(k+1)+' startet in '+Math.max(0,Math.ceil(((D.auto||Date.now()+5000)-Date.now())/1000))+' Sekunden.';
+  const can=!E&&D.ok&&ot.in&&!ot.cl&&!me.cl&&mine.length===k&&D.run==null&&duRes(me,ot)==null;
+  h=`<h2>${E?E.why==='void'?'Kein Duell':E.v>0?'Duell gewonnen!':E.v<0?'Duell verloren':'Unentschieden':'Duell um '+tsd(d.b*2)+' Funken'}</h2><div class="duv"><b>Du</b><strong>${a} : ${b}</strong><b>${n}</b></div>
+  <ol class="dur">${[0,1,2].map(i=>{const p=mine[i],q=ot.r[i],f=p!=null&&q!=null;return`<li><span class="${f&&p>q?'w':''}">${p!=null?tsd(p):'–'}</span><small>Runde ${i+1}</small><span class="${f&&q>p?'w':''}">${q!=null&&(p!=null||E)?tsd(q):q!=null?'fertig':!E&&i===k&&p!=null&&l?.r===i+1?tsd(num(l.s,0,2e5)|0)+' …':'–'}</span></li>`}).join('')}</ol><p role="status">${t}</p>
+  <div class="row">${E?(E.why!=='void'&&save.coins>=d.b&&whereIs(d.o)?bt('re','Revanche','main'):'')+bt('ok','Schließen',E.why==='void'||save.coins<d.b?'main':''):can?(me.g<=k?bt('rdy','Bereit','main'):'')+bt('gu',D.sure?'Wirklich aufgeben und den Einsatz verlieren?':'Aufgeben'):''}</div>`}
+ else return;if(h!==duKey){duKey=h;patch($('dug'),h)}}
+$('vdu').onclick=async e=>{const b=e.target.closest('button'),a=b?.dataset;if(!a)return;const D=DU;
+ if(a.db){$('dub').value=a.db;return duF()}if(a.dl){duL=+a.dl;return duF()}
+ if(a.du==='x')return duClose();if(a.du==='send'){const v=duF();if(v){save.lvl=duL;if(!whereIs(duTo)){$('dum').textContent='Der Spieler ist nicht mehr online.';return}duSend(duTo,v,duL)}return}
+ if(a.du==='off')return duBack('');if(a.du==='ok'){duOut=null;if(D?.end)DU=null;return duClose()}
+ if(a.du==='re'&&D?.end)return duSend(D.d.o,D.d.b,D.d.l);
+ if(!D||D.end)return;if(a.du==='rdy'){D.rdy=true;return duStep()}
+ if(a.du==='gu'){if(!D.sure){D.sure=true;return duDraw()}if(D.busy||D.run!=null||D.me.r.length>duN(D.me,D.ot))return;D.busy=true;try{await duPut(D,{gu:1});duEnd(D,-1,'auf')}catch(x){}D.busy=false}};
+addEventListener('keydown',e=>{if($('vdu').hidden)return;if(e.key==='Escape'){e.preventDefault();if(!$('duf').hidden)duClose()}e.stopImmediatePropagation()},true);
+/* Wer gerade online ist */
+function drawDl(){if(view!=='duel'||mode!=='menu')return;const l=[...new Set(lOn().map(p=>p.by))].filter(i=>!isBlk(i)).map(i=>({i,n:nameOn(i),w:whereIs(i),b:banOf(i)})).filter(q=>q.n!=='Gast').sort((a,b)=>a.n.localeCompare(b.n)).slice(0,60),key=JSON.stringify([l,save.duw,save.dul,duBusy(),save.coins>=DMIN]);if(key===dlKey&&$('dul').firstChild)return;dlKey=key;$('dust').textContent='Bisher: '+save.duw+' gewonnen, '+save.dul+' verloren';
+ patch($('dul'),`<div class="box"><h3>Gerade online</h3>${save.coins<DMIN?'<p>Du brauchst mindestens 10 Funken für ein Duell.</p>':''}${l.length?l.map(q=>`<div class="fr"><i class="on"></i><span><button class="bnr" data-b="${q.b}" data-pv="${esc(q.i)}" data-k2="p${esc(q.i)}"><span class="bn">${esc(q.n)}</span></button><small>${PLACE[q.w]}</small></span><button class="go" data-dg="${esc(q.i)}" data-k2="g${esc(q.i)}" ${q.w==='duell'||duBusy()||save.coins<DMIN?'disabled':''}>Herausfordern</button></div>`).join(''):'<p>Gerade ist sonst niemand online. Schick deinen Freunden den Link!</p>'}</div>`)}
+$('dul').onclick=e=>{const i=e.target.closest('button')?.dataset.dg;if(i)duForm(i)};
+$('navdu').hidden=$('dustart').hidden=!WEB;
+/* Ein Duell, das beim Schließen noch lief, geht weiter, sobald die Anmeldung da ist */
+if(WEB&&save.duel){const t=setInterval(()=>{if(!uid0||!room)return;clearInterval(t);if(save.duel&&!DU)duOpen(save.duel)},200)}
+
 menu();requestAnimationFrame(frame);
-if(location.protocol==='file:')self.__t={get EV(){return EV},get RUNEV(){return RUNEV},evMark,EVT,get accs(){return accs},get mp(){return mp},seats,others,cOther,rude,me,bub,get cg(){return cg},pull,SLOT,PAIR,RAR,RN,SHOP,icon,figure,tsd,dress,set flat(v){flat=v},set g(v){g=v||G},step,draw,grow,crumble,newLevel,box,get L(){return L},set time(v){time=v},get time(){return time},begin,save,sim,get P(){return P},get mode(){return mode},newP,botRun(seed){newLevel(seed);P=[Object.assign(newP('#fff','',0),{bot:true})];mode='play';count=0;time=0;endT=0;camX=0;let i=0;while(P[0].alive&&i<120*120){sim(S);if(i++%120===0)prune()}return[Math.round(P[0].x),P[0].why]}};
+if(location.protocol==='file:')self.__t={get DU(){return DU},get KM(){return KM},duStep,get duOut(){return duOut},get EV(){return EV},get RUNEV(){return RUNEV},evMark,EVT,get accs(){return accs},get mp(){return mp},seats,others,cOther,rude,me,bub,get cg(){return cg},pull,SLOT,PAIR,RAR,RN,SHOP,icon,figure,tsd,dress,set flat(v){flat=v},set g(v){g=v||G},step,draw,grow,crumble,newLevel,box,get L(){return L},set time(v){time=v},get time(){return time},begin,save,sim,get P(){return P},get mode(){return mode},newP,botRun(seed){newLevel(seed);P=[Object.assign(newP('#fff','',0),{bot:true})];mode='play';count=0;time=0;endT=0;camX=0;let i=0;while(P[0].alive&&i<120*120){sim(S);if(i++%120===0)prune()}return[Math.round(P[0].x),P[0].why]}};
 }
