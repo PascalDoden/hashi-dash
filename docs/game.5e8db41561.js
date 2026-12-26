@@ -325,7 +325,9 @@ $('olvl').onclick=()=>askLv(l=>kind==='net'?startNet(l):begin(kind,rs(),l));
 $('again').onclick=()=>kind==='net'?startNet(lvl):begin(kind,rs(),lvl);$('back').onclick=menu;
 /* ---------- Chat ----------
    Nachrichten reisen in den Anwesenheitsdaten mit, gespeichert wird nichts. Der Wortfilter läuft beim Senden und
-   noch einmal beim Empfangen, damit auch eine veränderte Seite nichts durchbringt. */
+   noch einmal beim Empfangen, damit auch eine veränderte Seite nichts durchbringt.
+   Wer einen Ort betritt, fängt mit leerem Chat an (chatNew), was vorher geschrieben wurde, bleibt weg. Mit ttl verpufft
+   jede Nachricht nach so vielen Millisekunden. */
 const LOOK={'0':'o','1':'i','3':'e','4':'a','5':'s','7':'t','@':'a','$':'s','!':'i','|':'i','а':'a','е':'e','о':'o','р':'p','с':'c','х':'x','у':'y','і':'i','к':'k','ä':'ae','ö':'oe','ü':'ue'};
 const rx=w=>w.replace(/ss|([a-z])\1|[a-z]/g,m=>m==='ss'?'(?:ß|[s*]{2,})':m[1]?`[${m[0]}*]{2,}`:`[${m}*]+`),any=(l,a='',b='')=>new RegExp(a+'(?:'+l.split(' ').map(rx).join('|')+')'+b);
 /* überall im Wort, am Wortanfang, nur als ganzes Wort, über Wortgrenzen hinweg */
@@ -339,11 +341,13 @@ function rude(t){const w=String(t).toLowerCase().split(/\s+/).map(q=>/[a-zа-я�
  for(const q of[...w,'xxxxx']){if(hit(q))return true;if(q.length<4)run+=q;else{if(run.length>3&&R5.test(run))return true;run=''}}
  return R4.test(w.join(''))}
 const plainT=(t,n)=>String(t??'').replace(/[\p{C}\p{Zl}\p{Zp}]/gu,' ').replace(/\s+/g,' ').trim().slice(0,n),NM=new Map,nameOf=n=>{if(typeof n!=='string')return'Gast';n=n.slice(0,40);if(NM.has(n))return NM.get(n);const q=plainT(n,12),v=q&&!rude(q)?q:'Gast';if(NM.size>500)NM.clear();NM.set(n,v);return v};
-const CLEN=100,mkChat=(box,hint,pub)=>({box,hint,pub,log:[],mine:[],seen:new Set,at:0,fresh:0});
-function chatDraw(c){const el=$(c.box),end=el.scrollHeight-el.scrollTop-el.clientHeight<40;el.textContent='';
+const CLEN=100,mkChat=(box,hint,pub,ttl=0)=>({box,hint,pub,ttl,join:0,log:[],mine:[],seen:new Set,at:0,fresh:0});
+function chatNew(c){c.log=[];c.mine=[];c.fresh=0;c.join=Date.now();$(c.hint).hidden=true;chatDraw(c)}
+const PUFF=600;function chatOld(c){const n=c.log.length;c.log=c.log.filter(m=>m.e+PUFF>Date.now());if(c.log.length!==n)chatDraw(c)}
+function chatDraw(c){const el=$(c.box);if(c.ttl)el.hidden=!c.log.length;const end=el.scrollHeight-el.scrollTop-el.clientHeight<40;el.textContent='';
  if(!c.log.length){const p=document.createElement('p');p.textContent='Noch keine Nachrichten. Sag doch mal Hallo!';el.append(p)}
- for(const m of c.log){const p=document.createElement('p'),q=document.createElement('span'),b=document.createElement(m.by?'button':'b');p.className='bnr';p.dataset.b=m.b;b.className=m.by?'bn nm':'bn';if(m.by)p.dataset.pv=b.dataset.pv=m.by;b.textContent=m.n;q.append(b,': ');q.append(m.t);p.append(q);el.append(p)}if(end)el.scrollTop=1e6;chatHead()}
-function chatAdd(c,m){c.log.push(m);c.log.sort((a,b)=>a.s-b.s);c.log=c.log.slice(-50);chatDraw(c)}
+ for(const m of c.log){const p=document.createElement('p'),q=document.createElement('span'),b=document.createElement(m.by?'button':'b');p.className='bnr';p.dataset.b=m.b;if(m.e){p.classList.add('puff');p.style.animationDelay=m.e-Date.now()+'ms'}b.className=m.by?'bn nm':'bn';if(m.by)p.dataset.pv=b.dataset.pv=m.by;b.textContent=m.n;q.append(b,': ');q.append(m.t);p.append(q);el.append(p)}if(end)el.scrollTop=1e6;chatHead()}
+function chatAdd(c,m){if(c.ttl){m.e=Date.now()+c.ttl;setTimeout(chatOld,c.ttl+PUFF+30,c)}c.log.push(m);c.log.sort((a,b)=>a.s-b.s);c.log=c.log.slice(-50);chatDraw(c)}
 function chatSend(c,inp){const t=plainT(inp.value,CLEN),h=$(c.hint),say=x=>{h.textContent=x;h.hidden=!x};if(!t)return;
  if(rude(t))return say('Nicht gesendet: Da ist ein böses Wort drin. Schreib es bitte netter.');
  if(Date.now()-c.at<1000)return say('Nicht so schnell, warte kurz.');
@@ -351,9 +355,9 @@ function chatSend(c,inp){const t=plainT(inp.value,CLEN),h=$(c.hint),say=x=>{h.te
 /* Neue Nachrichten der anderen übernehmen. each bekommt jede frische Nachricht */
 function chatHear(c,peers,each){for(const p of peers){if(!okP(p)||isBlk(p.by))continue;const l=p.presence?.m;if(!Array.isArray(l))continue;
   for(const m of l.slice(0,4)){if(!m||typeof m.t!=='string'||typeof m.i!=='string'||typeof m.s!=='number')continue;const k=p.peer+m.i.slice(0,20);if(c.seen.has(k))continue;if(c.seen.size>4000)c.seen.clear();c.seen.add(k);
-   const t=plainT(m.t,CLEN);if(!t||rude(t))continue;const now=Date.now(),s=Math.min(now,m.s)||now;c.fresh++;chatAdd(c,{t,s,n:nameP(p),b:banP(p),by:okId(p.by)&&p.by!==uid0?p.by:null});if(now-s<8000)each?.(p.peer,t)}}}
+   const t=plainT(m.t,CLEN),now=Date.now();if(!t||rude(t)||now-c.join<2000&&m.s<c.join)continue;const s=Math.min(now,m.s)||now;c.fresh++;chatAdd(c,{t,s,n:nameP(p),b:banP(p),by:okId(p.by)&&p.by!==uid0?p.by:null});if(now-s<8000)each?.(p.peer,t)}}}
 const banP=p=>num(p?.presence?.b,0,PROFS.length-1)|0;
-const TC2=mkChat('tlog','thint',()=>pub()),CC=mkChat('clog','chint',()=>{cKey=''});
+const TC2=mkChat('tlog','thint',()=>pub()),CC=mkChat('clog','chint',()=>{cKey=''},10000);
 /* Auf dem Handy ist der Marktchat eingeklappt und zeigt, wie viel neu ist */
 let tOpen=false;function chatHead(){const l=TC2.log[TC2.log.length-1];if(tOpen||innerWidth>=1000)TC2.fresh=0;$('tchat').classList.toggle('open',tOpen);$('ttog').setAttribute('aria-expanded',tOpen);$('ttog').textContent=tOpen?'Chat schließen':TC2.fresh?'Chat ('+TC2.fresh+' neu)':'Chat öffnen';$('tlast').textContent=l?l.n+': '+l.t:'Noch keine Nachrichten'}
 $('ttog').onclick=()=>{tOpen=!tOpen;chatHead();$('tlog').scrollTop=1e6;if(tOpen)$('tin').focus()};
@@ -830,7 +834,7 @@ function lose(ids){for(const id of ids){const k=id[0],i=+id.slice(1);const at=sa
 /* Warum gerade nicht getauscht werden kann, oder leer */
 function snag(){if(T.c>save.coins)return'So viele Funken hast du nicht.';return T.g.some(i=>T.g.filter(q=>q===i).length>many(i))?'Du hast nicht genug davon.':''}
 async function market(){if(M||mJoin||banned)return;mJoin=true;mErr='';drawTrade();
- try{await mLeave;room=room||await cap('room');if(!room)throw 0;const m=await room.join(MARKT);M=m;pub();
+ try{await mLeave;room=room||await cap('room');if(!room)throw 0;const m=await room.join(MARKT);M=m;TC2.join=Date.now();pub();
   m.onPeers(c=>{if(M===m){mp=c.peers;chatHear(TC2,mp);tradeTick()}},()=>{if(M!==m)return;M=null;mp=[];clearInterval(mTimer);if(!save.deal)reset();if(wanted())setTimeout(()=>wanted()&&market(),2500);drawTrade()});
   clearInterval(mTimer);mTimer=setInterval(tradeTick,1000)}
  catch(e){M=null;mErr='Der Tauschmarkt geht hier gerade nicht. Prüf deine Internetverbindung und versuch es noch einmal.'}
@@ -858,7 +862,7 @@ function tradeTick(){if(!M)return;let ch=false;const me=myPeer(),end=t=>{reset()
   if(q){const sig=sigOf(q);if(T.ok&&(T.ok!==sig||!seated(q))){T.ok=0;ch=true}
    if(T.ok&&q.ok===sig&&!snag(q)){save.deal={sig,p:q.p,name:q.name,n:q.n,my:T.n,give:[...T.g],c:T.c,get:q.g,gc:q.c};lose(T.g);save.coins-=T.c;store();if(mode==='menu')drawMenu();pub();return tradeTick()}}}
  if(ch){pub();if(mode==='menu')drawMenu()}closeMarket();drawTrade()}
-function openTrade(){tSeen='';chatDraw(TC2);market();drawTrade();$('vtrade').querySelector('.x')?.focus()}
+function openTrade(){tSeen='';chatNew(TC2);market();drawTrade();$('vtrade').querySelector('.x')?.focus()}
 const LOCK='<svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="4" y="10.5" width="16" height="11" rx="3" fill="currentColor"/></svg>';
 function drawTrade(){if(view!=='trade'||mode!=='menu')return;const l=seats(),q=mate(),key=JSON.stringify([!!M,mJoin,mErr,l,T,save.deal,save.own,save.coins]);if(key===tSeen)return;tSeen=key;
  const el=$('mkt'),act=document.activeElement,keep=act&&el.contains(act)?act.id||act.dataset.tid:'',top=$('vtrade').scrollTop;
@@ -905,9 +909,9 @@ const SPOTS=[[1080,'slots','Slots spielen'],[1420,'trade','Zum Tauschmarkt'],[17
 let C=null,cPeers=[],cJoin=false,cBack=false,cLeave=Promise.resolve(),cKey='',cSent=0,cCam=0,cS=1,cNear=null,cErr=false,cSeenT=0,cTry=0;
 const me={x:150,y:430,d:1,run:0,pose:0,go:null,wave:0,stuck:0},CK={},cg={},bub={};
 const cIn=()=>mode==='chill'||cBack;
-function openChill(){cBack=false;view='start';mode='chill';paused=false;$('menu').hidden=$('over').hidden=true;$('vchill').hidden=false;$('sound').hidden=false;$('sound').className='chill';$('touch').className='';for(const k in CK)CK[k]=0;me.go=null;document.activeElement?.blur();audio();chatDraw(CC);$('clog').scrollTop=1e6;cWho();cEnter()}
+function openChill(){cBack=false;view='start';mode='chill';paused=false;$('menu').hidden=$('over').hidden=true;$('vchill').hidden=false;$('sound').hidden=false;$('sound').className='chill';$('touch').className='';for(const k in CK)CK[k]=0;me.go=null;document.activeElement?.blur();audio();chatNew(CC);cKey='';for(const k in bub)delete bub[k];cWho();cEnter()}
 async function cEnter(){if(C||cJoin||banned)return;cJoin=true;cErr=false;cWho();
- try{await cLeave;room=room||await cap('room');if(!room)throw 0;const m=await room.join(CROOM);C=m;cKey='';
+ try{await cLeave;room=room||await cap('room');if(!room)throw 0;const m=await room.join(CROOM);C=m;cKey='';CC.join=Date.now();
   m.onPeers(c=>{if(C!==m)return;cPeers=c.peers;chatHear(CC,cPeers,(id,t)=>bub[id]={t,u:performance.now()+7000});cWho()},()=>{if(C!==m)return;C=null;cPeers=[];cWho();if(cIn())setTimeout(()=>cIn()&&cEnter(),2500)})}
  catch(e){C=null;cErr=true}
  cJoin=false;if(!cIn())leaveChill();cWho()}

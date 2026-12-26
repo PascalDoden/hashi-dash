@@ -141,7 +141,7 @@ select{font:inherit;min-height:44px;border-radius:14px;border:2px solid #8d5b8f;
 #ctop{display:flex;justify-content:space-between;gap:12px;padding:12px}#ctop h2{margin:0;font-size:26px;line-height:1.1;text-shadow:0 2px 0 #2c1338,0 0 8px #2c1338}#cwho{font-size:14px;text-shadow:0 1px 3px #2c1338,0 0 6px #2c1338}
 #ctop button,#cdock>*{pointer-events:auto}
 #cdock{display:grid;gap:8px;justify-items:start}#cgoto{margin-left:12px;justify-self:center}
-#vchill .clog{margin-left:12px;width:min(360px,calc(100vw - 24px));max-height:172px;background:#1d0a27b8;border-radius:14px;padding:8px 12px}#vchill .chint{margin-left:12px}
+#vchill .clog{margin-left:12px;width:min(360px,calc(100vw - 24px));max-height:172px;background:#1d0a27b8;border-radius:14px;padding:8px 12px}#vchill .chint{margin-left:12px}.puff{animation:puff .6s ease-in both}@keyframes puff{0%{opacity:1;transform:none;filter:none}100%{opacity:0;transform:translateY(-10px) scale(1.12);filter:blur(7px)}}@media(prefers-reduced-motion:reduce){@keyframes puff{0%{opacity:1}100%{opacity:0}}}
 #cbar{width:100%;background:#37153f;padding:10px 12px}#csit[aria-pressed=true]{background:#7ff0d2}
 @media(max-width:620px){#cbar{flex-wrap:wrap}#cbar input{flex:1 1 calc(100% - 112px)}#cwave,#csit{flex:1 1 40%}#vchill .clog{max-height:120px}}
 #sound.chill{right:72px;top:12px;bottom:auto;z-index:5}
@@ -275,3 +275,6 @@ body.locked>:not(#hgate){visibility:hidden}
 #gcv{font-size:clamp(19px,5.6vw,27px);letter-spacing:.04em;text-align:center;background:#1d0a27;border:3px dashed #7ff0d2;border-radius:14px;padding:14px 6px;white-space:nowrap}
 details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:14px;color:#efcfd9}details p{font-size:14px;color:#efcfd9}#adel{background:#5d1a2b;color:#ffe3e3;box-shadow:0 4px 0 #2c0d17}
 #goff,#gnew{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:45;background:#ffd76b;color:#2c0d22;border-radius:14px;padding:10px 14px;font-weight:800;max-width:calc(100% - 24px);text-align:center}#gnew button{margin:4px 0 0 8px}
+
+/* Der Hinweis auf eine neue Version stört nie im Lauf, im Dachgarten oder im Duell */
+body:has(#menu[hidden]) #gnew,body:has(#vdu:not([hidden])) #gnew{display:none!important}
