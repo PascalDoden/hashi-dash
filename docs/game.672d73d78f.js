@@ -125,16 +125,19 @@ function step(p,d){
  if(!p.alive)return;
  const b=baseV(p.x),aim=b*(p.k.right?1.22:p.k.left?.9:1);
  p.vx+=(aim-p.vx)*Math.min(1,d*4);
- p.buf-=d;p.coy=p.ground?.09:p.coy-d;p.dash-=d;p.bell-=d;p.wing-=d;p.ct-=d;if(p.ct<=0)p.combo=0;
+ /* Einstürzendes Dach: Wer darauf steht, sinkt mit und gilt weiter als am Boden. Fällt man davon herunter, ohne zu springen
+    (p.off), bleiben beide Sprünge */
+ const on=p.ground&&p.on;if(on&&on.t>0&&p.x+13>=on.x&&p.x-13<=on.x+on.w)p.y=on.y;if(p.ground)p.off=!!(on&&on.t>0);
+ p.buf-=d;p.coy=p.ground||p.off&&!p.jumps?.09:p.coy-d;p.dash-=d;p.bell-=d;p.wing-=d;p.ct-=d;if(p.ct<=0)p.combo=0;
  if(p.buf>0&&(p.coy>0||p.jumps<2)){if(p.coy>0){p.vy=-JUMP;p.jumps=1}else{p.vy=-JUMP2;p.jumps=2;puff(p.x,p.y,'#fff3e2',5)}p.coy=0;p.buf=0;p.ground=false;if(!p.bot)sfx('jump')}
  if(!p.k.up&&p.vy<-330&&!p.launch&&!(p.wing>0))p.vy+=GRAV*1.3*d;
  p.h=p.k.down?28:52;
  p.vy+=(p.dash>0?0:GRAV*(p.k.down&&!p.ground?1.7:1))*d;if(p.dash>0)p.vy=0;if(p.wing>0&&!p.k.down&&p.vy>WFALL)p.vy=WFALL;if(p.vy>0)p.launch=false;
- const oy=p.y;p.x+=(p.dash>0?p.vx+420:p.vx)*d;p.y+=p.vy*d;p.ground=false;
+ const oy=p.y;p.x+=(p.dash>0?p.vx+420:p.vx)*d;p.y+=p.vy*d;p.ground=false;p.on=null;
  for(const r of L.roofs){if(p.x+13<r.x||p.x-13>r.x+r.w)continue;
-  if(p.vy>=0&&oy<=r.y+14&&p.y>=r.y){p.y=r.y;p.vy=0;p.ground=true;p.jumps=0;if(r.br&&!r.t){r.t=.001;if(!p.bot)sfx('crack')}}
+  if(p.vy>=0&&oy<=r.y+14&&p.y>=r.y){p.y=r.y;p.vy=0;p.ground=true;p.jumps=0;p.on=r;if(r.br&&!r.t){r.t=.001;if(!p.bot)sfx('crack')}}
   else if(p.y>r.y+14&&p.x<r.x+30){p.x=r.x-13;p.vx=0;p.dash=0}}
- for(const r of L.plats)if(p.vy>=0&&p.x+10>r.x&&p.x-10<r.x+r.w&&oy<=r.y+1&&p.y>=r.y&&!(p.k.down&&p.k.drop)){p.y=r.y;p.vy=0;p.ground=true;p.jumps=0}
+ for(const r of L.plats)if(p.vy>=0&&p.x+10>r.x&&p.x-10<r.x+r.w&&oy<=r.y+1&&p.y>=r.y&&!(p.k.down&&p.k.drop)){p.y=r.y;p.vy=0;p.ground=true;p.jumps=0;p.on=null}
  for(const r of L.drums)if(p.vy>=0&&Math.abs(p.x-r.x-r.w/2)<r.w/2+8&&p.y>=r.y-20&&p.y<=r.y+4){p.y=r.y-20;p.vy=-1060;p.launch=true;p.jumps=1;p.ground=false;r.hit=.25;if(!p.bot)sfx('drum')}
  for(const o of L.obs){if(o.x>p.x+200||o.x<p.x-400)continue;const q=box(o),ox=p.x+12>q.x+4&&p.x-12<q.x+q.w-4;
   if(ox){const above=q.y-p.y,below=p.y-p.h-(q.y+q.h),hit=above<-4&&below<-2;
