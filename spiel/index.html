@@ -150,7 +150,7 @@ select{font:inherit;min-height:44px;border-radius:14px;border:2px solid #8d5b8f;
 #cdock{display:grid;gap:8px;justify-items:start}#cgoto{margin-left:12px;justify-self:center}
 #vchill .clog{margin-left:12px;width:min(360px,calc(100vw - 24px));max-height:172px;background:#1d0a27b8;border-radius:14px;padding:8px 12px}#vchill .chint{margin-left:12px}.puff{animation:puff .6s ease-in both}@keyframes puff{0%{opacity:1;transform:none;filter:none}100%{opacity:0;transform:translateY(-10px) scale(1.12);filter:blur(7px)}}@media(prefers-reduced-motion:reduce){@keyframes puff{0%{opacity:1}100%{opacity:0}}}
 #cbar{width:100%;background:#37153f;padding:10px 12px}#csit[aria-pressed=true]{background:#7ff0d2}
-@media(max-width:620px){#cbar{flex-wrap:wrap}#cbar input{flex:1 1 calc(100% - 112px)}#cwave,#csit{flex:1 1 40%}#vchill .clog{max-height:120px}}
+@media(max-width:620px){#cbar{flex-wrap:wrap}#cbar input{flex:1 1 calc(100% - 112px)}#cwave,#csit,#cchat{flex:1 1 26%;padding-inline:4px;font-size:15px}#cchat{flex-basis:34%;white-space:nowrap}#vchill .clog{max-height:120px}}#vchill .clog.all{max-height:min(46dvh,360px)}#cchat[aria-expanded=true]{background:#7ff0d2}
 #sound.chill{right:72px;top:12px;bottom:auto;z-index:5}
 #vacc,#vban{position:fixed;inset:0;z-index:7;background:#1d0a27c9;display:grid;place-items:center;padding:12px;overflow:auto}#vban{z-index:20;background:#1d0a27f5}#acin{width:100%;font-size:20px}
 #vfr{position:fixed;inset:0;z-index:4;overflow:auto;background:#1f4f6b;padding:16px max(4vw,14px) 40px}#vfr>*{max-width:760px;margin-inline:auto}#vfr .box{background:#143a52}#vfr .cform input{max-width:300px}
@@ -237,7 +237,7 @@ ol li{display:flex;justify-content:space-between;padding:7px 12px;border-bottom:
 #touch{display:none}
 @media(max-width:700px){#menu{background:#2c1338cc}.panel{padding-bottom:76px}#vstart{grid-template-columns:minmax(0,1fr)}}
 @media(pointer:coarse){#touch.on{display:block}#sound.play{display:none}}
-#touch button{position:fixed;bottom:18px;width:72px;height:64px;padding:0;font-size:13px;opacity:.82;touch-action:none;user-select:none;-webkit-user-select:none}
+#touch{--w:min(72px,(100vw - 48px)/5)}#touch button[style*="--l"]{left:calc(12px + var(--l)*(var(--w) + 6px))}#touch button[style*="--r"]{right:calc(12px + var(--r)*(var(--w) + 6px))}#touch button{position:fixed;bottom:18px;width:var(--w);height:64px;padding:0;font-size:13px;opacity:.82;touch-action:none;user-select:none;-webkit-user-select:none}
 /* Wöchentliche Challenge */
 #chb{width:100%;display:flex;gap:12px 18px;background:#143f52;border:4px solid #4fc3d9;border-radius:22px;padding:12px 16px;color:#fff3e2}#chb[hidden]{display:none}#chb.done{border-color:#ffb52e;background:#4a2f14}#chb.got{border-color:#35b04a;background:#173f2c}.chr .tl{font-size:12px}#chb.off{border-color:#ffffff30;background:#1d0a2766}#chb h3,#chb p{margin:0}#chb h3{font-size:16px;color:#9fe6f2}#chb.done h3{color:#ffd76b}#chb.got h3{color:#8ff0a8}
 .chr{flex:0 0 auto;max-width:min(36%,190px);display:grid;gap:6px;justify-items:center;align-content:center;background:#1d0a2766;border-radius:14px;padding:8px 10px}.chr small{font-size:13px}.cht{flex:1 1 0;min-width:0;display:grid;gap:7px;justify-items:start;align-content:center}.cht>b{font-size:21px;line-height:1.2}
@@ -251,8 +251,8 @@ ol li{display:flex;justify-content:space-between;padding:7px 12px;border-bottom:
 /* Steuerung */
 #vkey,#vduel{position:fixed;inset:0;z-index:4;overflow:auto;padding:16px max(4vw,14px) 40px}#vkey{background:#3d1f5c}#vduel{background:#6b1f2e}#vkey[hidden],#vduel[hidden]{display:none}#vkey>*,#vduel>*{max-width:760px;margin-inline:auto}#vkey .box{background:#28123f}#vduel .box{background:#451019}#vkey .box>*,#vduel .box>*{margin:0}
 #ktabs{margin-block:14px 0!important}#ktabs [aria-pressed=true]{background:#7ff0d2;box-shadow:0 4px 0 #2f9c86}.kr{display:grid;grid-template-columns:minmax(120px,1fr) repeat(3,minmax(0,1fr));gap:8px;align-items:center;border-top:2px solid #ffffff1f;padding-top:10px}.kr:first-child{border:0;padding:0}.kr b small{display:block;color:#ffb8a8}.kr button{min-height:48px;padding:6px 8px;font-size:15px;overflow-wrap:anywhere;background:#fff3e2}.kr button.no{background:#ffffff1c;color:#d9c9ea;box-shadow:none}.kr button[aria-pressed=true]{background:#ffd76b;box-shadow:0 0 0 4px #ff6b57}
-#ktouch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#ktouch button{min-height:64px;padding:4px;font-size:15px}#ktouch [aria-pressed=true]{background:#ffd76b;box-shadow:0 0 0 4px #ff6b57}#kmsg{min-height:1.4em;font-weight:800;color:#ffd76b}#again kbd{font:inherit;font-size:14px;margin-left:10px;padding:2px 9px;border-radius:8px;background:#2c0d22;color:#fff3e2}#again kbd:empty{display:none}
-@media(pointer:coarse) and (hover:none){#again kbd{display:none}#vkey{display:flex;flex-direction:column;align-items:stretch}#vkey>*{width:100%}#vkey>.bar{order:-2}#ktbox{order:-1}}@media(max-width:560px){.kr{grid-template-columns:repeat(3,minmax(0,1fr))}.kr b{grid-column:1/-1}#ktouch button{font-size:13px}}
+#ktouch{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}#ktouch :nth-child(-n+2){order:-1}#ktouch :last-child{order:0}#ktouch :is(:nth-child(3),:nth-child(4)){order:1}#ktouch button{min-height:64px;padding:4px;font-size:15px}#ktouch [aria-pressed=true]{background:#ffd76b;box-shadow:0 0 0 4px #ff6b57}#kmsg{min-height:1.4em;font-weight:800;color:#ffd76b}#again kbd{font:inherit;font-size:14px;margin-left:10px;padding:2px 9px;border-radius:8px;background:#2c0d22;color:#fff3e2}#again kbd:empty{display:none}
+@media(pointer:coarse) and (hover:none){#again kbd{display:none}#vkey{display:flex;flex-direction:column;align-items:stretch}#vkey>*{width:100%}#vkey>.bar{order:-2}#ktbox{order:-1}}@media(max-width:560px){.kr{grid-template-columns:repeat(3,minmax(0,1fr))}.kr b{grid-column:1/-1}#ktouch button{font-size:12px;padding:2px}#ktouch{gap:5px}}
 /* Duell um Funken */
 #vdu{position:fixed;inset:0;z-index:8;background:#1d0a27d9;display:grid;place-items:center;padding:12px;overflow:auto}#vdu[hidden],#duf[hidden],#dug[hidden]{display:none}#vdu .sheet{background:#451019;color:#fff3e2;min-width:0;border:4px solid #ffb52e}#vdu .sheet>div{display:grid;gap:14px;min-width:0}#vdu p,#vdu h2,#vdu h3{margin:0}#vdu .sheet button:not(.main):not(.x){background:#fff3e2;color:#3a1748}
 #dub{width:130px;font-size:24px;text-align:center}#vdu .sheet [aria-pressed=true]{background:#ffd76b!important;box-shadow:0 0 0 4px #ff6b57}#dum{min-height:1.4em;font-weight:800;color:#ffd76b}
@@ -311,7 +311,7 @@ button.who,.fr button.bnr{min-height:44px;box-shadow:none;align-items:center;col
 </section>
 <section id="vchill" aria-label="Dachgarten" hidden><div id="ctop"><div><h2>Dachgarten</h2><span id="cwho" role="status"></span><br><button id="cdm" hidden></button></div><button class="x" id="cx" aria-label="Dachgarten verlassen">X</button></div>
 <div id="cdock"><button class="main" id="cgoto" hidden></button><div id="clog" class="clog" role="log" tabindex="0" aria-label="Chatverlauf"></div><p id="chint" class="chint" role="alert" hidden></p>
-<form id="cbar" class="cform"><input id="cmsgin" maxlength="100" autocomplete="off" aria-label="Nachricht an alle im Dachgarten" placeholder="Nachricht…"><button>Senden</button><button type="button" id="cwave">Winken</button><button type="button" id="csit" aria-pressed="false">Setzen</button></form></div></section>
+<form id="cbar" class="cform"><input id="cmsgin" maxlength="100" autocomplete="off" aria-label="Nachricht an alle im Dachgarten" placeholder="Nachricht…"><button>Senden</button><button type="button" id="cchat" aria-expanded="false" aria-controls="clog">Chat öffnen</button><button type="button" id="cwave">Winken</button><button type="button" id="csit" aria-pressed="false">Setzen</button></form></div></section>
 <div id="vacc" role="dialog" aria-modal="true" aria-labelledby="ach" hidden><form class="sheet" id="acform"><div class="bar"><h2 id="ach">Account erstellen</h2><button type="button" class="x" id="acx" aria-label="Schließen">X</button></div><label class="lab" for="acin">Dein Name im Spiel</label><input id="acin" maxlength="12" autocomplete="off" spellcheck="false"><p style="margin:0">3 bis 12 Zeichen. Überleg gut: Du kannst den Namen später nicht mehr ändern. Ein Passwort brauchst du nicht, dein Account hängt an deiner Anmeldung bei Claude.</p><p id="acmsg" role="alert" style="margin:0;font-weight:800;color:#a8283a" hidden></p><button class="main">Account erstellen</button></form></div>
 <div id="vpv" role="dialog" aria-modal="true" aria-labelledby="pvn" hidden><div class="sheet"><div class="bar"><b>Profil</b><button type="button" class="x" id="pvx" aria-label="Schließen">X</button></div><div id="pvc"><canvas id="pvb" aria-hidden="true"></canvas><canvas id="pvf" width="240" height="280" aria-label="Figur des Spielers"></canvas><h2 id="pvn"></h2><span class="small" id="pvw"></span><span id="pvl"></span><dl id="pvs"></dl></div><div id="pva"></div><p id="pvm" role="status" hidden></p></div></div>
 <div id="vdm" role="dialog" aria-modal="true" aria-labelledby="dmh" hidden><div class="sheet"><div class="bar"><button type="button" id="dmback">Zurück</button><h2 id="dmh"></h2><button type="button" class="x" id="dmx" aria-label="Schließen">X</button></div><div id="dmlist"></div><div id="dmchat" hidden><div class="row" id="dmtop"></div><div id="dmlog" class="clog" role="log" tabindex="0" aria-label="Privater Chat"></div><p id="dmhint" class="chint" role="alert" hidden></p></div><form id="dmform" hidden><input id="dmin" maxlength="200" autocomplete="off" placeholder="Nachricht…" aria-label="Private Nachricht"><button class="main">Senden</button></form></div></div>
@@ -326,7 +326,7 @@ button.who,.fr button.bnr{min-height:44px;box-shadow:none;align-items:center;col
 <div class="row" style="margin:0" role="group" aria-label="Schwierigkeit"><button data-dl="0">Leicht</button><button data-dl="1">Normal</button><button data-dl="2">Schwer</button></div><p id="dum" role="status"></p><button class="main" data-du="send">Herausfordern</button></div><div id="dug" hidden></div></div></div>
 <div id="dui" role="alert" hidden></div>
 <div id="toast" role="status" hidden></div>
-<div id="touch"><button data-k="down" style="left:14px">Rutschen</button><button data-k="dash" style="left:96px">Wind</button><button data-k="bell" style="right:96px">Glocke</button><button data-k="up" style="right:14px">Sprung</button></div>
+<div id="touch"><button data-k="down" style="--l:0">Rutschen</button><button data-k="dash" style="--l:1">Wind</button><button data-k="bell" style="--r:1">Glocke</button><button data-k="up" style="--r:0">Sprung</button><button data-k="wing" style="--r:2">Flügel</button></div>
 <button id="sound">Ton an</button>
 <script>{
 const $=i=>document.getElementById(i),cv=$('c'),G=cv.getContext('2d'),H=540,TAU=Math.PI*2;
@@ -356,9 +356,11 @@ const LANDS=[['Abendrot',0],['Morgendunst',900],['Regennacht',1400],['Blütenzei
 /* Skins für die Profilkarte: Name, Preis, Farben oben/unten, Schrift */
 const PROFS=[['Profil Türkis',0,'#1f8f8a','#1f8f8a'],['Profil Rot',400,'#d8404f','#9c1f3a'],['Profil Gelb',400,'#ffd34d','#eba62a'],['Profil Pink',400,'#f796c2','#e2709f'],['Profil 2027',2500,'#0b1038','#5a2470'],['Hashi Dash Team',30000,'#14060c','#6e0f22']];
 const PAL=[['#3a1748','#a8446a','#ffa07a','#ffe3cf','#f7c9bd','#8c3b68','#64295c','#471c4f'],['#2f6f8f','#8fc9c0','#ffe3c2','#fff6e0','#ffdcae','#6aa6a8','#4a868f','#2f6173'],['#10142e','#2b3566','#5a6aa0','#cfd8f5','#9fabd6','#34407a','#262f60','#191f45'],['#7a3f7d','#e58fb0','#ffd9dc','#fff3e2','#ffe0e6','#c46f9d','#9a4f86','#6f3569']];
-const PMAX=5,EXTRA=[['w','Windstoß',70],['b','Glasglocke',120]];
+/* Kürzel, Name, Preis, wie oft pro Runde */
+const PMAX=5,EXTRA=[['w','Windstoß',70,1],['b','Glasglocke',120,1],['l','Flügelschlag',80,3]];
 const SKINS=[['#ff6b57','Koralle',0],['#7ff0d2','Minze',600],['#ffc9dd','Kirsche',1500],['#b9a2ff','Flieder',4500],['#fff3e2','Mond',6500]];
 if(!save.v2){Object.assign(save,{v2:1,coins:save.sparks,own:[0,60,150,300,600].flatMap((k,i)=>k&&save.sparks>=k?['c'+i]:[]),f:0,h:0,t:0,w:0,b:0,top:save.best?[save.best]:[],runs:0,dist:0,mc:0,xp:save.best})}
+save.l=Math.max(0,Math.floor(+save.l||0));
 if(!save.pw){save.pw=1;save.w=(+save.w||0)+2;save.b=(+save.b||0)+1}
 save.p=PROFS[save.p]?+save.p:0;save.trades??=Array.isArray(save.done)?save.done.length:0;save.hs??=[+save.best||0,0,0];save.top=save.top.map(v=>typeof v==='number'?[v,0]:v);
 const KINDS=[['f','Figur',FIGS],['c','Farbe',SKINS.map(([,n,k])=>[n,k])],['h','Kopf',HATS],['e','Augen',EYES],['m','Gesicht',FACES],['i','Hände',HANDS],['s','Schuhe',SHOES],['r','Rücken',BACKS],['n','Hals',NECKS],['t','Spur',TRAILS],['g','Hintergrund',LANDS],['p','Profil',PROFS]];
@@ -382,7 +384,7 @@ const by=a=>a[L?.l||0];
 /* Ab 5.000 m wird es auf jeder Stufe deutlich schwerer: sofort ein Sprung auf 45 %, volle Härte bei 7.000 m */
 const DEEP=60000,deep=x=>x<DEEP?0:Math.min(1,.45+(x-DEEP)/24000*.55);
 const baseV=x=>{const[a,b,c]=by(SPD);return a+Math.min(b,Math.max(0,x)/c)+by([110,100,95])*deep(x)};
-const JUMP=760,JUMP2=650,GRAV=2000;
+const JUMP=760,JUMP2=650,GRAV=2000,WING=1.5,WUP=620,WFALL=120;
 let L;
 /* Hindernisse: Name, Häufigkeit, ab welchem Dach */
 const KIT=[['fass',2.4,0],['tuch',2.5,0],['glas',.9,1],['spitz',2.4,1],['rabe',2.3,2],['hoch',2.2,2],['feuer',2.4,3],['ballen',2.4,3],['reihe',2.2,4],['pendel',2.5,5],['trommel',.8,1],['funken',.15,0]];
@@ -428,7 +430,7 @@ function grow(to){const r=L.r;for(let guard=0;guard<400;guard++){
 /* ---------- Spieler ---------- */
 let P=[],peersNow=[],mode='menu',time=0,count=0,camX=0,paused=false,round=0,fx=[],endT=0;
 let deepT=0;
-const newP=(c,name,i)=>({c,name,i,x:i*-74,y:410,vx:0,vy:0,h:52,jumps:0,ground:true,alive:true,dash:0,dashN:1,bell:0,bellN:1,f:0,hat:0,t:0,mc:0,combo:0,ct:0,sp:0,bonus:0,got:new Set,near:new Set,min:new Map,run:0,k:{},coy:0,buf:0,why:''});
+const newP=(c,name,i)=>({c,name,i,x:i*-74,y:410,vx:0,vy:0,h:52,jumps:0,ground:true,alive:true,dash:0,dashN:1,bell:0,bellN:1,wing:0,wingN:3,f:0,hat:0,t:0,mc:0,combo:0,ct:0,sp:0,bonus:0,got:new Set,near:new Set,min:new Map,run:0,k:{},coy:0,buf:0,why:''});
 const dress=p=>Object.assign(p,{c:SKINS[save.skin][0],f:save.f,hat:save.h,t:save.t,o:outfit()});
 const earn=p=>kind==='solo'||kind==='net'?Math.round(p.sp*MUL[L.l]*(RUNEV?.x||1)):p.sp;
 const mOf=p=>Math.max(0,Math.floor(p.x/12));
@@ -438,9 +440,11 @@ function puff(x,y,c,n){for(let i=0;i<n;i++)fx.push({x,y,c,l:.7,vx:(Math.random()
 function press(p,k){if(k==='up')p.buf=.12;
  if(mode!=='play'||count>0||!p.alive)return;
  const own=kind==='solo'||kind==='net',use=q=>{if(own){save[q]=Math.max(0,(+save[q]||0)-1);store()}};
- if(own&&(k==='dash'&&!p.dashN||k==='bell'&&!p.bellN))say(p.x,p.y-100,DU?'Im Duell ohne Powerups':(k==='dash'?save.w:save.b)>0?'Nur 1x pro Runde':k==='dash'?'Kein Windstoß mehr':'Keine Glasglocke mehr','#ffc9dd');
+ const no=own&&{dash:!p.dashN&&'w',bell:!p.bellN&&'b',wing:!p.wingN&&'l'}[k];if(no){const[,nm,,mx]=EXTRA.find(q=>q[0]===no);say(p.x,p.y-100,DU?'Im Duell ohne Powerups':save[no]>0?'Nur '+mx+'x pro Runde':nm+' ist leer','#ffc9dd')}
  if(k==='dash'&&p.dashN>0&&p.dash<=0){use('w');p.dashN--;p.dash=.32;p.vy=0;sfx('dash');puff(p.x,p.y-25,'#7ff0d2',8)}
- if(k==='bell'&&p.bellN>0&&p.bell<=0){use('b');p.bellN--;p.bell=4;sfx('bell')}}
+ if(k==='bell'&&p.bellN>0&&p.bell<=0){use('b');p.bellN--;p.bell=4;sfx('bell')}
+ /* Flügelschlag: ein Schub nach oben, danach segelt man. Der Doppelsprung bleibt dabei erhalten */
+ if(k==='wing'&&p.wingN>0&&p.wing<WING-.35){use('l');p.wingN--;p.wing=WING;p.dash=0;if(p.ground||p.coy>0)p.jumps=1;p.vy=-WUP;p.coy=0;p.ground=false;p.launch=false;sfx('wing');for(let i=0;i<9;i++)fx.push({x:p.x-8,y:p.y-30,c:i%3?'#fff':'#ffe9a8',l:.9,vx:(Math.random()-.7)*220,vy:-Math.random()*120+40})}}
 const WHY={fass:'In die Regentonne geplumpst',tuch:'Im nassen Tuch hängen geblieben',rabe:'Vom Raben ausgepustet',spitz:'In die Bambusspitzen getreten',feuer:'Am Feuerkorb verbrannt',ballen:'Vom Strohballen überrollt',pendel:'Von der Pendelglocke erwischt'};
 const GLASS=['#a5e3ff','#ffc9dd','#b8f5d8'];
 function shatter(o,p){for(let i=0;i<30;i++)fx.push({x:o.x+6,y:o.y+Math.random()*o.h,c:i%4?GLASS[o.c]:'#fff',l:.9,vx:p.vx*(.5+Math.random()*.8),vy:-Math.random()*240+40,z:5+Math.random()*9,a:Math.random()*6})}
@@ -449,11 +453,11 @@ function step(p,d){
  if(!p.alive)return;
  const b=baseV(p.x),aim=b*(p.k.right?1.22:p.k.left?.9:1);
  p.vx+=(aim-p.vx)*Math.min(1,d*4);
- p.buf-=d;p.coy=p.ground?.09:p.coy-d;p.dash-=d;p.bell-=d;p.ct-=d;if(p.ct<=0)p.combo=0;
+ p.buf-=d;p.coy=p.ground?.09:p.coy-d;p.dash-=d;p.bell-=d;p.wing-=d;p.ct-=d;if(p.ct<=0)p.combo=0;
  if(p.buf>0&&(p.coy>0||p.jumps<2)){if(p.coy>0){p.vy=-JUMP;p.jumps=1}else{p.vy=-JUMP2;p.jumps=2;puff(p.x,p.y,'#fff3e2',5)}p.coy=0;p.buf=0;p.ground=false;if(!p.bot)sfx('jump')}
- if(!p.k.up&&p.vy<-330&&!p.launch)p.vy+=GRAV*1.3*d;
+ if(!p.k.up&&p.vy<-330&&!p.launch&&!(p.wing>0))p.vy+=GRAV*1.3*d;
  p.h=p.k.down?28:52;
- p.vy+=(p.dash>0?0:GRAV*(p.k.down&&!p.ground?1.7:1))*d;if(p.dash>0)p.vy=0;if(p.vy>0)p.launch=false;
+ p.vy+=(p.dash>0?0:GRAV*(p.k.down&&!p.ground?1.7:1))*d;if(p.dash>0)p.vy=0;if(p.wing>0&&!p.k.down&&p.vy>WFALL)p.vy=WFALL;if(p.vy>0)p.launch=false;
  const oy=p.y;p.x+=(p.dash>0?p.vx+420:p.vx)*d;p.y+=p.vy*d;p.ground=false;
  for(const r of L.roofs){if(p.x+13<r.x||p.x-13>r.x+r.w)continue;
   if(p.vy>=0&&oy<=r.y+14&&p.y>=r.y){p.y=r.y;p.vy=0;p.ground=true;p.jumps=0;if(r.br&&!r.t){r.t=.001;if(!p.bot)sfx('crack')}}
@@ -470,7 +474,7 @@ function step(p,d){
   if(!p.bot){sfx('spark',p.combo);if(p.combo%5===0)say(p.x,p.y-80,'Kombo '+p.combo,'#ffc9dd')}}
  if(!p.bot&&!p.deep&&p.x>=DEEP){p.deep=1;deepT=2.6;sfx('drum')}
  if(p.y>H+90)die(p,'Zwischen die Dächer gefallen');
- p.run+=p.vx*d/26}
+ if(p.ground)p.wing=0;p.run+=p.vx*d/26}
 /* Autopilot für das Menübild */
 function bot(p){const v=p.vx||330;p.k.up=true;p.k.down=false;
  const roof=L.roofs.find(r=>p.x>=r.x-14&&p.x<=r.x+r.w+14);
@@ -485,15 +489,15 @@ const COL=['#ff6b57','#7ff0d2','#b9a2ff'];let kind='solo',seedNow=1;
 function begin(k,seed,l=lvl){askLv(null);cBack=false;leaveChill();lvl=l;kind=k;seedNow=seed;newLevel(seed,l);fx=[];deepT=0;time=0;endT=0;paused=false;count=3;mode='play';evCalc();RUNEV=k==='solo'||k==='net'?EV:null;chTick();RUNCH=(k==='solo'||k==='net')&&chOk(CH)&&!chMine().got?CH:null;
  P=k==='local2'||k==='local3'?COL.slice(0,k==='local2'?2:3).map((c,i)=>newP(c,'Spieler '+(i+1),i)):[dress(newP('',save.nick||'Du',0))];
  /* Jedes Powerup geht nur einmal pro Runde. Allein und online kommt es aus dem eigenen Vorrat */
- if(DU)P[0].dashN=P[0].bellN=0;
- else if(k==='solo'||k==='net'){P[0].dashN=Math.min(1,+save.w||0);P[0].bellN=Math.min(1,+save.b||0)}
+ if(DU)P[0].dashN=P[0].bellN=P[0].wingN=0;
+ else if(k==='solo'||k==='net'){P[0].dashN=Math.min(1,+save.w||0);P[0].bellN=Math.min(1,+save.b||0);P[0].wingN=Math.min(3,+save.l||0)}
  for(const p of P)p.vx=baseV(0);camX=-W*(P.length>1?.5:.16);$('menu').hidden=$('over').hidden=true;$('sound').hidden=false;$('touch').className='on';$('sound').className='play';document.activeElement?.blur();audio()}
 function scene(){newLevel(7+Math.floor(Math.random()*999));P=[Object.assign(dress(newP('','',0)),{bot:true})];count=time=endT=0;fx=[];camX=-W*.68}
 function menu(){mode='menu';paused=false;scene();$('menu').hidden=false;$('over').hidden=true;$('touch').className='';$('sound').className='';$('vchill').hidden=true;if(!cBack)leaveChill();drawMenu()}
 let overAt=0;
 function finish(){mode='over';$('oev').textContent=$('och').textContent='';$('oevb').hidden=$('ochb').hidden=true;$('touch').className='';$('sound').className='';$('over').hidden=false;const me=P[0];
  if(kind==='solo'||kind==='net'){const lv=level(save.xp);const gain=earn(me);evEarn(me);chEarn(me);save.sparks+=gain;save.coins+=gain;save.runs++;save.dist+=Math.max(0,Math.floor(me.x/12));save.mc=Math.max(save.mc,me.mc);save.xp+=score(me);save.top=[...save.top,[score(me),lvl]].sort((a,b)=>b[0]-a[0]).slice(0,5);const nl=level(save.xp);$('olv').textContent=nl>lv?'Aufgestiegen: Du bist jetzt Stufe '+nl+'!':'';const rec=score(me)>save.hs[lvl];if(rec)save.hs[lvl]=score(me);save.best=Math.max(...save.hs);store();
-  $('ot').textContent=rec?'Neuer Rekord auf '+LV[lvl]+'!':'Flamme aus';$('os').textContent=me.why+'. '+score(me)+' Punkte. '+me.sp+' Funken gesammelt, auf '+LV[lvl]+' zählen sie '+mulT(lvl)+(RUNEV?.x>1?', mit Event-Bonus doppelt':'')+': '+gain+' Funken für dich. Übrig: '+(+save.w||0)+'x Windstoß, '+(+save.b||0)+'x Glasglocke.'}
+  $('ot').textContent=rec?'Neuer Rekord auf '+LV[lvl]+'!':'Flamme aus';$('os').textContent=me.why+'. '+score(me)+' Punkte. '+me.sp+' Funken gesammelt, auf '+LV[lvl]+' zählen sie '+mulT(lvl)+(RUNEV?.x>1?', mit Event-Bonus doppelt':'')+': '+gain+' Funken für dich. Übrig: '+(+save.w||0)+'x Windstoß, '+(+save.b||0)+'x Glasglocke, '+(+save.l||0)+'x Flügelschlag.'}
  else{const s=[...P].sort((a,b)=>score(b)-score(a));$('ot').textContent=s[0].name+' gewinnt!';$('os').textContent=$('olv').textContent=''}
  $('again').firstChild.textContent=kind==='net'?'Neues Rennen für alle':'Nochmal';overAt=performance.now();ranks();if(DU)duFin(score(me))}
 function ranks(){const ol=$('ol');ol.textContent='';let l=[];
@@ -536,6 +540,7 @@ function sketch(k,i){const col=SKINS[save.skin][0],ink=(c='#2c0d22',w=2)=>{g.str
   else if(i===5){dot(0,-3,13,'#e0243a');g.beginPath();for(let j=0;j<12;j++){const u=j*TAU/12;g.moveTo(Math.cos(u)*15,-3+Math.sin(u)*15);g.lineTo(Math.cos(u)*30,-3+Math.sin(u)*30)}ink('#ffb52e88',2);sticks(0,-4,.42);g.font='800 9.5px Grandstander,"Trebuchet MS",sans-serif';g.textAlign='center';g.lineJoin='round';g.lineWidth=4;g.strokeStyle='#14060c';g.strokeText('TEAM',0,15);g.fillStyle=lin(0,7,0,16,GOLD);g.fillText('TEAM',0,15);g.textAlign='left'}
   else{g.beginPath();g.moveTo(-19,14);g.lineTo(-19,-4);g.arc(-12,-4,7,Math.PI,TAU);g.lineTo(-5,14);g.closePath();fill('#ffb48a');dot(-12,-3,3.6,'#120a18');g.beginPath();g.moveTo(-12,0);g.lineTo(-12,7);g.lineTo(-15.5,14);g.moveTo(-12,7);g.lineTo(-8.5,14);g.moveTo(-15.5,3);g.lineTo(-8.5,3);ink('#120a18',2.4);g.fillStyle=w;for(const[y,q]of[[-9,20],[-2,14],[5,17]])g.fillRect(0,y,q,3.6)}g.restore()}
  if(k==='w'){g.strokeStyle='#7ff0d2';g.lineWidth=4;for(const[y,w,q]of[[-7,10,5],[0,14,6],[8,6,4.5]]){g.beginPath();g.moveTo(-15,y);g.lineTo(w-6,y);g.arc(w-6,y+(y>0?q:-q),q,y>0?-Math.PI/2:Math.PI/2,y>0?Math.PI*.8:-Math.PI*.8,y<=0);g.stroke()}}
+ if(k==='l'){g.save();g.translate(-15,5);wing1(.12,.85);g.restore()}
  if(k==='b'){g.beginPath();g.moveTo(-12,11);g.lineTo(-12,-2);g.arc(0,-2,12,Math.PI,TAU);g.lineTo(12,11);g.closePath();fill('#c8fff0');ink();g.beginPath();g.arc(0,-16,3,0,TAU);fill('#7ff0d2');ink();rr(-15,11,30,5,2);fill('#8f5a42');ink();g.beginPath();g.arc(-2,-2,7,3.4,4.5);g.strokeStyle='#fff';g.lineWidth=2.5;g.stroke()}
  if(k==='$'){g.beginPath();g.moveTo(0,-16);g.quadraticCurveTo(15,1,8,11);g.quadraticCurveTo(0,18,-8,11);g.quadraticCurveTo(-15,1,0,-16);fill('#ffb04a');ink();g.beginPath();g.moveTo(0,-4);g.quadraticCurveTo(8,6,0,12);g.quadraticCurveTo(-8,6,0,-4);fill('#fff0b8')}
  if(k==='x'){star(0,0,15,7,6);fill('#b9a2ff');ink();star(0,0,7,3,6);fill('#fff')}}
@@ -557,7 +562,7 @@ const paint=el=>el.querySelectorAll('canvas[data-k]').forEach(c=>icon(c,c.datase
 const tl=(k,i,t,q)=>`<span class="tl" ${q==null?'':`data-r="${q}"`}><canvas data-k="${k}" data-i="${i}"></canvas>${t}</span>`;
 const itemTl=id=>{const e=item(id);return e?tl(id[0],+id.slice(1),e[0],RAR[id[0]][id.slice(1)]):''};
 /* Alles, was in einem Geschenk steckt, als Symbole */
-const gift=x=>[x.coins&&tl('$',0,(+x.coins||0)+' Funken'),x.xp&&tl('x',0,(+x.xp||0)+' XP'),x.w&&tl('w',0,(+x.w||0)+'x Windstoß'),x.b&&tl('b',0,(+x.b||0)+'x Glocke'),...(Array.isArray(x.items)?x.items:[]).map(i=>typeof i==='string'?itemTl(i):'')].filter(Boolean).join('');
+const gift=x=>[x.coins&&tl('$',0,(+x.coins||0)+' Funken'),x.xp&&tl('x',0,(+x.xp||0)+' XP'),x.w&&tl('w',0,(+x.w||0)+'x Windstoß'),x.b&&tl('b',0,(+x.b||0)+'x Glocke'),x.l&&tl('l',0,(+x.l||0)+'x Flügelschlag'),...(Array.isArray(x.items)?x.items:[]).map(i=>typeof i==='string'?itemTl(i):'')].filter(Boolean).join('');
 const pickBtn=(id,on,off,attr,badge='')=>{const e=item(id),k=id[0],i=id.slice(1);return`<button type="button" ${attr}="${id}" data-r="${RAR[k][i]}" aria-pressed="${!!on}" ${off?'disabled':''} title="${e[0]}" aria-label="${e[0]}, ${RN[RAR[k][i]]}"><canvas data-k="${k}" data-i="${i}"></canvas>${badge}</button>`};
 const ALLID=()=>KINDS.flatMap(([k,,l])=>l.map((q,i)=>k+i)).filter(item);
 function drawMenu(){if(view!=='slots')settle();
@@ -579,7 +584,7 @@ function drawMenu(){if(view!=='slots')settle();
   <h3 style="margin-top:14px">Powerups</h3><div class="tls" style="justify-content:flex-start">${EXTRA.map(([k,n])=>tl(k,0,(+save[k]||0)+'x '+n.split(' ')[0])).join('')}</div></div>`;el.scrollTop=top}
  else{const get=Math.floor(save.xp/50);
   el.innerHTML=`<div id="stall"><div id="awn"></div><div class="bar"><h2>Marktstand</h2><b>${tsd(+save.coins||0)} Funken</b><button class="x" data-id="x" data-v="start" aria-label="Schließen">X</button></div><div id="flt">${FILTER.map(([v,n,c])=>`<button data-id="f${v}" data-flt="${v}" ${c==null?'':`data-r="${c}"`} aria-pressed="${flt===v}">${n}</button>`).join('')}</div><div id="shelf" tabindex="-1">
-  ${flt!=='all'?'':`<h3>Powerups</h3><p class="small" style="margin:0 0 8px">Höchstens 5 von jedem. Pro Runde kannst du jedes nur 1x benutzen, danach ist es weg.</p><div class="items">${EXTRA.map(([k,n,p])=>`<div class="item"><canvas data-k="${k}" data-i="0"></canvas><b>${n}</b><span class="small">Du hast ${+save[k]||0} von ${PMAX}</span><button data-id="x${k}" data-x="${k}" ${save.coins<p||save[k]>=PMAX?'disabled':''}>${save[k]>=PMAX?'Voll':tsd(p)+' Funken'}</button></div>`).join('')}</div>`}
+  ${flt!=='all'?'':`<h3>Powerups</h3><p class="small" style="margin:0 0 8px">Höchstens 5 von jedem. Was du benutzt, ist weg. Der Flügelschlag gibt dir in der Luft Schwung nach oben und lässt dich kurz segeln.</p><div class="items">${EXTRA.map(([k,n,p,mx])=>`<div class="item"><canvas data-k="${k}" data-i="0"></canvas><b>${n}</b><span class="small">Du hast ${+save[k]||0} von ${PMAX}</span><span class="small">${mx}x pro Runde</span><button data-id="x${k}" data-x="${k}" ${save.coins<p||save[k]>=PMAX?'disabled':''}>${save[k]>=PMAX?'Voll':tsd(p)+' Funken'}</button></div>`).join('')}</div>`}
   ${KINDS.map(([k,t,l])=>{const a=l.map(([n,p],i)=>[n,p,i,RAR[k][i]]).filter(q=>q[1]&&SHOP.includes(q[3])&&(flt==='all'||flt.includes(q[3])));return a.length?`<h3>${t}</h3><div class="items">${a.map(([n,p,i,q])=>{return`<div class="item" data-r="${q}"><canvas data-k="${k}" data-i="${i}"></canvas><b>${n}</b><span class="rar">${RN[q]}</span>${has(k,i,p)?`<span class="got">${many(k+i)>1?'Du hast '+many(k+i):'Gehört dir'}</span>`:`<button data-id="b${k}${i}" data-buy="${k}" data-i="${i}" ${save.coins<p?'disabled':''} aria-label="${n} kaufen, ${p} Funken">${tsd(p)} Funken</button>`}</div>`}).join('')}</div>`:''}).join('')}
   <p class="small">Rare, Event und Ultra gibt es nicht im Shop. Event-Items bekommst du bei Events, den Rest über Gutscheine oder beim Tauschen.</p>
   <div id="swap"><b>Wechselstube: ${+save.xp||0} XP gegen ${get} Funken</b><span>Du fängst danach wieder bei Stufe 1 an. Highscore und Sachen bleiben.</span>${ask?'<div class="row"><button data-id="yes" data-xp="yes">Ja, alles tauschen</button><button data-id="no" data-xp="no">Lieber nicht</button></div>':`<button data-id="ask" data-xp="ask" ${get?'':'disabled'}>XP tauschen</button>`}</div></div></div>`;
@@ -657,7 +662,7 @@ $('again').onclick=()=>kind==='net'?startNet(lvl):begin(kind,rs(),lvl);$('back')
    Nachrichten reisen in den Anwesenheitsdaten mit, gespeichert wird nichts. Der Wortfilter läuft beim Senden und
    noch einmal beim Empfangen, damit auch eine veränderte Seite nichts durchbringt.
    Wer einen Ort betritt, fängt mit leerem Chat an (chatNew), was vorher geschrieben wurde, bleibt weg. Mit ttl verpufft
-   jede Nachricht nach so vielen Millisekunden. */
+   jede Nachricht nach so vielen Millisekunden. Sie bleibt aber in log, und mit open sieht man wieder alles, was man hier miterlebt hat. */
 const LOOK={'0':'o','1':'i','3':'e','4':'a','5':'s','7':'t','@':'a','$':'s','!':'i','|':'i','а':'a','е':'e','о':'o','р':'p','с':'c','х':'x','у':'y','і':'i','к':'k','ä':'ae','ö':'oe','ü':'ue'};
 const rx=w=>w.replace(/ss|([a-z])\1|[a-z]/g,m=>m==='ss'?'(?:ß|[s*]{2,})':m[1]?`[${m[0]}*]{2,}`:`[${m}*]+`),any=(l,a='',b='')=>new RegExp(a+'(?:'+l.split(' ').map(rx).join('|')+')'+b);
 /* überall im Wort, am Wortanfang, nur als ganzes Wort, über Wortgrenzen hinweg */
@@ -671,13 +676,13 @@ function rude(t){const w=String(t).toLowerCase().split(/\s+/).map(q=>/[a-zа-я�
  for(const q of[...w,'xxxxx']){if(hit(q))return true;if(q.length<4)run+=q;else{if(run.length>3&&R5.test(run))return true;run=''}}
  return R4.test(w.join(''))}
 const plainT=(t,n)=>String(t??'').replace(/[\p{C}\p{Zl}\p{Zp}]/gu,' ').replace(/\s+/g,' ').trim().slice(0,n),NM=new Map,nameOf=n=>{if(typeof n!=='string')return'Gast';n=n.slice(0,40);if(NM.has(n))return NM.get(n);const q=plainT(n,12),v=q&&!rude(q)?q:'Gast';if(NM.size>500)NM.clear();NM.set(n,v);return v};
-const CLEN=100,mkChat=(box,hint,pub,ttl=0)=>({box,hint,pub,ttl,join:0,log:[],mine:[],seen:new Set,at:0,fresh:0});
-function chatNew(c){c.log=[];c.mine=[];c.fresh=0;c.join=Date.now();$(c.hint).hidden=true;chatDraw(c)}
-const PUFF=600;function chatOld(c){const n=c.log.length;c.log=c.log.filter(m=>m.e+PUFF>Date.now());if(c.log.length!==n)chatDraw(c)}
-function chatDraw(c){const el=$(c.box);if(c.ttl)el.hidden=!c.log.length;const end=el.scrollHeight-el.scrollTop-el.clientHeight<40;el.textContent='';
- if(!c.log.length){const p=document.createElement('p');p.textContent='Noch keine Nachrichten. Sag doch mal Hallo!';el.append(p)}
- for(const m of c.log){const p=document.createElement('p'),q=document.createElement('span'),b=document.createElement(m.by?'button':'b');p.className='bnr';p.dataset.b=m.b;if(m.e){p.classList.add('puff');p.style.animationDelay=m.e-Date.now()+'ms'}b.className=m.by?'bn nm':'bn';if(m.by)p.dataset.pv=b.dataset.pv=m.by;b.textContent=m.n;q.append(b,': ');q.append(m.t);p.append(q);el.append(p)}if(end)el.scrollTop=1e6;chatHead()}
-function chatAdd(c,m){if(c.ttl){m.e=Date.now()+c.ttl;setTimeout(chatOld,c.ttl+PUFF+30,c)}c.log.push(m);c.log.sort((a,b)=>a.s-b.s);c.log=c.log.slice(-50);chatDraw(c)}
+const CLEN=100,mkChat=(box,hint,pub,ttl=0)=>({box,hint,pub,ttl,open:false,join:0,log:[],mine:[],seen:new Set,at:0,fresh:0});
+function chatNew(c){c.log=[];c.mine=[];c.fresh=0;c.open=false;c.join=Date.now();$(c.hint).hidden=true;chatDraw(c)}
+const PUFF=600;
+function chatDraw(c){const el=$(c.box);const hide=c.ttl&&!c.open,log=hide?c.log.filter(m=>m.e+PUFF>Date.now()):c.log;if(c.ttl){el.hidden=hide&&!log.length;el.classList.toggle('all',c.open);$('cchat').setAttribute('aria-expanded',c.open);$('cchat').textContent=c.open?'Chat schließen':'Chat öffnen'}const end=el.scrollHeight-el.scrollTop-el.clientHeight<40;el.textContent='';
+ if(!log.length){const p=document.createElement('p');p.textContent='Noch keine Nachrichten. Sag doch mal Hallo!';el.append(p)}
+ for(const m of log){const p=document.createElement('p'),q=document.createElement('span'),b=document.createElement(m.by?'button':'b');p.className='bnr';p.dataset.b=m.b;if(hide){p.classList.add('puff');p.style.animationDelay=m.e-Date.now()+'ms'}b.className=m.by?'bn nm':'bn';if(m.by)p.dataset.pv=b.dataset.pv=m.by;b.textContent=m.n;q.append(b,': ');q.append(m.t);p.append(q);el.append(p)}if(end)el.scrollTop=1e6;chatHead()}
+function chatAdd(c,m){if(c.ttl){m.e=Date.now()+c.ttl;setTimeout(()=>c.open||chatDraw(c),c.ttl+PUFF+30)}c.log.push(m);c.log.sort((a,b)=>a.s-b.s);c.log=c.log.slice(-100);chatDraw(c)}
 function chatSend(c,inp){const t=plainT(inp.value,CLEN),h=$(c.hint),say=x=>{h.textContent=x;h.hidden=!x};if(!t)return;
  if(rude(t))return say('Nicht gesendet: Da ist ein böses Wort drin. Schreib es bitte netter.');
  if(Date.now()-c.at<1000)return say('Nicht so schnell, warte kurz.');
@@ -705,7 +710,7 @@ const EVT=[{key:'neujahr',name:'Neujahrsfest',one:'Rakete',many:'Raketen',text:'
    passes/<Thema> ist die Vorlage des Mods, beim Start bekommt das Event seine eigene Kopie. */
 const EVL=100,EVMID=[{25:'h13',50:'t9',75:'t3',100:'p4'},{25:'h2',50:'t4',75:'n4',100:'h5'},{25:'i2',50:'h6',75:'g3',100:'i10'},{25:'e3',50:'h14',75:'m2',100:'i11'}];
 const evDef=t=>Array.from({length:EVL},(q,i)=>{const l=i+1,m=EVMID[t][l];return m?{items:[m]}:l%10===0?{coins:250}:l%20===5?{w:1}:l%20===15?{b:1}:l%4===0?{xp:100}:{coins:20+10*Math.floor(l/20)}});
-const evRw=x=>{const o={},n=(v,m)=>Math.floor(num(+v||0,0,m));if(!x||typeof x!=='object')return o;for(const[k,m]of[['coins',1e6],['xp',1e6],['w',99],['b',99]])if(n(x[k],m))o[k]=n(x[k],m);const l=Array.isArray(x.items)?[...new Set(x.items)].filter(i=>typeof i==='string'&&item(i)).slice(0,6):[];if(l.length)o.items=l;return o};
+const evRw=x=>{const o={},n=(v,m)=>Math.floor(num(+v||0,0,m));if(!x||typeof x!=='object')return o;for(const[k,m]of[['coins',1e6],['xp',1e6],['w',99],['b',99],['l',99]])if(n(x[k],m))o[k]=n(x[k],m);const l=Array.isArray(x.items)?[...new Set(x.items)].filter(i=>typeof i==='string'&&item(i)).slice(0,6):[];if(l.length)o.items=l;return o};
 const evPs=(p,t)=>Array.isArray(p)?Array.from({length:EVL},(q,i)=>evRw(p[i])):evDef(t),evG=g=>Math.floor(num(+g||3,1,50)),evAny=x=>Object.keys(x).length>0;
 let evs=[],EV=null,EVN=null,RUNEV=null,evReady=false,evKey='',evHKey='',evDel='',evF={t:0,x:1},evSee=true,passes={};
 const evAmt=p=>p.ev||0;
@@ -719,7 +724,7 @@ const evTops=(e,n)=>evTop(e,n).map(([q,l])=>`<span class="evtp">${itemTl(q)}<sma
 function evCalc(){const n=Date.now();EV=evs.find(e=>e.start<=n&&n<e.end)||null;EVN=evs.filter(e=>e.start>n).sort((a,b)=>a.start-b.start)[0]||null}
 const left=(t,nom)=>{const s=Math.max(0,Math.ceil((t-Date.now())/1000)),d=Math.floor(s/86400),h=Math.floor(s/3600)%24,m=Math.floor(s/60)%60,q=(n,a,b)=>n+' '+(n===1?a:b);return d?q(d,'Tag',nom?'Tage':'Tagen')+(h?' und '+q(h,'Stunde','Stunden'):''):h?q(h,'Stunde','Stunden')+(m?' und '+q(m,'Minute','Minuten'):''):m?q(m,'Minute','Minuten'):q(s,'Sekunde','Sekunden')};
 /* Mehrere Belohnungen auf einmal gutschreiben, gibt die Summe zurück */
-function evPay(l){const x={coins:0,xp:0,w:0,b:0,items:[]};for(const y of l){for(const k of['coins','xp','w','b'])x[k]+=y[k]||0;x.items.push(...y.items||[])}for(const k of['coins','xp','w','b'])save[k]=(+save[k]||0)+x[k];for(const i of x.items)if(many(i)<999)save.own.push(i);store();if(mode==='menu')drawMenu();return x}
+function evPay(l){const x={coins:0,xp:0,w:0,b:0,l:0,items:[]};for(const y of l){for(const k of['coins','xp','w','b','l'])x[k]+=y[k]||0;x.items.push(...y.items||[])}for(const k of['coins','xp','w','b','l'])save[k]=(+save[k]||0)+x[k];for(const i of x.items)if(many(i)<999)save.own.push(i);store();if(mode==='menu')drawMenu();return x}
 /* Nach dem Ende: Rest gutschreiben und Stand leeren */
 function evSettle(){const v=save.ev;if(!v||!evReady||mode==='play'||EV?.id===v.id)return;const e=evs.find(e=>e.id===v.id)||{g:evG(v.g),p:evPs(v.p,v.t)},o=evOpen(v,e);save.ev=null;if(!o.length)return store();
  toast('Das Event ist vorbei. Diese Belohnungen waren noch offen und gehören jetzt dir:',evPay(o.map(l=>e.p[l-1])))}
@@ -759,7 +764,7 @@ const evBox=()=>`<div class="box" id="evbox"><h3>Event starten</h3><span class="
 <div class="box" id="edbox"><h3>Battle Pass bearbeiten</h3><label class="lab" for="edt">Welchen Pass?</label><select id="edt"></select><p class="small" id="edhi"></p>
 <div class="f"><label><span id="edgl"></span><input id="edg" type="number" min="1" max="50"></label></div><div class="row"><button id="edgs">Anzahl speichern</button></div>
 <span class="lab">1. Tippe ein oder mehrere Level an</span><div class="row"><button data-es="1">Alle</button><button data-es="5">Jedes 5.</button><button data-es="10">Jedes 10.</button><button data-es="0">Auswahl leeren</button></div><div id="edgr"></div>
-<b id="edh"></b><span class="lab">2. Such aus, was es dort gibt</span><div class="f"><label>Funken<input id="edc" type="number" min="0" max="1000000" value="0"></label><label>XP<input id="edx" type="number" min="0" max="1000000" value="0"></label><label>Windstoß<input id="edw" type="number" min="0" max="99" value="0"></label><label>Glasglocke<input id="edb" type="number" min="0" max="99" value="0"></label></div>
+<b id="edh"></b><span class="lab">2. Such aus, was es dort gibt</span><div class="f"><label>Funken<input id="edc" type="number" min="0" max="1000000" value="0"></label><label>XP<input id="edx" type="number" min="0" max="1000000" value="0"></label><label>Windstoß<input id="edw" type="number" min="0" max="99" value="0"></label><label>Glasglocke<input id="edb" type="number" min="0" max="99" value="0"></label><label>Flügelschlag<input id="edl" type="number" min="0" max="99" value="0"></label></div>
 <span class="lab">Gegenstände (höchstens 6)</span><div class="pick" id="edi"></div>
 <div class="row"><button class="main" id="edsv">Für diese Level speichern</button><button id="edcl">Diese Level leeren</button><button id="edrs">Ganzen Pass zurücksetzen</button></div><p id="edm" role="status"></p></div>`;
 function evForm(name){for(const b of $('evth').children)b.setAttribute('aria-pressed',+b.dataset.th===evF.t);for(const b of $('evbox').querySelectorAll('[data-ex]'))b.setAttribute('aria-pressed',+b.dataset.ex===evF.x);if(name)$('evna').value=EVT[evF.t].name;$('evin').textContent='Man sammelt '+EVT[evF.t].many+'. Das Beste im Battle Pass (unten kannst du ihn ändern):';$('evit').innerHTML=evTops(evTpl(evF.t));paint($('evit'))}
@@ -780,10 +785,10 @@ function edList(){const s=$('edt');if(!s||view!=='mod')return;const l=evs.filter
  if(!o.some(q=>q[0]===ED.to)){ED.to=o[0][0];ED.sel.clear();edKey=''}const h=o.map(([v,n])=>`<option value="${esc(v)}">${esc(n)}</option>`).join('');if(s.dataset.h!==h){s.innerHTML=h;s.dataset.h=h}s.value=ED.to;edDraw()}
 function edDraw(){const e=edGet();if(!e||!$('edgr'))return;const T=EVT[e.t],key=JSON.stringify([ED.to,e.g,e.p]);
  if(key!==edKey){edKey=key;$('edhi').textContent=ED.to[0]==='e'?'Änderungen gelten sofort für alle. Wer ein Level schon abgeholt hat, behält seine Belohnung.':'Das nächste Event mit diesem Thema startet mit diesem Pass. Laufende Events ändern sich dadurch nicht.';$('edgl').textContent=T.many+' pro Level';if(document.activeElement!==$('edg'))$('edg').value=e.g;
-  const g=$('edgr'),top=g.scrollTop;patch(g,e.p.map((x,i)=>{const n=i+1,q=x.items?.[0],a=q?[q[0],q.slice(1)]:x.coins?['$',0]:x.xp?['x',0]:x.w?['w',0]:x.b?['b',0]:null,m=[x.coins,x.xp,x.w,x.b].filter(Boolean).length+(x.items?.length||0),t=describe(x)||'Nichts';return`<button data-el="${n}" data-k2="l${n}" title="${esc(t)}" aria-label="Level ${n}: ${esc(t)}" ${q?`data-r="${RAR[q[0]][q.slice(1)]}"`:''}><b>${n}</b>${a?`<canvas data-k="${a[0]}" data-i="${a[1]}"></canvas>`:'<i></i>'}<small>${m>1?m+' Sachen':q?'':x.coins||x.xp?tsd(x.coins||x.xp):x.w||x.b?(x.w||x.b)+'x':'leer'}</small></button>`}).join(''));paint(g);g.scrollTop=top}
+  const g=$('edgr'),top=g.scrollTop;patch(g,e.p.map((x,i)=>{const n=i+1,q=x.items?.[0],a=q?[q[0],q.slice(1)]:x.coins?['$',0]:x.xp?['x',0]:x.w?['w',0]:x.b?['b',0]:x.l?['l',0]:null,m=[x.coins,x.xp,x.w,x.b,x.l].filter(Boolean).length+(x.items?.length||0),t=describe(x)||'Nichts';return`<button data-el="${n}" data-k2="l${n}" title="${esc(t)}" aria-label="Level ${n}: ${esc(t)}" ${q?`data-r="${RAR[q[0]][q.slice(1)]}"`:''}><b>${n}</b>${a?`<canvas data-k="${a[0]}" data-i="${a[1]}"></canvas>`:'<i></i>'}<small>${m>1?m+' Sachen':q?'':x.coins||x.xp?tsd(x.coins||x.xp):x.w||x.b||x.l?(x.w||x.b||x.l)+'x':'leer'}</small></button>`}).join(''));paint(g);g.scrollTop=top}
  for(const b of $('edgr').children)b.setAttribute('aria-pressed',ED.sel.has(+b.dataset.el));const l=[...ED.sel].sort((a,b)=>a-b);$('edh').textContent=l.length?(l.length===EVL?'Alle Level ausgewählt':'Ausgewählt: Level '+l.slice(0,12).join(', ')+(l.length>12?' und '+(l.length-12)+' weitere':'')):'Noch kein Level ausgewählt';$('edsv').disabled=$('edcl').disabled=!l.length;$('edrs').textContent=ED.sure?'Wirklich alles zurücksetzen?':'Ganzen Pass zurücksetzen'}
 function edPick(){$('edi').innerHTML=ALLID().map(i=>pickBtn(i,ED.it.includes(i),0,'data-ei')).join('');paint($('edi'))}
-function edFill(x){$('edc').value=x.coins||0;$('edx').value=x.xp||0;$('edw').value=x.w||0;$('edb').value=x.b||0;ED.it=[...x.items||[]];for(const b of $('edi').children)b.setAttribute('aria-pressed',ED.it.includes(b.dataset.ei))}
+function edFill(x){$('edc').value=x.coins||0;$('edx').value=x.xp||0;$('edw').value=x.w||0;$('edb').value=x.b||0;$('edl').value=x.l||0;ED.it=[...x.items||[]];for(const b of $('edi').children)b.setAttribute('aria-pressed',ED.it.includes(b.dataset.ei))}
 async function edSave(x,t){const m=$('edm');m.textContent='Speichere…';ED.busy=true;try{if(ED.to[0]==='e')await limit(db.doc('events/'+ED.to.slice(1)).update(x));else{const e=edGet();await limit(db.doc('passes/'+EVT[e.t].key).set({g:e.g,p:e.p,...x}))}m.textContent=t}catch(e){m.textContent='Speichern hat nicht geklappt. Versuch es noch einmal.'}ED.busy=false;edDraw()}
 function edClick(b){const d=b.dataset,e=edGet(),msg=t=>$('edm').textContent=t;if(!e)return;if(b.id!=='edrs')ED.sure=0;
  if(d.el){const n=+d.el;ED.sel.has(n)?ED.sel.delete(n):ED.sel.add(n);if(ED.sel.size===1)edFill(e.p[[...ED.sel][0]-1]);msg('');return edDraw()}
@@ -791,7 +796,7 @@ function edClick(b){const d=b.dataset,e=edGet(),msg=t=>$('edm').textContent=t;if
  if(d.ei){if(ED.it.includes(d.ei))ED.it=ED.it.filter(i=>i!==d.ei);else if(ED.it.length>=6)return msg('Höchstens 6 Gegenstände pro Level.');else ED.it.push(d.ei);b.setAttribute('aria-pressed',ED.it.includes(d.ei));return}
  if(ED.busy)return;const put=x=>e.p.map((q,i)=>ED.sel.has(i+1)?x:q),n=ED.sel.size,w=n===1?'Level '+[...ED.sel][0]:n+' Level';
  if(b.id==='edgs')return edSave({g:evG(iv('edg',50))},'Gespeichert: '+evG(iv('edg',50))+' '+EVT[e.t].many+' pro Level.');
- if(b.id==='edsv'){const x=evRw({coins:iv('edc',1e6),xp:iv('edx',1e6),w:iv('edw',99),b:iv('edb',99),items:ED.it});if(!evAny(x))return msg('Such erst aus, was es geben soll. Zum Leeren gibt es einen eigenen Knopf.');return edSave({p:put(x)},w+' gespeichert: '+describe(x)+'.')}
+ if(b.id==='edsv'){const x=evRw({coins:iv('edc',1e6),xp:iv('edx',1e6),w:iv('edw',99),b:iv('edb',99),l:iv('edl',99),items:ED.it});if(!evAny(x))return msg('Such erst aus, was es geben soll. Zum Leeren gibt es einen eigenen Knopf.');return edSave({p:put(x)},w+' gespeichert: '+describe(x)+'.')}
  if(b.id==='edcl')return edSave({p:put({})},w+' geleert.');
  if(b.id==='edrs'){if(!ED.sure){ED.sure=1;return edDraw()}ED.sure=0;ED.sel.clear();return edSave({p:evDef(e.t),g:3},'Der Pass ist wieder wie am Anfang.')}}
 /* ---------- Wöchentliche Challenge ----------
@@ -822,16 +827,16 @@ function chStart(){if(!db)return;db.collection('challenges').onSnapshot(q=>{chs=
 /* Mod: Challenge einstellen */
 const chBox=()=>`<div class="box" id="chbox"><h3>Wöchentliche Challenge</h3><span class="lab">1. Was sollen die Spieler schaffen?</span><div class="row" id="chk">${CHK.map((c,i)=>`<button data-ck="${i}">${c.n}</button>`).join('')}</div><span class="lab">2. Auf welcher Stufe?</span><div class="row" id="chl">${[[-1,'Egal'],[0,'Leicht'],[1,'Normal'],[2,'Schwer']].map(([v,n])=>`<button data-cl="${v}">${n}</button>`).join('')}</div>
 <div class="f"><label>3. Ziel<input id="chn" type="number" min="1" max="100000000" value="5000"></label><label>Dauer in Tagen<input id="chd" type="number" min="1" max="60" value="7"></label><label id="chsl">Start (leer = sofort)<input id="chs" type="datetime-local"></label></div><p class="small" id="chhi"></p>
-<span class="lab">4. Belohnung</span><div class="f"><label>Funken<input id="chc" type="number" min="0" max="1000000" value="1000"></label><label>XP<input id="chx" type="number" min="0" max="1000000" value="0"></label><label>Windstoß<input id="chw" type="number" min="0" max="99" value="0"></label><label>Glasglocke<input id="chg" type="number" min="0" max="99" value="0"></label></div><span class="lab">Gegenstände (höchstens 6)</span><div class="pick" id="chi"></div>
+<span class="lab">4. Belohnung</span><div class="f"><label>Funken<input id="chc" type="number" min="0" max="1000000" value="1000"></label><label>XP<input id="chx" type="number" min="0" max="1000000" value="0"></label><label>Windstoß<input id="chw" type="number" min="0" max="99" value="0"></label><label>Glasglocke<input id="chg" type="number" min="0" max="99" value="0"></label><label>Flügelschlag<input id="chw2" type="number" min="0" max="99" value="0"></label></div><span class="lab">Gegenstände (höchstens 6)</span><div class="pick" id="chi"></div>
 <p id="chv"></p><div class="row"><button class="main" id="chgo"></button><button id="chab" hidden>Abbrechen</button></div><p id="chm" role="status"></p><h3>Deine Challenges</h3><div id="chls"></div></div>`;
-const chRw=()=>evRw({coins:iv('chc',1e6),xp:iv('chx',1e6),w:iv('chw',99),b:iv('chg',99),items:chF.it});
+const chRw=()=>evRw({coins:iv('chc',1e6),xp:iv('chx',1e6),w:iv('chw',99),b:iv('chg',99),l:iv('chw2',99),items:chF.it});
 function chForm(){if(!$('chbox'))return;for(const b of $('chk').children)b.setAttribute('aria-pressed',+b.dataset.ck===chF.k);for(const b of $('chl').children)b.setAttribute('aria-pressed',+b.dataset.cl===chF.l);if($('chi').children.length)for(const b of $('chi').children)b.setAttribute('aria-pressed',chF.it.includes(b.dataset.ci));else{$('chi').innerHTML=ALLID().map(i=>pickBtn(i,chF.it.includes(i),0,'data-ci')).join('');paint($('chi'))}
  const n=iv('chn',1e8),x=chRw();$('chv').innerHTML='So sehen es die Spieler: <b>'+(n?esc(chText({k:chF.k,l:chF.l,n})):'Gib ein Ziel ein')+'</b>. Belohnung: <b>'+esc(describe(x)||'noch keine')+'</b>';$('chgo').textContent=chF.id?'Änderung speichern':'Challenge starten';$('chab').hidden=!chF.id;$('chsl').hidden=!!chF.id;$('chhi').textContent=chF.id?'Du änderst gerade eine Challenge. Wer sie schon abgeholt hat, behält seine Belohnung. Änderst du Art oder Stufe, fangen alle wieder bei 0 an.':CH?'Es läuft schon eine. Ohne Startzeit kommt die neue danach dran.':''}
 function listCh(){const el=$('chls');if(!el||view!=='mod')return;const n=Date.now(),f=t=>new Date(t).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'});patch(el,chs.length?chs.slice(0,20).map(c=>{const st=c.end<=n?0:c.start>n?1:2,i=esc(c.id);return`<div class="fr"><i class="${st===2?'on':''}"></i><span><b>${esc(chText(c))}</b><small>${['Vorbei','Geplant','Läuft gerade'][st]}. ${f(c.start)} bis ${f(c.end)}. ${esc(describe(c.rw)||'Keine Belohnung')}</small></span>${st?`<button data-ced="${i}" data-k2="b${i}">Ändern</button>`:''}${st===2?`<button data-cend="${i}" data-k2="e${i}">${chDel==='e'+c.id?'Wirklich beenden?':'Beenden'}</button>`:`<button data-cdel="${i}" data-k2="d${i}">${chDel==='d'+c.id?'Wirklich löschen?':'Löschen'}</button>`}</div>`}).join(''):'<p>Noch keine Challenge. Stell oben die erste ein.</p>');chForm()}
 async function chClick(b){const d=b.dataset,msg=t=>$('chm').textContent=t;if(d.ck){chF.k=+d.ck;return chForm()}if(d.cl){chF.l=+d.cl;return chForm()}
  if(d.ci){if(chF.it.includes(d.ci))chF.it=chF.it.filter(i=>i!==d.ci);else if(chF.it.length>=6)return msg('Höchstens 6 Gegenstände.');else chF.it.push(d.ci);msg('');return chForm()}
  if(b.id==='chab'){chF.id='';msg('');return chForm()}
- if(d.ced){const c=chs.find(q=>q.id===d.ced);if(!c)return;chF={id:c.id,k:c.k,l:c.l,it:[...c.rw.items||[]]};$('chn').value=c.n;$('chd').value=Math.max(1,Math.round((c.end-c.start)/864e5));$('chc').value=c.rw.coins||0;$('chx').value=c.rw.xp||0;$('chw').value=c.rw.w||0;$('chg').value=c.rw.b||0;msg('');chForm();$('chbox').scrollIntoView({block:'start'});return $('chn').focus({preventScroll:true})}
+ if(d.ced){const c=chs.find(q=>q.id===d.ced);if(!c)return;chF={id:c.id,k:c.k,l:c.l,it:[...c.rw.items||[]]};$('chn').value=c.n;$('chd').value=Math.max(1,Math.round((c.end-c.start)/864e5));$('chc').value=c.rw.coins||0;$('chx').value=c.rw.xp||0;$('chw').value=c.rw.w||0;$('chg').value=c.rw.b||0;$('chw2').value=c.rw.l||0;msg('');chForm();$('chbox').scrollIntoView({block:'start'});return $('chn').focus({preventScroll:true})}
  try{if(d.cend||d.cdel){const id=d.cend||d.cdel,k=(d.cend?'e':'d')+id;if(chDel!==k){chDel=k;return listCh()}chDel='';if(chF.id===id)chF.id='';d.cend?await limit(db.doc('challenges/'+id).update({end:Date.now()})):await limit(db.doc('challenges/'+id).delete());toast(d.cend?'Die Challenge ist beendet.':'Challenge gelöscht.');return listCh()}
   if(b.id==='chgo'){const n=iv('chn',1e8),rw=chRw(),days=Math.max(1,iv('chd',60))*864e5,now=Date.now();if(!chReady)return msg('Die Challenges werden noch geladen. Versuch es gleich noch einmal.');if(!n)return msg('Gib ein Ziel ein, zum Beispiel 5000.');if(!evAny(rw))return msg('Such noch eine Belohnung aus.');
    const o=chs.find(c=>c.id===chF.id),oth=chs.filter(c=>c.id!==chF.id&&c.end>now),start=o?o.start:$('chs').value?new Date($('chs').value).getTime():Math.max(now,...(CH?oth.map(c=>c.end):[]));let end=start+days;if(chF.id&&!o){chF.id='';return chForm()}if(!(end>now))return msg('Diese Challenge wäre schon vorbei. Nimm mehr Tage.');
@@ -1012,7 +1017,7 @@ $('dmform').onsubmit=e=>{e.preventDefault();const id=dmId,t=plainT($('dmin').val
 /* ---------- Online ---------- */
 let room=null,R=null,code='',netT=0,off=null;const net=t=>$('net').textContent=t;
 const num=(v,a,b)=>typeof v==='number'&&isFinite(v)?Math.max(a,Math.min(b,v)):0;
-const others=()=>peersNow.filter(okP).map(p=>{const q=p.presence||{};return{id:p.peer,n:nameP(p),c:SKINS[num(q.c,0,4)|0][0],x:num(q.x,-1e3,1e7),y:num(q.y,-1e3,2e3),f:num(q.f,0,1)|0,hat:num(q.h,0,HATS.length-1)|0,o:Object.fromEntries(PARTS.map((k,i)=>[k,num(Array.isArray(q.o)?q.o[i]:0,0,RAR[k].length-1)|0])),h:q.d?28:52,s:num(q.s,0,1e7)|0,a:!!q.a,r:num(q.r,0,1e6)|0}});
+const others=()=>peersNow.filter(okP).map(p=>{const q=p.presence||{};return{id:p.peer,n:nameP(p),c:SKINS[num(q.c,0,4)|0][0],x:num(q.x,-1e3,1e7),y:num(q.y,-1e3,2e3),f:num(q.f,0,1)|0,hat:num(q.h,0,HATS.length-1)|0,o:Object.fromEntries(PARTS.map((k,i)=>[k,num(Array.isArray(q.o)?q.o[i]:0,0,RAR[k].length-1)|0])),h:q.d?28:52,wing:q.g===1?1:0,s:num(q.s,0,1e7)|0,a:!!q.a,r:num(q.r,0,1e6)|0}});
 const ghosts={};
 $('join').onclick=async()=>{if(!save.acc)return openAcc(()=>$('join').click());const c=$('code').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');if(!c)return net('Denk dir einen Raumcode aus, zum Beispiel dach42.');
  $('join').disabled=true;net('Verbinde…');
@@ -1031,7 +1036,7 @@ function goNet(){begin('net',hash(code+':'+round),round%3);send(true)}
 /* Die Schwierigkeit steckt in der Rundennummer (Rest durch 3), so haben alle dieselbe Strecke */
 function startNet(l){if(!R)return menu();round=(Math.floor(Math.max(round,...others().map(p=>p.r))/3)+1)*3+l;goNet()}
 $('start').onclick=()=>askLv(startNet);
-function send(a){const p=P[0];R?.presence({n:nameOf(save.nick),c:save.skin,f:save.f,h:save.h,o:PARTS.map(k=>save[k]),x:Math.round(p.x),y:Math.round(p.y),d:p.h<40,s:score(p),a,r:round})?.catch?.(()=>{})}
+function send(a){const p=P[0];R?.presence({n:nameOf(save.nick),c:save.skin,f:save.f,h:save.h,o:PARTS.map(k=>save[k]),x:Math.round(p.x),y:Math.round(p.y),d:p.h<40,g:p.wing>0?1:0,s:score(p),a,r:round})?.catch?.(()=>{})}
 /* ---------- Gutscheine und Mod-Bereich ----------
    codes/<Prüfsumme>: für alle lesbar, nur der Besitzer schreibt. Der Klartext steht nur in secret/, das sieht nur der Besitzer.
    who zählt bei Codes mit Gesamtlimit, wer wie oft eingelöst hat. Nur die Seite des Besitzers trägt dort ein. */
@@ -1045,8 +1050,8 @@ const total=d=>Object.values(d.who||{}).reduce((a,b)=>a+(+b||0),0);
 const limit=(p,ms=10000)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(Error('zeit')),ms))]);
 let toastT;function toast(t,x){$('toast').textContent=t;if(x){const d=document.createElement('div');d.className='tls';d.innerHTML=gift(x);$('toast').append(d);paint(d)}$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>$('toast').hidden=true,5000)}
 const item=id=>{const k=KINDS.find(q=>q[0]===id[0]),e=k?.[2][+id.slice(1)];return e&&e[1]?e:null};
-const describe=x=>[x.coins&&x.coins+' Funken',x.xp&&x.xp+' XP',x.w&&x.w+'x Windstoß',x.b&&x.b+'x Glasglocke',...(x.items||[]).map(i=>item(i)?.[0])].filter(Boolean).join(', ');
-function grant(x){const n=(v,m)=>Math.floor(num(v,0,m));save.coins+=n(x.coins,1e6);save.xp+=n(x.xp,1e6);save.w+=n(x.w,99);save.b+=n(x.b,99);
+const describe=x=>[x.coins&&x.coins+' Funken',x.xp&&x.xp+' XP',x.w&&x.w+'x Windstoß',x.b&&x.b+'x Glasglocke',x.l&&x.l+'x Flügelschlag',...(x.items||[]).map(i=>item(i)?.[0])].filter(Boolean).join(', ');
+function grant(x){const n=(v,m)=>Math.floor(num(v,0,m));save.coins+=n(x.coins,1e6);save.xp+=n(x.xp,1e6);save.w+=n(x.w,99);save.b+=n(x.b,99);save.l+=n(x.l,99);
  for(const i of Array.isArray(x.items)?x.items:[])if(typeof i==='string'&&item(i)&&many(i)<999)save.own.push(i);store();if(mode==='menu')drawMenu()}
 /* Warum ein Code nicht geht, oder leer */
 function barred(d){if(d.off)return'Dieser Code ist gerade gestoppt.';if(d.until&&Date.now()>d.until)return'Dieser Code ist abgelaufen.';return''}
@@ -1084,10 +1089,10 @@ $('cform').onsubmit=async e=>{e.preventDefault();$('cgo').disabled=true;$('cmsg'
 /* Mod-Bereich */
 
 function drawMod(){if(!owner)return;$('vmod').innerHTML=`<div class="bar"><h2>Mod-Bereich</h2><button class="x" data-v="start" aria-label="Schließen">X</button></div>${chBox()}${evBox()}
-<div class="box"><h3>Mir selbst geben</h3><div class="f"><label>Funken<input id="gc" type="number" min="0" max="1000000" value="1000"></label><label>XP<input id="gx" type="number" min="0" max="1000000" value="0"></label><label>Windstoß extra<input id="gw" type="number" min="0" max="99" value="0"></label><label>Glasglocke extra<input id="gb" type="number" min="0" max="99" value="0"></label></div><div class="row"><button id="gcgo">Mir geben</button></div>
+<div class="box"><h3>Mir selbst geben</h3><div class="f"><label>Funken<input id="gc" type="number" min="0" max="1000000" value="1000"></label><label>XP<input id="gx" type="number" min="0" max="1000000" value="0"></label><label>Windstoß extra<input id="gw" type="number" min="0" max="99" value="0"></label><label>Glasglocke extra<input id="gb" type="number" min="0" max="99" value="0"></label><label>Flügelschlag extra<input id="gl" type="number" min="0" max="99" value="0"></label></div><div class="row"><button id="gcgo">Mir geben</button></div>
 </div><div class="box"><h3>Gegenstände</h3><div class="row"><button id="tgive" aria-pressed="true">Mir geben</button><button id="ttake" aria-pressed="false">Mir wegnehmen</button></div><span class="lab" id="gtx"></span><div class="pick" id="gi"></div><div class="row"><button id="gall"></button></div></div>
 <div class="box"><h3>Spieler</h3><p class="small">Neue Accounts werden bestätigt, solange du das Spiel offen hast. Gesperrte können nicht mehr spielen, und alle anderen sehen sie nicht mehr.</p><input id="psearch" maxlength="12" autocomplete="off" aria-label="Spieler suchen" placeholder="Spieler suchen"><div id="plist"></div></div>
-<div class="box"><h3>Gutschein erstellen</h3><div class="f"><label>Code (leer = zufällig)<input id="nc" maxlength="40" autocomplete="off" spellcheck="false"></label><label>Funken<input id="nf" type="number" min="0" max="1000000" value="100"></label><label>XP<input id="nx" type="number" min="0" max="1000000" value="0"></label><label>Windstoß extra<input id="nw" type="number" min="0" max="99" value="0"></label><label>Glasglocke extra<input id="nb" type="number" min="0" max="99" value="0"></label></div>
+<div class="box"><h3>Gutschein erstellen</h3><div class="f"><label>Code (leer = zufällig)<input id="nc" maxlength="40" autocomplete="off" spellcheck="false"></label><label>Funken<input id="nf" type="number" min="0" max="1000000" value="100"></label><label>XP<input id="nx" type="number" min="0" max="1000000" value="0"></label><label>Windstoß extra<input id="nw" type="number" min="0" max="99" value="0"></label><label>Glasglocke extra<input id="nb" type="number" min="0" max="99" value="0"></label><label>Flügelschlag extra<input id="nl" type="number" min="0" max="99" value="0"></label></div>
 <span class="lab">Gegenstände im Gutschein (antippen zum Auswählen)</span><div class="pick" id="ni"></div>
 <div class="f"><label>Einlösbar pro Spieler<input id="np" type="number" min="1" max="1000" value="1"></label><label>Einlösbar insgesamt (leer = unbegrenzt)<input id="nm" type="number" min="1" max="100000"></label><label>Gültig bis (leer = für immer)<input id="nu" type="datetime-local"></label></div>
 <div class="row"><button data-days="1">1 Tag</button><button data-days="7">7 Tage</button><button data-days="30">30 Tage</button></div>
@@ -1099,7 +1104,7 @@ function listCodes(){const el=$('mlist');if(!el)return;el.innerHTML=codes.length
 const iv=(id,m)=>Math.floor(num(+$(id).value,0,m));
 const rand=()=>'HASHI-'+Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b&31]).join('').replace(/(.{4})/,'$1-');
 async function create(){const msg=t=>$('nmsg').textContent=t,code=($('nc').value.trim()||rand()).toUpperCase();if(norm(code).length<4)return msg('Der Code braucht mindestens 4 Buchstaben oder Zahlen.');
- const x={coins:iv('nf',1e6),xp:iv('nx',1e6),w:iv('nw',99),b:iv('nb',99),items:[...form.items]};if(!describe(x))return msg('Such aus, was man bekommen soll.');
+ const x={coins:iv('nf',1e6),xp:iv('nx',1e6),w:iv('nw',99),b:iv('nb',99),l:iv('nl',99),items:[...form.items]};if(!describe(x))return msg('Such aus, was man bekommen soll.');
  const until=$('nu').value?new Date($('nu').value).getTime():0;if(until&&!(until>Date.now()))return msg('Das Enddatum liegt in der Vergangenheit.');
  $('ngo').disabled=true;msg('Speichere…');
  try{const h=await digest(code),ref=db.doc('codes/'+h);if((await limit(ref.get())).exists)msg('Diesen Code gibt es schon.');
@@ -1107,7 +1112,7 @@ async function create(){const msg=t=>$('nmsg').textContent=t,code=($('nc').value
  catch(e){msg('Speichern hat nicht geklappt. Versuch es noch einmal.')}
  $('ngo').disabled=false}
 $('vmod').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!owner)return;const d=b.dataset;
- if(b.id==='gcgo'){const x={coins:iv('gc',1e6),xp:iv('gx',1e6),w:iv('gw',99),b:iv('gb',99)};if(describe(x)){grant(x);toast('Du bekommst: '+describe(x))}}
+ if(b.id==='gcgo'){const x={coins:iv('gc',1e6),xp:iv('gx',1e6),w:iv('gw',99),b:iv('gb',99),l:iv('gl',99)};if(describe(x)){grant(x);toast('Du bekommst: '+describe(x))}}
  if(d.give){grant({items:[d.give]});chips();toast(item(d.give)[0]+': Du hast jetzt '+many(d.give)+'.',{items:[d.give]})}
  if(b.id==='tgive'||b.id==='ttake'){take=b.id==='ttake';takeAll=false;chips()}
  if(d.take&&many(d.take)){lose([d.take]);store();takeAll=false;chips();($('gi').querySelector(`[data-take="${d.take}"]`)||$('ttake')).focus({preventScroll:true});toast(item(d.take)[0]+' entfernt. Du hast noch '+many(d.take)+'.')}
@@ -1259,11 +1264,12 @@ function cStep(d,n){if(cFind){const o=cOther().find(o=>o.by===cFind.id);if(o){me
  const near=me.y<400&&SPOTS.find(q=>Math.abs(q[0]-me.x)<105)||null;if(near!==cNear){cNear=near;$('cgoto').hidden=!near;if(near)$('cgoto').textContent=near[2]}
  if($('csit').getAttribute('aria-pressed')!==String(me.pose===1))$('csit').setAttribute('aria-pressed',me.pose===1);
  if(C&&n-cSent>90){const v={n:nameOf(save.nick),b:save.p,c:save.skin,f:save.f,h:save.h,o:PARTS.map(k=>save[k]),x:Math.round(me.x),y:Math.round(me.y),d:me.d,p:me.pose,m:CC.mine},k=JSON.stringify(v);if(k!==cKey){cKey=k;cSent=n;C.presence(v)?.catch?.(()=>{})}}}
+const cChat=v=>{CC.open=v;chatDraw(CC);$('clog').scrollTop=1e6};$('cchat').onclick=()=>cChat(!CC.open);
 $('cx').onclick=()=>menu();$('cgoto').onclick=()=>{if(!cNear)return;const v=cNear[1];cBack=true;view=v;menu();if(v==='trade')openTrade();if(v==='slots')$('spin').focus({preventScroll:true})};
 $('cwave').onclick=()=>{me.go=null;me.pose=2;me.wave=2};$('csit').onclick=()=>{me.go=null;me.pose=me.pose===1?0:1};
 $('cbar').onsubmit=e=>{e.preventDefault();const t=chatSend(CC,$('cmsgin'));if(t){bub.me={t,u:performance.now()+7000};$('cmsgin').blur()}};
 const CKEY={ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right'};
-addEventListener('keydown',e=>{if(mode!=='chill')return;const inp=e.target.matches?.('input');if(e.key==='Escape'){if(inp)e.target.blur();else menu();return}if(inp||e.ctrlKey||e.metaKey)return;
+addEventListener('keydown',e=>{if(mode!=='chill')return;const inp=e.target.matches?.('input');if(e.key==='Escape'){if(inp)e.target.blur();else if(CC.open)cChat(false);else menu();return}if(inp||e.ctrlKey||e.metaKey)return;
  if(e.key==='Enter'&&!e.target.matches?.('button')){e.preventDefault();$('cmsgin').focus();return}const k=CKEY[e.code];if(k&&!e.target.matches?.('.clog')){CK[k]=1;e.preventDefault()}});
 addEventListener('keyup',e=>{const k=CKEY[e.code];if(k)CK[k]=0});addEventListener('blur',()=>{for(const k in CK)CK[k]=0});$('cmsgin').onfocus=()=>{for(const k in CK)CK[k]=0};
 let cTop=0;
@@ -1297,7 +1303,7 @@ function cScene(){
 function cFire(){const[x,y]=FIRE;g.beginPath();g.ellipse(x,y+2,46,14,0,0,TAU);fill('#5a6a78');g.beginPath();g.ellipse(x,y-2,36,10,0,0,TAU);fill('#2c0d22');glow(x,y-30,130,'#ff7a1f','44');const w=Math.sin(time*9)*4;lick(x,y,46,64+w,w,'#e0243a');lick(x+3,y,32,46-w,-w,'#ff7a1f');lick(x-2,y,18,28+w,w/2,'#ffd23f')}
 function cBubble(b,x,y){g.font='700 15px Grandstander,"Trebuchet MS",sans-serif';const ln=[''];for(let w of b.t.split(' ')){while(g.measureText(w).width>190){let k=w.length;while(k>1&&g.measureText(w.slice(0,k)).width>190)k--;if(ln[ln.length-1])ln.push('');ln[ln.length-1]=w.slice(0,k);ln.push('');w=w.slice(k)}const q=ln[ln.length-1],t=q?q+' '+w:w;if(g.measureText(t).width>190)ln.push(w);else ln[ln.length-1]=t}
  const l=ln.filter(Boolean).slice(0,6),w=Math.max(...l.map(t=>g.measureText(t).width))+20,h=l.length*18+12,u=Math.max(cCam+w/2+6,Math.min(cCam+W-w/2-6,x)),v=Math.max(h+8,y);rr(u-w/2,v-h,w,h,12);fill('#fff3e2');poly(x-7,v-1,x+7,v-1,x,v+9);fill('#fff3e2');g.fillStyle='#2c0d22';g.textAlign='center';l.forEach((t,i)=>g.fillText(t,u,v-h+20+i*18))}
-function cDraw(){const w0=W,x0=camX,now=performance.now(),dp=cv.width/innerWidth,dock=innerWidth<=620?$('cdock'):$('cbar');if(now-cSeenT>250){cSeenT=now;cDock=dock.offsetHeight}
+function cDraw(){const w0=W,x0=camX,now=performance.now(),dp=cv.width/innerWidth,dock=$('cbar');if(now-cSeenT>250){cSeenT=now;cDock=dock.offsetHeight+(innerWidth<=620?88:0)}
  const av=Math.max(120,innerHeight-cDock);cS=Math.max(av/H,innerWidth/CW);cTop=av-H*cS;
  try{W=innerWidth/cS;const aim=Math.max(0,Math.min(CW-W,me.x-W/2));cCam=Math.abs(aim-cCam)>1500?aim:cCam+(aim-cCam)*.12;cCam=Math.max(0,Math.min(Math.max(0,CW-W),cCam));camX=cCam*.6;
   g.setTransform(1,0,0,1,0,0);g.fillStyle=PAL[save.g][0];g.fillRect(0,0,cv.width,cv.height);g.setTransform(cS*dp,0,0,cS*dp,0,cTop*dp);sky();g.save();g.translate(-cCam,0);cScene();
@@ -1314,10 +1320,10 @@ let cDock=64;
 /* ---------- Eingabe ---------- */
 /* Belegung: 0 allein und online, 1 bis 3 für mehrere Spieler an einer Tastatur. Bis zu drei Tasten je Aktion.
    save.keys gibt es erst, wenn jemand etwas geändert hat. KM ist umgedreht: Taste zu Aktion */
-const KACT=[['up','Springen'],['down','Rutschen'],['left','Bremsen'],['right','Gas geben'],['dash','Windstoß'],['bell','Glasglocke'],['pause','Pause']],TACT={down:'Rutschen',dash:'Wind',bell:'Glocke',up:'Sprung'};
-const KDEF=()=>[{up:['ArrowUp','KeyW','Space'],down:['ArrowDown','KeyS'],left:['ArrowLeft','KeyA'],right:['ArrowRight','KeyD'],dash:['KeyE','Enter'],bell:['KeyQ','Period'],pause:['KeyP']},{up:['ArrowUp','Space'],down:['ArrowDown'],left:['ArrowLeft'],right:['ArrowRight'],dash:['Enter'],bell:['Period']},{up:['KeyW'],down:['KeyS'],left:['KeyA'],right:['KeyD'],dash:['KeyE'],bell:['KeyQ']},{up:['KeyI'],down:['KeyK'],left:['KeyJ'],right:['KeyL'],dash:['KeyO'],bell:['KeyU']}];
+const KACT=[['up','Springen'],['down','Rutschen'],['left','Bremsen'],['right','Gas geben'],['dash','Windstoß'],['bell','Glasglocke'],['wing','Flügelschlag'],['pause','Pause']],TACT={down:'Rutschen',dash:'Wind',bell:'Glocke',up:'Sprung',wing:'Flügel'};
+const KDEF=()=>[{up:['ArrowUp','KeyW','Space'],down:['ArrowDown','KeyS'],left:['ArrowLeft','KeyA'],right:['ArrowRight','KeyD'],dash:['KeyE','Enter'],bell:['KeyQ','Period'],wing:['KeyF','Comma'],pause:['KeyP']},{up:['ArrowUp','Space'],down:['ArrowDown'],left:['ArrowLeft'],right:['ArrowRight'],dash:['Enter'],bell:['Period'],wing:['Comma']},{up:['KeyW'],down:['KeyS'],left:['KeyA'],right:['KeyD'],dash:['KeyE'],bell:['KeyQ'],wing:['KeyF']},{up:['KeyI'],down:['KeyK'],left:['KeyJ'],right:['KeyL'],dash:['KeyO'],bell:['KeyU'],wing:['KeyH']}];
 const kOk=c=>typeof c==='string'&&/^[A-Za-z0-9]{1,20}$/.test(c),kActs=t=>KACT.filter(([a])=>!t||a!=='pause');
-let KEYS=KDEF(),KM=[];if(Array.isArray(save.keys))KEYS=KEYS.map((d,t)=>{const o=save.keys[t];if(!o||typeof o!=='object')return d;return Object.fromEntries(kActs(t).map(([a])=>[a,Array.isArray(o[a])?o[a].filter(kOk).slice(0,3):d[a]]))});
+let KEYS=KDEF(),KM=[];if(Array.isArray(save.keys))KEYS=KEYS.map((d,t)=>{const o=save.keys[t];if(!o||typeof o!=='object')return d;return Object.fromEntries(kActs(t).map(([a])=>[a,Array.isArray(o[a])?o[a].filter(kOk).slice(0,3):/* neue Aktion: Standardtaste nur, wenn sie noch frei ist */d[a].filter(c=>!Object.values(o).some(l=>Array.isArray(l)&&l.includes(c)))]))});
 const kMap=()=>{KM=KEYS.map(k=>{const m={};for(const a in k)for(const c of k[a])m[c]??=a;return m})};kMap();
 if(!save.klab||typeof save.klab!=='object')save.klab={};
 function key(e,on){if(mode!=='play'||e.target.matches?.('input')||on&&(e.ctrlKey&&!e.code.startsWith('Control')||e.metaKey))return;
@@ -1353,7 +1359,7 @@ function sfx(k,n=1){if(!A)return;const t=A.currentTime;
  if(k==='jump')tone(t,320,.14,.18,'sine',640);if(k==='drum'){tone(t,190,.35,.5,'sine',70);tone(t,300,.3,.15,'sine',900)}
  if(k==='spark')tone(t,mid(74+[0,3,5,7,10,12][n%6]+(n>11?12:0)),.16,.14,'sine');
  if(k==='glass'){hiss(t,.25,.3,4200);for(const[i,f]of[2100,2800,3500,2450].entries())tone(t+i*.035,f,.22,.07,'sine')}if(k==='crack')hiss(t,.2,.25,500);
- if(k==='dash')hiss(t,.28,.35,900);if(k==='bell'){tone(t,1180,.9,.16,'sine');tone(t,1770,.6,.08,'sine')}
+ if(k==='dash')hiss(t,.28,.35,900);if(k==='wing'){hiss(t,.16,.3,500);hiss(t+.13,.2,.18,700);tone(t,380,.3,.12,'sine',820)}if(k==='bell'){tone(t,1180,.9,.16,'sine');tone(t,1770,.6,.08,'sine')}
  if(k==='out'){tone(t,420,.6,.28,'triangle',60);hiss(t,.28,.3,500)}if(k==='tick')tone(t,520,.12,.2);if(k==='go')tone(t,1040,.3,.2)}
 const mt=()=>$('sound').textContent=save.mute?'Ton aus':'Ton an';mt();
 $('sound').onclick=()=>{save.mute=!save.mute;store();mt();audio();if(A)out.gain.value=save.mute?0:.5};
@@ -1561,7 +1567,12 @@ function stick(p,al){g.save();g.globalAlpha=al;g.translate(p.x,p.y);const o=p.o|
  hand(o.i|0,...arms[1][1],p);face(o.e,o.m,...head);
  hat(p.hat,head[0],head[1]-7);
  if(p.bell>0){g.beginPath();g.ellipse(2,-30,33,38,0,0,TAU);fill('#c8fff033');g.strokeStyle='#dffff6';g.lineWidth=3;g.stroke()}g.restore()}
-const figure=(p,al=1)=>p.f===1?lantern(p,al):stick(p,al);
+/* Ein Flügel, von der Schulter nach rechts: große Schwungfedern hängen von einem gebogenen Arm. a dreht ihn, z ist die Größe */
+function wing1(a,z=1){g.save();g.rotate(-a);g.scale(z,z);g.lineJoin='round';g.lineWidth=1.6;g.strokeStyle='#2c0d22';
+ g.beginPath();g.moveTo(-1,3);g.quadraticCurveTo(4,-16,20,-19);g.quadraticCurveTo(31,-20,39,-13);g.quadraticCurveTo(36,-6,31,-6);g.quadraticCurveTo(33,0,26,1);g.quadraticCurveTo(27,7,19,6);g.quadraticCurveTo(18,11,11,9);g.quadraticCurveTo(5,11,-1,3);g.closePath();fill('#ffd98a');g.stroke();
+ g.beginPath();g.moveTo(-1,2);g.quadraticCurveTo(4,-15,20,-18);g.quadraticCurveTo(28,-18,30,-13);g.quadraticCurveTo(27,-8,23,-8);g.quadraticCurveTo(23,-2,17,-3);g.quadraticCurveTo(15,3,9,1);g.quadraticCurveTo(5,5,-1,2);g.closePath();fill('#fffaf0');g.stroke();g.restore()}
+function wings(p,al){const t=WING-p.wing,u=t<.36?Math.cos(t/.36*Math.PI*2)*.5-.3:.12+Math.sin(time*7)*.16;g.save();g.globalAlpha=al*Math.min(1,p.wing*5);g.translate(p.x-3,p.y-35);g.save();g.translate(7,0);g.scale(-1,1);wing1(u+.45,1.1);g.restore();g.scale(-1,1);wing1(u,1.35);g.restore()}
+const figure=(p,al=1)=>{if(p.wing>0)wings(p,al);p.f===1?lantern(p,al):stick(p,al)};
 function lantern(p,al=1){g.save();g.globalAlpha=al;g.translate(p.x,p.y);const low=p.h<40,run=p.run||p.x/26,air=!p.ground;
  g.strokeStyle='#2c0d22';g.lineWidth=5;g.lineCap='round';g.lineJoin='round';
  if(p.pose===1)g.translate(0,11);else for(const s of[0,Math.PI]){const a=air?(s?.9:-.6):Math.sin(run+s)*1.0;g.beginPath();g.moveTo(0,-14);if(low)g.lineTo(18+s*3,-4);else{g.lineTo(Math.sin(a)*9+4,-8);g.lineTo(Math.sin(a)*15,-2-Math.max(0,Math.cos(run+s))*(air?0:7))}g.stroke()}
@@ -1579,7 +1590,7 @@ function draw(){g.setTransform(sc,0,0,sc,0,cv.height-H*sc);if(cv.height>H*sc+1){
  for(const p of P)if(p.alive){figure(p);if(P.length>1)txt(p.name,p.x,p.y-72,14,p.c,'center')}
  for(const f of fx){g.globalAlpha=Math.min(1,f.l*2);if(f.t)txt(f.t,f.x,f.y,20,f.c,'center');else if(f.k)bit(f);else if(f.z){g.save();g.translate(f.x,f.y);g.rotate(f.a+f.l*7);g.beginPath();g.moveTo(-f.z,f.z*.5);g.lineTo(f.z*.7,f.z*.6);g.lineTo(0,-f.z);g.closePath();fill(f.c);g.restore()}else{g.fillStyle=f.c;g.fillRect(f.x-3,f.y-3,6,6)}}g.globalAlpha=1;g.restore();
  if(mode==='menu')return;
- P.forEach((p,i)=>{const x=18+i*W/Math.max(1,P.length);txt((P.length>1?p.name+'  ':'')+score(p),x,38,P.length>1?20:30,p.alive?'#fff3e2':'#b58aa5');txt('Wind '+p.dashN+'   Glocke '+p.bellN+'   Funken '+earn(p),x,60,14,p.c);if(P.length===1)txt(tsd(mOf(p))+' m',x+Math.max(74,String(score(p)).length*19+16),38,18,p.x>=DEEP?'#ff8a70':'#ffe3cf');
+ P.forEach((p,i)=>{const x=18+i*W/Math.max(1,P.length);txt((P.length>1?p.name+'  ':'')+score(p),x,38,P.length>1?20:30,p.alive?'#fff3e2':'#b58aa5');txt((DU?'':'Wind '+p.dashN+'   Glocke '+p.bellN+'   Flügel '+p.wingN+'   ')+'Funken '+earn(p),x,60,14,p.c);if(P.length===1)txt(tsd(mOf(p))+' m',x+Math.max(74,String(score(p)).length*19+16),38,18,p.x>=DEEP?'#ff8a70':'#ffe3cf');
   if(p.combo>2){rr(x,70,120,8,4);fill('#2c133899');rr(x,70,120*Math.max(0,p.ct/1.6),8,4);fill('#ffc9dd');txt('Kombo '+p.combo,x+128,79,14,'#ffc9dd')}});
  if(RUNEV){evTok(RUNEV.t,32,112,1);txt(evAmt(P[0])+'',52,119,20,'#ffd76b')}
  if(RUNCH&&P.length===1){const v=chVal(RUNCH,P[0]),ok=v>=RUNCH.n;txt('Challenge: '+(ok?'geschafft!':tsd(v)+' von '+tsd(RUNCH.n)+(CHK[RUNCH.k].u||'')),18,RUNEV?146:112,14,ok?'#7ff0d2':'#ffd76b')}
@@ -1642,7 +1653,7 @@ const KN={ArrowUp:'Pfeil hoch',ArrowDown:'Pfeil runter',ArrowLeft:'Pfeil links',
 const kName=c=>{if(KN[c])return KN[c];const q=LAY?.get?.(c)||save.klab[c];if(/^Numpad\d$/.test(c))return'Num '+c.slice(6);if(typeof q==='string'&&q.trim()&&q.length<3)return q.toUpperCase();return c.replace(/^(Key|Digit)/,'')};
 const orT=(t,a)=>{const l=KEYS[t][a].map(kName);return l.length?l.length>1?l.slice(0,-1).join(', ')+' oder '+l[l.length-1]:l[0]:'keine Taste'};
 function kHint(){$('khint').textContent=kActs(0).map(([a,n])=>n+': '+orT(0,a)).join('. ')+'. Zweimal springen macht einen Doppelsprung.'}
-function kTouch(){const d=['down','dash','bell','up'],t=Array.isArray(save.tb)&&save.tb.length===4&&d.every(a=>save.tb.includes(a))?save.tb:d;[...$('touch').children].forEach((b,i)=>{b.dataset.k=t[i];b.textContent=TACT[t[i]]});return t}
+function kTouch(){const d=['down','dash','bell','up','wing'];let t=Array.isArray(save.tb)?save.tb:d;if(t.length===4&&!t.includes('wing'))t=[...t,'wing'];if(t.length!==5||!d.every(a=>t.includes(a)))t=d;[...$('touch').children].forEach((b,i)=>{b.dataset.k=t[i];b.textContent=TACT[t[i]]});return t}
 function drawKeys(){if(view!=='keys'){kCap=null;kSwap=-1;return}for(const b of $('ktabs').children)b.setAttribute('aria-pressed',+b.dataset.kt===kT);
  $('kinfo').textContent=kT?'Diese Tasten gelten, wenn ihr zu zweit oder zu dritt an einer Tastatur spielt.':'Diese Tasten gelten, wenn du allein, online oder im Duell spielst. Tippe ein Feld an und drück dann die Taste, die du haben willst.';
  patch($('klist'),kActs(kT).map(([a,n])=>`<div class="kr"><b>${n}${KEYS[kT][a].length?'':'<small>Keine Taste belegt</small>'}</b>${[0,1,2].map(i=>{const c=KEYS[kT][a][i],on=kCap&&kCap.a===a&&kCap.i===i;return`<button data-ka="${a}" data-ki="${i}" data-k2="${a+i}" class="${c?'':'no'}" aria-pressed="${!!on}" aria-label="${n}, Taste ${i+1}: ${c?esc(kName(c)):'leer'}">${on?'Drück…':c?esc(kName(c)):'+'}</button>`}).join('')}</div>`).join(''));$('kclear').hidden=!(kCap&&KEYS[kT][kCap.a][kCap.i]);
