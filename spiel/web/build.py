@@ -12,7 +12,7 @@ def r(a,b,n=1):
 NET='Prüf deine Internetverbindung und versuch es noch einmal.'
 r('Du kannst den Namen später nicht mehr ändern. Ein Passwort brauchst du nicht, dein Account hängt an deiner Anmeldung bei Claude.','Du kannst den Namen später nicht mehr ändern. Zum Anmelden benutzt du weiter deinen alten Namen.')
 r('Dafür musst du bei Claude angemeldet sein.',NET,2)
-r("'Freunde gehen nur, wenn du bei Claude angemeldet bist.'","'"+NET+"'");r('Die Online-Bestenliste geht nur, wenn du bei Claude angemeldet bist.','Die Bestenliste ist gerade nicht erreichbar. '+NET)
+r("'Freunde gehen nur, wenn du bei Claude angemeldet bist.'","'"+NET+"'");r('Die Online-Rangliste geht nur, wenn du bei Claude angemeldet bist.','Die Rangliste ist gerade nicht erreichbar. '+NET)
 r('Nachrichten gehen nur, wenn du bei Claude angemeldet bist.','Nachrichten gehen gerade nicht. '+NET)
 r('Online geht nur, wenn die Seite für deine Freunde freigegeben ist und jeder bei Claude angemeldet ist.',NET)
 s=s.replace('Dafür muss die Seite für deine Freunde freigegeben sein und jeder bei Claude angemeldet sein.',NET)

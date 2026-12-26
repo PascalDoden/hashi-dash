@@ -79,6 +79,8 @@ async function boot(u){if(running||!u||MOVED)return;running=true;uid=u.uid;load(
 let leaving=false,first=true;
 onAuthStateChanged(auth,u=>{if(signing)return;if(u)boot(u);else if(running&&!leaving)location.reload();else if(first){try{$('gn').value=localStorage.getItem('hd-login')||''}catch(e){}show($('gn').value?'in':'up')}first=false});
 onValue(R('.info/connected'),q=>{const on=q.val()===true;clearTimeout(offT);if(on)$('goff').hidden=true;else offT=setTimeout(()=>{$('goff').hidden=!running},4000)});var offT;
+/* Uhr des Servers, damit die Woche der Rangliste bei allen gleichzeitig wechselt */
+let tOff=0;onValue(R('.info/serverTimeOffset'),q=>{tOff=+q.val()||0});
 
 /* ---------- Datenbank fürs Spiel ----------
    Gleiche Form wie bisher: doc(pfad).get/set/update/delete/onSnapshot und collection(name).onSnapshot. Inhalte liegen als
@@ -125,7 +127,7 @@ $('adel').onclick=e=>{const b=e.target;if(!$('apw').value)return amsg('Gib zuers
 /* Anmeldename aus der gebauten Adresse */
 const mailName=()=>mail().split('@')[0].replace(/\+([0-9a-f]{2,3})/g,(_,h)=>String.fromCharCode(parseInt(h,16)));
 
-const HD=self.HD={start:{},save,claim,rename,account,duel,online:()=>online&&!dead,use:async n=>n==='db'?db:n==='room'?roomApi():{id:async()=>uid,isOwner:async()=>auth.currentUser?.email===mailOf(OWNER)}};
+const HD=self.HD={start:{},save,claim,rename,account,duel,online:()=>online&&!dead,now:()=>Date.now()+tOff,use:async n=>n==='db'?db:n==='room'?roomApi():{id:async()=>uid,isOwner:async()=>auth.currentUser?.email===mailOf(OWNER)}};
 /* Neue Version? Dann im Menü Bescheid geben, nie mitten im Lauf */
 setInterval(async()=>{if(document.hidden||dead)return;try{const v=(await(await fetch('version.json?'+Date.now(),{cache:'no-store'})).text()).trim();if(v&&v!==VERSION&&!$('menu').hidden)$('gnew').hidden=false}catch(e){}},EMU?1500:180000);
 $('gnewb').onclick=()=>{flush();location.reload()};$('gnewx').onclick=()=>{$('gnew').hidden=true};

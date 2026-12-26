@@ -33,6 +33,8 @@ if(!save.v2){Object.assign(save,{v2:1,coins:save.sparks,own:[0,60,150,300,600].f
 save.l=Math.max(0,Math.floor(+save.l||0));
 if(!save.pw){save.pw=1;save.w=(+save.w||0)+2;save.b=(+save.b||0)+1}
 save.p=PROFS[save.p]?+save.p:0;save.trades??=Array.isArray(save.done)?save.done.length:0;save.hs??=[+save.best||0,0,0];save.top=save.top.map(v=>typeof v==='number'?[v,0]:v);
+/* Rekorde zählen in Metern. Früher waren es Punkte, die lassen sich nicht umrechnen: sie bleiben in alt liegen, gezählt wird neu */
+if(save.hv!==2){save.alt={hs:save.hs,top:save.top};save.hv=2;save.hs=[0,0,0];save.top=[];save.best=0}
 const KINDS=[['f','Figur',FIGS],['c','Farbe',SKINS.map(([,n,k])=>[n,k])],['h','Kopf',HATS],['e','Augen',EYES],['m','Gesicht',FACES],['i','Hände',HANDS],['s','Schuhe',SHOES],['r','Rücken',BACKS],['n','Hals',NECKS],['t','Spur',TRAILS],['g','Hintergrund',LANDS],['p','Profil',PROFS]];
 /* Seltenheit je Gegenstand: 0 und 1 gewöhnlich, 2 Premium, 3 Rare, 4 Event, 5 Ultra */
 const RN=['Gewöhnlich','Gewöhnlich','Premium','Rare','Event','Ultra'];
@@ -166,8 +168,8 @@ function scene(){newLevel(7+Math.floor(Math.random()*999));P=[Object.assign(dres
 function menu(){mode='menu';paused=false;scene();$('menu').hidden=false;$('over').hidden=true;$('touch').className='';$('sound').className='';$('vchill').hidden=true;if(!cBack)leaveChill();drawMenu()}
 let overAt=0;
 function finish(){mode='over';$('oev').textContent=$('och').textContent='';$('oevb').hidden=$('ochb').hidden=true;$('touch').className='';$('sound').className='';$('over').hidden=false;const me=P[0];
- if(kind==='solo'||kind==='net'){const lv=level(save.xp);const gain=earn(me);evEarn(me);chEarn(me);save.sparks+=gain;save.coins+=gain;save.runs++;save.dist+=Math.max(0,Math.floor(me.x/12));save.mc=Math.max(save.mc,me.mc);save.xp+=score(me);save.top=[...save.top,[score(me),lvl]].sort((a,b)=>b[0]-a[0]).slice(0,5);const nl=level(save.xp);$('olv').textContent=nl>lv?'Aufgestiegen: Du bist jetzt Stufe '+nl+'!':'';const rec=score(me)>save.hs[lvl];if(rec)save.hs[lvl]=score(me);save.best=Math.max(...save.hs);store();
-  $('ot').textContent=rec?'Neuer Rekord auf '+LV[lvl]+'!':'Flamme aus';$('os').textContent=me.why+'. '+score(me)+' Punkte. '+me.sp+' Funken gesammelt, auf '+LV[lvl]+' zählen sie '+mulT(lvl)+(RUNEV?.x>1?', mit Event-Bonus doppelt':'')+': '+gain+' Funken für dich. Übrig: '+(+save.w||0)+'x Windstoß, '+(+save.b||0)+'x Glasglocke, '+(+save.l||0)+'x Flügelschlag.'}
+ if(kind==='solo'||kind==='net'){const lv=level(save.xp);const gain=earn(me);evEarn(me);chEarn(me);save.sparks+=gain;save.coins+=gain;save.runs++;save.dist+=Math.max(0,Math.floor(me.x/12));save.mc=Math.max(save.mc,me.mc);save.xp+=score(me);const mt=mOf(me);save.top=[...save.top,[mt,lvl]].sort((a,b)=>b[0]-a[0]).slice(0,5);const nl=level(save.xp);$('olv').textContent=nl>lv?'Aufgestiegen: Du bist jetzt Stufe '+nl+'!':'';const rec=mt>save.hs[lvl];if(rec)save.hs[lvl]=mt;save.best=Math.max(...save.hs);wkRoll();const wrec=mt>save.wk.m[lvl];if(wrec)save.wk.m[lvl]=mt;store();
+  $('ot').textContent=rec?'Neuer Rekord auf '+LV[lvl]+'!':wrec?'Dein bester Lauf der Woche!':'Flamme aus';$('os').textContent=me.why+'. '+tsd(mt)+' m weit, '+tsd(score(me))+' Punkte. '+me.sp+' Funken gesammelt, auf '+LV[lvl]+' zählen sie '+mulT(lvl)+(RUNEV?.x>1?', mit Event-Bonus doppelt':'')+': '+gain+' Funken für dich. Übrig: '+(+save.w||0)+'x Windstoß, '+(+save.b||0)+'x Glasglocke, '+(+save.l||0)+'x Flügelschlag.'}
  else{const s=[...P].sort((a,b)=>score(b)-score(a));$('ot').textContent=s[0].name+' gewinnt!';$('os').textContent=$('olv').textContent=''}
  $('again').firstChild.textContent=kind==='net'?'Neues Rennen für alle':'Nochmal';overAt=performance.now();ranks();if(DU)duFin(score(me))}
 function ranks(){const ol=$('ol');ol.textContent='';let l=[];
@@ -241,8 +243,8 @@ function drawMenu(){if(view!=='slots')settle();
  $('vslots').hidden=view!=='slots';$('vinv').hidden=view!=='inv';$('vshop').hidden=view!=='shop';$('vcode').hidden=view!=='code';$('vmod').hidden=view!=='mod';$('vfr').hidden=view!=='friends';$('vev').hidden=view!=='event';$('vrk').hidden=view!=='rank';if(view==='rank')drawRk();evHead();if(view==='event')drawEv();$('vcol').hidden=view!=='coll';drawCol();$('vkey').hidden=view!=='keys';drawKeys();$('vduel').hidden=view!=='duel';drawDl();drawCh();$('evb').inert=view!=='start';if(view==='friends')drawFr();$('vtrade').hidden=view!=='trade';if(view!=='trade')queueMicrotask(closeMarket);$('sound').hidden=view!=='start';$('vstart').inert=document.querySelector('#menu nav').inert=view!=='start';
  $('pname').textContent=save.nick||'Namenlos';accHead();$('card').dataset.p=save.p;
  const l=level(save.xp),lo=150*(l-1)**2,hi=150*l*l;$('plev').textContent='Stufe '+l+', noch '+(hi-save.xp)+' XP bis Stufe '+(l+1);$('bar').firstChild.style.width=(save.xp-lo)/(hi-lo)*100+'%';
- $('stats').innerHTML=[['Rekord Leicht',save.hs[0]],['Rekord Normal',save.hs[1]],['Rekord Schwer',save.hs[2]],['Läufe',save.runs],['Beste Kombo',save.mc],['Meter',save.dist],['Funken gesamt',save.sparks],['XP',save.xp],['Trades',save.trades],['Sammlung',colN()]].map(([a,b])=>`<div><dt>${a}</dt><dd>${+b||0}</dd></div>`).join('');
- $('top').innerHTML=save.top.length?save.top.map((v,i)=>`<li><span>Platz ${i+1} (${LV[v[1]]||LV[0]})</span><span>${+v[0]||0}</span></li>`).join(''):'<li>Noch kein Lauf. Der erste zählt schon!</li>';
+ $('stats').innerHTML=[...LV.map((t,i)=>['Rekord '+t,save.hs[i],' m']),['Läufe',save.runs],['Beste Kombo',save.mc],['Meter',save.dist],['Funken gesamt',save.sparks],['XP',save.xp],['Trades',save.trades],['Sammlung',colN()]].map(([a,b,u=''])=>`<div><dt>${a}</dt><dd>${+b||0}${u}</dd></div>`).join('');
+ $('top').innerHTML=save.top.length?save.top.map((v,i)=>`<li><span>Platz ${i+1} (${LV[v[1]]||LV[0]})</span><span>${tsd(+v[0]||0)} m</span></li>`).join(''):'<li>Noch kein Lauf. Der erste zählt schon!</li>';
  if(view==='slots')drawSlots();
  if(!['inv','shop'].includes(view))return;
  const el=$('v'+view),top=el.scrollTop,keep=el.querySelector('#shelf')?.scrollTop||0,act=document.activeElement?.dataset?.id;
@@ -281,7 +283,7 @@ $('menu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
  if(d.v==='event'){evSee=true;evKey='';drawEv()}
  if(d.v==='event')$('vev').querySelector('.x').focus();
  if(d.v==='coll'){$('vcol').scrollTop=0;$('vcol').querySelector('.x').focus()}
- if(d.v==='rank'){rkT=save.lvl||0;rkDel='';drawRk();$('vrk').querySelector('.x').focus()}
+ if(d.v==='rank'){rkT=save.lvl||0;rkW=0;rkDel='';drawRk();$('vrk').querySelector('.x').focus()}
  if(d.v==='friends'){frDel='';$('frmsg').hidden=true;$('vfr').querySelector('.x').focus()}
  if(d.v==='trade')openTrade();
  if(d.v==='code'){$('cmsg').textContent='';$('cwin').textContent='';$('cin').focus()}
@@ -493,7 +495,7 @@ function drawCh(){const el=$('chb'),v=chMine(),key=JSON.stringify([CH,CHN?.id,v.
  if(!CH){el.className='off';el.innerHTML=`<div><h3>Wöchentliche Challenge</h3><p>${CHN?`Die nächste startet in <span data-cd="${CHN.start}">${left(CHN.start)}</span>.`:'Gerade läuft keine. Die nächste kommt bald!'}</p></div>`;return}
  const done=v.v>=CH.n;el.className=v.got?'got':done?'done':'';patch(el,`<div class="chr"><small>Belohnung</small><div class="tls">${evAny(CH.rw)?gift(CH.rw):'<span class="small">Ehre</span>'}</div></div><div class="cht"><h3>Wöchentliche Challenge</h3><b>${esc(chText(CH))}</b><i class="chp" role="img" aria-label="Fortschritt"><i style="width:${Math.min(100,v.v/CH.n*100)}%"></i></i><span class="small">${tsd(Math.min(v.v,CH.n))} von ${tsd(CH.n)}. Noch <span data-cd="${CH.end}" data-nom="1">${left(CH.end,1)}</span></span>${v.got?'<span class="done">Geschafft und abgeholt</span>':done?'<button class="evbtn" data-chc="1" data-k2="c">Belohnung abholen</button>':'<button data-chg="1" data-k2="g">Challenge spielen</button>'}</div>`);paint(el)}
 $('chb').onclick=e=>{const d=e.target.closest('button')?.dataset;if(!d||!CH)return;if(d.chc)return chClaim();if(d.chg)CH.l<0?askLv(l=>begin('solo',rs(),l)):begin('solo',rs(),CH.l)};
-function chStart(){if(!db)return;db.collection('challenges').onSnapshot(q=>{chs=q.docs.map(x=>chCl(x.id,x.data())).filter(Boolean).sort((a,b)=>b.start-a.start);if(!q.metadata?.fromCache)chReady=true;chTick();listCh()},()=>{})}
+function chStart(){if(!db)return;db.collection('challenges').onSnapshot(q=>{rkRead(q.docs.find(x=>x.id==='rangliste')?.data());chs=q.docs.filter(x=>x.id!=='rangliste').map(x=>chCl(x.id,x.data())).filter(Boolean).sort((a,b)=>b.start-a.start);if(!q.metadata?.fromCache)chReady=true;chTick();listCh();drawRk();rkPay()},()=>{})}
 /* Mod: Challenge einstellen */
 const chBox=()=>`<div class="box" id="chbox"><h3>Wöchentliche Challenge</h3><span class="lab">1. Was sollen die Spieler schaffen?</span><div class="row" id="chk">${CHK.map((c,i)=>`<button data-ck="${i}">${c.n}</button>`).join('')}</div><span class="lab">2. Auf welcher Stufe?</span><div class="row" id="chl">${[[-1,'Egal'],[0,'Leicht'],[1,'Normal'],[2,'Schwer']].map(([v,n])=>`<button data-cl="${v}">${n}</button>`).join('')}</div>
 <div class="f"><label>3. Ziel<input id="chn" type="number" min="1" max="100000000" value="5000"></label><label>Dauer in Tagen<input id="chd" type="number" min="1" max="60" value="7"></label><label id="chsl">Start (leer = sofort)<input id="chs" type="datetime-local"></label></div><p class="small" id="chhi"></p>
@@ -548,7 +550,7 @@ function banCheck(){const b=!!uid0&&!owner&&isBan(uid0);if(b){const u=bans[uid0]
  if(b===banned)return;banned=b;$('vban').hidden=!b;if(b){cBack=false;view='start';$('vacc').hidden=true;askLv(null);menu();if(R)$('leave').click();$('menu').inert=true}else $('menu').inert=false}
 const place=()=>DU&&!DU.end?'duell':mode==='play'?'lauf':mode==='chill'||cBack&&view!=='trade'?'garten':mode==='menu'&&view==='trade'?'markt':mode==='menu'&&view==='slots'?'slots':'menu';
 /* Eigener Stand für die Lobby: Name, Ort und Freunde */
-function lobbySync(){banCheck();if(!room?.presence||banned)return;const v={acc:save.acc&&(accReady||!db)?save.acc.n:null,at:place(),b:save.p,hs:scMine(),pf:pfMine(),fr:[...save.fr].sort((a,b)=>!!a.ok-!!b.ok).map(f=>f.id).slice(0,40),...(WEB?{du:duOut&&!duOut.no?{i:duOut.i,t:duOut.t,b:duOut.b,l:duOut.l}:null,dn:duNo}:{})};while(JSON.stringify(v).length>2600)v.fr.pop();
+function lobbySync(){banCheck();if(!room?.presence||banned)return;const v={acc:save.acc&&(accReady||!db)?save.acc.n:null,at:place(),b:save.p,hm:scMine(),...wkMine(),pf:pfMine(),fr:[...save.fr].sort((a,b)=>!!a.ok-!!b.ok).map(f=>f.id).slice(0,40),...(WEB?{du:duOut&&!duOut.no?{i:duOut.i,t:duOut.t,b:duOut.b,l:duOut.l}:null,dn:duNo}:{})};while(JSON.stringify(v).length>2600)v.fr.pop();
  scSelf();const k=JSON.stringify(v);if(k!==lKey){lKey=k;room.presence(v)?.catch?.(()=>{lKey=''})}}
 setInterval(lobbySync,700);
 /* Liegt der Tab im Hintergrund, meldet sich die Lobby nicht von selbst. So speichert der Mod trotzdem weiter */
@@ -563,7 +565,7 @@ const told=new Set;
 function lobbyTick(){if(uid0){let ch=false;for(const f of save.fr){const l=lOn().filter(p=>p.by===f.id&&Array.isArray(p.presence?.fr)),n=nameOn(f.id);if(n!=='Gast'&&n!==f.n){f.n=n;ch=true}if(l.length){const ok=l.some(p=>frOf(p).includes(uid0));if(ok!==!!f.ok){f.ok=ok;ch=true;if(ok){$('frmsg').hidden=true;toast(f.n+' und du seid jetzt Freunde!')}}}}if(ch)store();
   for(const i of asks())if(!told.has(i)&&mode!=='play'){told.add(i);toast(nameOn(i)+' möchte mit dir befreundet sein.')}}
  if(owner&&accReady)for(const p of lp)if(!p.sameTab&&p.kind==='viewer'&&p.by&&!isBan(p.by)&&typeof p.presence?.acc==='string')register(p.by,p.presence.acc);
- if(owner&&!WEB)for(const p of lOn())scPut(p.by,p.presence?.hs,banP(p),pfCl(p.presence?.pf));seenTick();drawRk();drawPv();drawDl();duInv();
+ if(owner&&!WEB)for(const p of lOn())scPut(p.by,p.presence?.hm,banP(p),pfCl(p.presence?.pf),p.presence);seenTick();rkPay();drawRk();drawPv();drawDl();duInv();
  const n=asks().length;$('frn').hidden=!n;$('frn').textContent=n;drawFr();drawPl()}
 function addFr(id,out){const say=t=>{out?.(t);$('frmsg').textContent=t;$('frmsg').hidden=false};if(id===uid0)return say('Das bist du selbst.');if(save.fr.some(f=>f.id===id))return say(nameOn(id)+' steht schon in deiner Liste.');if(save.fr.length>=40)return say('Du hast schon 40 Freunde. Entferne erst jemanden.');
  const ok=asks().includes(id);save.no=save.no.filter(i=>i!==id);save.blk=save.blk.filter(i=>i!==id);save.fr.push({id,n:nameOn(id),ok});store();say(ok?nameOn(id)+' und du seid jetzt Freunde!':'Anfrage an '+nameOn(id)+' verschickt. Sie kommt an, sobald ihr beide online seid.');lobbySync();lobbyTick()}
@@ -590,41 +592,88 @@ async function modPl(d){try{if(d.ban){if(d.d==='0'&&plSure!=='b'+d.ban){plSure='
 function drawCard(face,bg,p,look,n){const q=face.getContext('2d');g=q;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,240,280);g.setTransform(3.3,0,0,3.3,112,252);figure({x:0,y:0,h:52,ground:true,run:calm?.9:n/110,combo:0,...look});g=G;
  if(p>3){const w=bg.clientWidth,h=bg.clientHeight,d=Math.min(2,devicePixelRatio||1);if(w&&h){if(bg.width!==Math.round(w*d)||bg.height!==Math.round(h*d)){bg.width=Math.round(w*d);bg.height=Math.round(h*d)}const x=bg.getContext('2d');x.setTransform(d,0,0,d,0,0);(p===5?profTeam:prof27)(x,w,h,calm?2.4:n/1000)}}}
 /* ---------- Bestenliste ----------
-   Jeder meldet seine drei Rekorde in der Lobby (hs). scores/<Kennung> schreibt nur die Seite des Besitzers: s Rekorde,
-   b Banner, cut und at für Rekorde, die der Mod entfernt hat. Wer gerade online ist, steht auch ohne Eintrag in der Liste. */
-let scores={},scReady=false,rkT=0,rkKey='',rkDel='';const scBusy=new Set,scAt={},scN=v=>Math.floor(num(+v||0,0,200000)),sc3=a=>[0,1,2].map(i=>scN(Array.isArray(a)?a[i]:0)),scMine=()=>sc3(save.hs);
+   Es zählen Meter. Die Liste läuft immer eine Woche, von Montag 0 Uhr bis Sonntag (deutsche Zeit), und fängt dann leer an.
+   save.wk ist die laufende Woche {k Wochennummer, m beste Meter je Stufe}, save.lw die davor. scores/<Kennung>: s Rekorde,
+   w und l dieselben zwei Wochen als [k,Leicht,Normal,Schwer], b Banner, pf Aussehen, cut (Werte) und at (Zeit) für alles,
+   was der Mod entfernt hat. Im Web schreibt jeder seinen Eintrag selbst, sonst die Seite des Besitzers aus der Lobby (hm, wk, lw).
+   v:2 heißt Meter, ältere Einträge waren Punkte und zählen nicht. */
+const NOW=()=>WEB?.now?.()??Date.now(),WD=6048e5,W4=3456e5,BF=new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Berlin',hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'});
+const bOff=t=>{const o={};for(const p of BF.formatToParts(t))o[p.type]=+p.value;return Date.UTC(o.year,o.month-1,o.day,o.hour,o.minute,o.second)-Math.floor(t/1000)*1000},wkAt=k=>{const l=k*WD+W4;return l-bOff(l-54e5)};
+let wkC={k:0,a:0,b:0};const wkNow=()=>{const t=NOW();if(t<wkC.a||t>=wkC.b){const k=Math.floor((t+bOff(t)-W4)/WD);wkC={k,a:wkAt(k),b:wkAt(k+1)}}return wkC.k};
+const wkArr=w=>[w?.k|0,...sc3(w?.m)],wkCl=a=>Array.isArray(a)?{k:Math.floor(num(a[0],0,1e6)),m:sc3(a.slice(1))}:{k:0,m:[0,0,0]};
+/* Neue Woche? Dann rückt die alte eins weiter */
+function wkRoll(){const k=wkNow(),w=save.wk;if(w?.k===k&&Array.isArray(w.m)){w.m=sc3(w.m);return}save.lw=w?.k===k-1?{k:k-1,m:sc3(w.m)}:save.lw?.k===k-1?save.lw:null;save.wk={k,m:[0,0,0]};store()}
+const wkMine=()=>{wkRoll();return{wk:wkArr(save.wk),lw:wkArr(save.lw)}};
+/* Meter der Woche k aus einem Eintrag oder aus der Lobby */
+const wkOf=(o,k)=>o?.w?.k===k?o.w.m:o?.l?.k===k?o.l.m:[0,0,0],wkPr=p=>({w:wkCl(p?.wk),l:wkCl(p?.lw)});
+let scores={},scReady=false,rkT=0,rkW=0,rkKey='',rkDel='';const scBusy=new Set,scAt={},scN=v=>Math.floor(num(+v||0,0,200000)),sc3=a=>[0,1,2].map(i=>scN(Array.isArray(a)?a[i]:0)),scCut=(o,i,v)=>!!o&&!!v&&o.cut[i].includes(v),scMine=()=>sc3(save.hs);
 const banOf=i=>{if(i===uid0)return save.p;const p=lOn().find(p=>p.by===i);return p?banP(p):scores[i]?.b??seen[i]?.b??0};
 /* Kurzprofil: Stufe, Zähler und Aussehen. Kommt aus der Lobby und wird bei den Rekorden mitgespeichert */
 const pfMine=()=>({x:save.xp|0,r:save.runs|0,m:save.mc|0,d:save.dist|0,t:save.trades|0,k:colN(),c:save.skin,f:save.f,h:save.h,o:PARTS.map(k=>save[k])});
 const pfCl=q=>{if(!q||typeof q!=='object')return null;const n=(v,m)=>Math.floor(num(v,0,m));return{x:n(q.x,1e9),r:n(q.r,1e7),m:n(q.m,1e5),d:n(q.d,1e9),t:n(q.t,1e6),k:n(q.k,COLL.length),c:n(q.c,SKINS.length-1),f:n(q.f,1),h:n(q.h,HATS.length-1),o:PARTS.map((k,i)=>n(Array.isArray(q.o)?q.o[i]:0,RAR[k].length-1))}};
 /* Was dieses Gerät schon gesehen hat, bleibt sichtbar, auch wenn der Spieler und der Mod offline sind.
    Einträge zählen nur für die eigene Anzeige und werden nie an andere weitergegeben. */
-const SEEN='laternenlauf-seen';let seen={};function seenLoad(){if(!WEB)try{const q=JSON.parse(localStorage.getItem(SEEN)||'{}');for(const i in q)if(okId(i)&&q[i]&&typeof q[i]==='object')seen[i]={n:nameOf(q[i].n),s:sc3(q[i].s),b:num(q[i].b,0,PROFS.length-1)|0,pf:pfCl(q[i].pf),reg:q[i].reg?1:0,at:+q[i].at||0}}catch(e){}}
-function seenTick(){let ch=false;for(const p of lOn()){const n=nameP(p);if(n==='Gast'||!p.presence?.acc)continue;const o=seen[p.by],cut=scores[p.by]?.cut,v={n,s:sc3(p.presence.hs).map((q,i)=>o&&o.s[i]!==cut?.[i]?Math.max(q,o.s[i]):q),b:banP(p),pf:pfCl(p.presence.pf),reg:accs[p.by]?1:0};if(o&&JSON.stringify({...v,at:o.at})===JSON.stringify(o))continue;seen[p.by]={...v,at:Date.now()};ch=true}
+const SEEN='laternenlauf-seen2';let seen={};function seenLoad(){if(!WEB)try{const q=JSON.parse(localStorage.getItem(SEEN)||'{}');for(const i in q)if(okId(i)&&q[i]&&typeof q[i]==='object')seen[i]={n:nameOf(q[i].n),s:sc3(q[i].s),wk:wkArr(wkCl(q[i].wk)),lw:wkArr(wkCl(q[i].lw)),b:num(q[i].b,0,PROFS.length-1)|0,pf:pfCl(q[i].pf),reg:q[i].reg?1:0,at:+q[i].at||0}}catch(e){}}
+/* Eine Woche aus der Lobby, aber nie weniger als schon gesehen */
+const wkUp=(id,p,o,k)=>{const a=wkOf(wkPr(p),k),b=wkOf(wkPr(o),k);return[k,...a.map((v,i)=>scCut(scores[id],i,b[i])?v:Math.max(v,b[i]))]};
+function seenTick(){let ch=false;for(const p of lOn()){const n=nameP(p);if(n==='Gast'||!p.presence?.acc)continue;const o=seen[p.by],v={n,s:sc3(p.presence.hm).map((q,i)=>o&&!scCut(scores[p.by],i,o.s[i])?Math.max(q,o.s[i]):q),wk:wkUp(p.by,p.presence,o,wkNow()),lw:wkUp(p.by,p.presence,o,wkNow()-1),b:banP(p),pf:pfCl(p.presence.pf),reg:accs[p.by]?1:0};if(o&&JSON.stringify({...v,at:o.at})===JSON.stringify(o))continue;seen[p.by]={...v,at:Date.now()};ch=true}
  if(ch){const k=Object.keys(seen);if(k.length>200)for(const i of k.sort((a,b)=>seen[a].at-seen[b].at).slice(0,k.length-200))delete seen[i];if(!WEB)try{localStorage.setItem(SEEN,JSON.stringify(seen))}catch(e){}}}
 const seenOk=i=>{const q=seen[i];return!!q&&!isBan(i)&&(accs[i]||!q.reg&&q.n!=='Gast'&&!accIdx.has(low(q.n)))};
 /* Neue Rekorde übernehmen, entfernte bleiben draußen */
-const scNew=(id,h)=>{const o=scores[id];return sc3(h).map((v,i)=>o&&v&&v===o.cut[i]?o.s[i]:Math.max(v,o?.s[i]||0))};
+const scNew=(id,h)=>{const o=scores[id];return sc3(h).map((v,i)=>scCut(o,i,v)?o.s[i]:Math.max(v,o?.s[i]||0))},wkNew=(id,p,k)=>{const o=scores[id],q=wkOf(o,k);return wkOf(p,k).map((v,i)=>scCut(o,i,v)?q[i]:Math.max(v,q[i]))};
 /* Auf der Webseite trägt jeder seinen eigenen Rekord ein, sonst macht das die Seite des Besitzers */
-function scPut(id,h,b,pf){if(!(WEB?id===uid0:owner)||!scReady||!accs[id]||isBan(id)||scBusy.has(id)||!Array.isArray(h))return;const o=scores[id],s=scNew(id,h);if(!pf)pf=o?.pf||null;if(!s.some(Boolean)||o&&o.b===b&&s.every((v,i)=>v===o.s[i])&&(JSON.stringify(pf)===JSON.stringify(o.pf)||Date.now()-(scAt[id]||0)<60000))return;scBusy.add(id);scAt[id]=Date.now();
- limit(db.doc('scores/'+id).set({s,b,pf,cut:o?.cut||[0,0,0],at:o?.at||[0,0,0]})).catch(()=>{}).then(()=>setTimeout(()=>scBusy.delete(id),2500))}
-const scSelf=()=>{if((WEB||owner)&&uid0)scPut(uid0,scMine(),save.p,pfCl(pfMine()))};
+function scPut(id,h,b,pf,pr){if(!(WEB?id===uid0:owner)||!scReady||!accs[id]||isBan(id)||scBusy.has(id)||!Array.isArray(h))return;const o=scores[id],k=wkNow(),q=wkPr(pr),s=scNew(id,h),w=[k,...wkNew(id,q,k)],l=[k-1,...wkNew(id,q,k-1)];if(!pf)pf=o?.pf||null;
+ const same=o&&o.v&&o.b===b&&JSON.stringify([s,w,l])===JSON.stringify([o.s,wkArr(o.w),wkArr(o.l)]);if(!s.some(Boolean)&&!o||same&&(JSON.stringify(pf)===JSON.stringify(o.pf)||Date.now()-(scAt[id]||0)<60000))return;scBusy.add(id);scAt[id]=Date.now();
+ limit(db.doc('scores/'+id).set({v:2,s,w,l,b,pf,cut:o?.cut||[[],[],[]],at:o?.at||[0,0,0]})).catch(()=>{}).then(()=>setTimeout(()=>scBusy.delete(id),2500))}
+const scSelf=()=>{if((WEB||owner)&&uid0)scPut(uid0,scMine(),save.p,pfCl(pfMine()),wkMine())};
 /* Hat der Mod einen eigenen Rekord entfernt, verschwindet er auch hier */
-function scSync(){const o=uid0&&scores[uid0];if(!o)return;save.cut=sc3([]).map((q,i)=>+save.cut?.[i]||0);let ch=false;for(const i of[0,1,2])if(o.at[i]>save.cut[i]){save.cut[i]=o.at[i];ch=true;if(save.hs[i]===o.cut[i]){save.hs[i]=0;save.top=save.top.filter(v=>v[1]!==i);save.best=Math.max(...save.hs)}}if(ch){store();if(mode==='menu')drawMenu()}}
-function rkRows(l){const m=new Map;for(const id in scores)if(accs[id]&&!isBan(id)&&scores[id].s[l])m.set(id,{id,n:nameId(id),v:scores[id].s[l],b:scores[id].b});
- for(const id in seen)if(id!==uid0&&seenOk(id)){const v=scNew(id,seen[id].s)[l];if(v)m.set(id,{id,n:nameId(id)||seen[id].n,v,b:scores[id]?.b??seen[id].b})}
- for(const p of lOn()){const n=nameP(p);if(n==='Gast'||!p.presence?.acc)continue;const v=scNew(p.by,p.presence.hs)[l];if(v)m.set(p.by,{id:p.by,n,v,b:banP(p)})}
- if(save.acc&&save.hs[l])m.set(uid0||'ich',{id:uid0||'ich',n:nameOf(save.acc.n),v:uid0?scNew(uid0,save.hs)[l]:save.hs[l],b:save.p,me:1});return[...m.values()].filter(q=>q.v).sort((a,b)=>b.v-a.v||a.n.localeCompare(b.n))}
-function drawRk(){if(view!=='rank'||mode!=='menu')return;const a=rkRows(rkT),key=JSON.stringify([a.slice(0,51),rkT,rkDel,owner,!!db,!!room,!!save.acc,a.findIndex(q=>q.me)]);if(key===rkKey)return;rkKey=key;for(const b of $('rkt').children)b.setAttribute('aria-pressed',+b.dataset.rk===rkT);
- const me=a.findIndex(q=>q.me);$('rkm').textContent=!save.acc?'Erstelle auf der Startseite einen Account, dann stehst du hier auch.':me<0?'Du hast auf '+LV[rkT]+' noch keinen Rekord.':'Dein Platz auf '+LV[rkT]+': '+(me+1)+' von '+a.length;
- patch($('rkl'),a.length?a.slice(0,50).map((q,i)=>`<li class="bnr ${i<3?'p'+(i+1):''} ${q.me?'me':''}" data-b="${q.b}">${i<3?`<span class="md" aria-hidden="true">${i+1}</span>`:''}<span class="rn bn">${i+1} (${okId(q.id)&&q.id!=='ich'?`<button class="nm" data-pv="${esc(q.id)}" data-k2="p${esc(q.id)}">${esc(q.n)}</button>`:esc(q.n)})</span><span class="rs">${tsd(q.v)}</span>${owner&&scores[q.id]?`<button data-rx="${esc(q.id)}" data-k2="x${esc(q.id)}">${rkDel===q.id?'Wirklich entfernen?':'Entfernen'}</button>`:''}</li>`).join(''):'<li class="bnr" data-b="0"><span class="rn">Noch kein Rekord. Hol dir Platz 1!</span></li>');
- $('rkh').textContent=!db||!room?'Die Bestenliste ist gerade nicht erreichbar. Prüf deine Internetverbindung und versuch es noch einmal.':'Es zählt der beste Lauf jedes Spielers. Tippe auf einen Namen, um das Profil zu sehen.'}
-$('vrk').addEventListener('click',async e=>{const b=e.target.closest('button'),d=b?.dataset;if(!d)return;if(d.rk){rkT=+d.rk;rkDel='';return drawRk()}if(!d.rx||!owner)return;if(rkDel!==d.rx){rkDel=d.rx;return drawRk()}
- rkDel='';const o=scores[d.rx],l=rkT;if(!o)return drawRk();const put=(a,v)=>a.map((q,i)=>i===l?v:q);try{await limit(db.doc('scores/'+d.rx).set({s:put(o.s,0),b:o.b,pf:o.pf,cut:put(o.cut,o.s[l]),at:put(o.at,Date.now())}));toast('Rekord entfernt.')}catch(x){toast('Das hat nicht geklappt. Versuch es noch einmal.')}drawRk()});
+function scSync(){const o=uid0&&scores[uid0];if(!o)return;wkRoll();save.cut=sc3([]).map((q,i)=>+save.cut?.[i]||0);let ch=false;for(const i of[0,1,2])if(o.at[i]>save.cut[i]){save.cut[i]=o.at[i];ch=true;for(const m of[save.wk.m,save.lw?.m])if(m&&scCut(o,i,m[i]))m[i]=0;save.top=save.top.filter(v=>v[1]!==i||!scCut(o,i,v[0]));if(scCut(o,i,save.hs[i])){save.hs[i]=Math.max(0,...save.top.filter(v=>v[1]===i).map(v=>v[0]));save.best=Math.max(...save.hs)}}if(ch){store();if(mode==='menu')drawMenu()}}
+/* Reihenfolge auf Stufe l in Woche k */
+function rkRows(l,k=wkNow()){const m=new Map;for(const id in scores)if(accs[id]&&!isBan(id)){const v=wkOf(scores[id],k)[l];if(v)m.set(id,{id,n:nameId(id),v,b:scores[id].b})}
+ for(const id in seen)if(id!==uid0&&seenOk(id)){const v=wkNew(id,wkPr(seen[id]),k)[l];if(v)m.set(id,{id,n:nameId(id)||seen[id].n,v,b:scores[id]?.b??seen[id].b})}
+ for(const p of lOn()){const n=nameP(p);if(n==='Gast'||!p.presence?.acc)continue;const v=wkNew(p.by,wkPr(p.presence),k)[l];if(v)m.set(p.by,{id:p.by,n,v,b:banP(p)})}
+ if(save.acc){const v=wkNew(uid0||'ich',wkPr(wkMine()),k)[l];if(v)m.set(uid0||'ich',{id:uid0||'ich',n:nameOf(save.acc.n),v,b:save.p,me:1})}return[...m.values()].sort((a,b)=>b.v-a.v||a.n.localeCompare(b.n))}
+const wkD=k=>[wkAt(k)+432e5,wkAt(k+1)-432e5].map(t=>new Date(t).toLocaleDateString('de-DE',{day:'numeric',month:'numeric',timeZone:'Europe/Berlin'})).join(' bis ');
+function drawRk(){if(view!=='rank'||mode!=='menu')return;const k=wkNow()-rkW,a=rkRows(rkT,k),z=rkPr(k)?.[rkT],top=rkW?5:50,key=JSON.stringify([a.slice(0,top+1),rkT,k,rkW,z,rkDel,owner,!!db,!!room,!!save.acc,a.findIndex(q=>q.me)]);if(key===rkKey)return;rkKey=key;for(const b of $('rkt').children)b.setAttribute('aria-pressed',+b.dataset.rk===rkT);for(const b of $('rkw').children)b.setAttribute('aria-pressed',+b.dataset.rw===rkW);
+ const me=a.findIndex(q=>q.me);$('rke').innerHTML=rkW?`Die Top 5 der letzten Woche (${wkD(k)})`:`Neue Liste in <span data-cd="${wkC.b}">${left(wkC.b)}</span>`;$('rkm').textContent=!save.acc?'Erstelle auf der Startseite einen Account, dann stehst du hier auch.':me<0?rkW?'Du bist letzte Woche nicht auf '+LV[rkT]+' gelaufen.':'Du bist diese Woche noch nicht auf '+LV[rkT]+' gelaufen.':'Dein Platz auf '+LV[rkT]+': '+(me+1)+' von '+a.length;
+ const any=z?.some(evAny);$('rkz').hidden=!any;$('rkz').innerHTML=any?`<h3>${rkW?'Das gab es zu gewinnen':'Das gibt es diese Woche zu gewinnen'}</h3><div>${z.map((x,i)=>`<div class="p${i+1}"><b><span class="md" aria-hidden="true">${i+1}</span>Platz ${i+1}</b><div class="tls">${evAny(x)?gift(x):'<span class="small">Kein Preis</span>'}</div></div>`).join('')}</div>`:'';paint($('rkz'));
+ patch($('rkl'),a.length?a.slice(0,top).map((q,i)=>`<li class="bnr ${i<3?'p'+(i+1):''} ${q.me?'me':''}" data-b="${q.b}">${i<3?`<span class="md" aria-hidden="true">${i+1}</span>`:''}<span class="rn bn">${i+1} (${okId(q.id)&&q.id!=='ich'?`<button class="nm" data-pv="${esc(q.id)}" data-k2="p${esc(q.id)}">${esc(q.n)}</button>`:esc(q.n)})</span><span class="rs">${tsd(q.v)} m</span>${owner&&scores[q.id]?`<button data-rx="${esc(q.id)}" data-k2="x${esc(q.id)}">${rkDel===q.id?'Wirklich entfernen?':'Entfernen'}</button>`:''}</li>`).join(''):`<li class="bnr" data-b="0"><span class="rn">${rkW?'Letzte Woche ist hier niemand gelaufen.':'Noch kein Lauf diese Woche. Hol dir Platz 1!'}</span></li>`);
+ $('rkh').textContent=!db||!room?'Die Rangliste ist gerade nicht erreichbar. Prüf deine Internetverbindung und versuch es noch einmal.':'Es zählen nur die Meter, und zwar der weiteste Lauf jedes Spielers. Jeden Montag um 0 Uhr geht es von vorne los.'+(any&&!rkW?' Preise bekommst du nach dem Wochenende, sobald du das Spiel öffnest. Hol sie dir in der Woche danach ab.':'')}
+/* ---------- Preise für Platz 1 bis 3 ----------
+   challenges/rangliste schreibt nur der Mod: on, p[Stufe][Platz] Belohnung, k Woche der letzten Änderung, last {on,p} was davor galt.
+   So bekommen die Sieger der alten Woche ihren Preis auch dann, wenn der Mod inzwischen etwas geändert hat. */
+let rkP=null,rkD=null,rkE={l:2,i:0},rkWin=null;
+const rkCl=d=>({on:d?.on?1:0,p:[0,1,2].map(l=>[0,1,2].map(i=>evRw(d?.p?.[l]?.[i])))}),rkRead=d=>{rkP=d?{...rkCl(d),k:Math.floor(num(d.k,0,1e6)),last:d.last?rkCl(d.last):null}:null};
+const rkPr=k=>{const o=rkP&&(rkP.k>k?rkP.last:rkP);return o?.on?o.p:null};
+/* Wer letzte Woche auf dem Treppchen war, bekommt seinen Preis genau einmal */
+function rkPay(){if(rkWin||mode!=='menu'||banned||ovOn()||!$('vdu').hidden||!$('vacc').hidden||!scReady||!accReady||!chReady||!uid0||!accs[uid0])return;const k=wkNow()-1;if(save.rkGot===k||NOW()<wkC.a+12e4)return;const z=rkPr(k);if(!z)return;
+ const w=[2,1,0].map(l=>[l,rkRows(l,k).findIndex(q=>q.me)]).filter(([l,i])=>i>=0&&i<3&&evAny(z[l][i]));if(!w.length)return;rkWin={k,w,x:w.map(([l,i])=>z[l][i])};
+ $('wih').textContent=w.some(q=>!q[1])?'Du hast gewonnen!':'Du warst in den Top 3!';$('wit').innerHTML=w.map(([l,i])=>`<li><span class="md p${i+1}" aria-hidden="true">${i+1}</span><b>Platz ${i+1} auf ${LV[l]}</b><div class="tls">${gift(z[l][i])}</div></li>`).join('');paint($('wit'));$('vwin').hidden=false;$('menu').inert=true;audio();sfx('bell');$('wigo').focus()}
+$('wigo').onclick=()=>{const q=rkWin;$('vwin').hidden=true;$('menu').inert=!!banned;rkWin=null;if(!q||save.rkGot===q.k)return;save.rkGot=q.k;const x=evPay(q.x);audio();sfx('spark',5);toast('Das gehört jetzt dir:',x);document.querySelector(view==='start'?'nav button':'#v'+view+' .x')?.focus({preventScroll:true})};
+/* Mod: Preise einstellen */
+const RKF=[['rpc','coins','Funken',1e6],['rpx','xp','XP',1e6],['rpw','w','Windstoß',99],['rpb','b','Glasglocke',99],['rpl','l','Flügelschlag',99]];
+const rkBox=()=>`<div class="box" id="rkbox"><h3>Rangliste: Preise für Platz 1 bis 3</h3><p class="small">Die Rangliste läuft jede Woche von Montag bis Sonntag. Hier bestimmst du, was die ersten drei gewinnen. Die Preise gelten jede Woche, bis du sie änderst.</p><div class="row"><button data-ro="1">Preise an</button><button data-ro="0">Preise aus</button></div>
+<span class="lab">1. Für welche Stufe?</span><div class="row">${LV.map((t,i)=>`<button data-rl="${i}">${t}</button>`).join('')}</div><span class="lab">2. Für welchen Platz?</span><div class="row">${[0,1,2].map(i=>`<button data-ri="${i}">Platz ${i+1}</button>`).join('')}</div>
+<b id="rph"></b><div class="f">${RKF.map(([id,,n,m])=>`<label>${n}<input id="${id}" type="number" min="0" max="${m}" value="0"></label>`).join('')}</div><span class="lab">Gegenstände (höchstens 6)</span><div class="pick" id="rpi"></div>
+<div class="row"><button id="rpcl">Diesen Platz ohne Preis</button><button id="rpal">Diese Stufe für alle Stufen übernehmen</button></div><div id="rpv"></div><button class="main" id="rpgo" style="justify-self:start">Preise speichern</button><p id="rpm" role="status"></p></div>`;
+const rkIn=()=>{if(!$('rkbox')||!rkD)return;const o=rkD.p[rkE.l][rkE.i],x={items:o.items||[]};for(const[id,k,,m]of RKF)x[k]=iv(id,m);rkD.p[rkE.l][rkE.i]=evRw(x)};
+function rkForm(fill){if(!$('rkbox'))return;if(!rkD)rkD=rkP?JSON.parse(JSON.stringify({on:rkP.on,p:rkP.p})):rkCl({on:1});const o=rkD.p[rkE.l][rkE.i],it=o.items||[];if(fill)for(const[id,k]of RKF)$(id).value=o[k]||0;
+ for(const b of $('rkbox').querySelectorAll('[data-ro],[data-rl],[data-ri]')){const d=b.dataset;b.setAttribute('aria-pressed',d.ro?+d.ro===rkD.on:d.rl?+d.rl===rkE.l:+d.ri===rkE.i)}
+ if($('rpi').children.length)for(const b of $('rpi').children)b.setAttribute('aria-pressed',it.includes(b.dataset.rg));else{$('rpi').innerHTML=ALLID().map(i=>pickBtn(i,it.includes(i),0,'data-rg')).join('');paint($('rpi'))}
+ $('rph').textContent='Platz '+(rkE.i+1)+' auf '+LV[rkE.l]+' bekommt:';$('rpv').innerHTML=rkD.on?LV.map((t,l)=>`<p><b>${t}:</b> ${rkD.p[l].map((x,i)=>(i+1)+'. '+esc(describe(x)||'kein Preis')).join(' / ')}</p>`).join(''):'<p><b>Preise sind aus.</b> Die Rangliste läuft trotzdem, es gibt nur nichts zu gewinnen.</p>'}
+async function rkClick(b){const d=b.dataset,msg=t=>$('rpm').textContent=t;rkIn();
+ if(d.ro)rkD.on=+d.ro;else if(d.rl)rkE.l=+d.rl;else if(d.ri)rkE.i=+d.ri;
+ else if(d.rg){const o=rkD.p[rkE.l][rkE.i],l=o.items||[];if(!l.includes(d.rg)&&l.length>5)return msg('Höchstens 6 Gegenstände.');o.items=l.includes(d.rg)?l.filter(i=>i!==d.rg):[...l,d.rg]}
+ else if(b.id==='rpcl')rkD.p[rkE.l][rkE.i]={};
+ else if(b.id==='rpal'){rkD.p=[0,1,2].map(()=>JSON.parse(JSON.stringify(rkD.p[rkE.l])));rkForm(1);return msg('Übernommen. Vergiss nicht zu speichern.')}
+ else if(b.id==='rpgo'){if(!chReady)return msg('Die Preise werden noch geladen. Versuch es gleich noch einmal.');b.disabled=true;msg('Speichere…');const k=wkNow(),v=rkCl(rkD),last=!rkP?null:rkP.k<k?{on:rkP.on,p:rkP.p}:rkP.last;try{await limit(db.doc('challenges/rangliste').set({...v,k,last}));msg(v.on?'Gespeichert. Gilt ab dieser Woche.':'Gespeichert. Preise sind aus.')}catch(e){msg('Speichern hat nicht geklappt. Versuch es noch einmal.')}b.disabled=false}
+ if(b.id!=='rpgo')msg('');rkForm(1)}
+$('vrk').addEventListener('click',async e=>{const b=e.target.closest('button'),d=b?.dataset;if(!d)return;if(d.rk){rkT=+d.rk;rkDel='';return drawRk()}if(d.rw){rkW=+d.rw;rkDel='';return drawRk()}if(!d.rx||!owner)return;if(rkDel!==d.rx){rkDel=d.rx;return drawRk()}
+ rkDel='';const o=scores[d.rx],l=rkT,x=wkOf(o,wkNow()-rkW)[l];if(!o||!x)return drawRk();const no=a=>a.map((q,i)=>i===l&&q===x?0:q),put=(a,v)=>a.map((q,i)=>i===l?v:q);try{await limit(db.doc('scores/'+d.rx).set({v:2,s:no(o.s),w:[o.w.k,...no(o.w.m)],l:[o.l.k,...no(o.l.m)],b:o.b,pf:o.pf,cut:put(o.cut,[x,...o.cut[l]].slice(0,6)),at:put(o.at,Date.now())}));toast('Aus der Rangliste entfernt.')}catch(x){toast('Das hat nicht geklappt. Versuch es noch einmal.')}drawRk()});
 function lobbyStart(){seenLoad();room?.onPeers?.(c=>{lp=c.peers;lobbyTick()},()=>{lp=[];lobbyTick()});if(!db)return;
  db.collection('accounts').onSnapshot(q=>{accs={};accIdx=new Map;for(const x of q.docs){const d=x.data();if(d&&typeof d.name==='string'){accs[x.id]=d;accIdx.set(low(d.name),x.id)}}if(!q.metadata?.fromCache)accReady=true;accSync();lobbyTick()},()=>{});
  db.collection('bans').onSnapshot(q=>{bans={};for(const x of q.docs)bans[x.id]={until:+x.data()?.until||0,name:nameOf(x.data()?.name)};banCheck();lobbyTick()},()=>{});
- db.collection('scores').onSnapshot(q=>{scores={};for(const x of q.docs){const d=x.data()||{};scores[x.id]={s:sc3(d.s),cut:sc3(d.cut),at:[0,1,2].map(i=>+d.at?.[i]||0),b:num(+d.b||0,0,PROFS.length-1)|0,pf:pfCl(d.pf)}}if(!q.metadata?.fromCache)scReady=true;scSync();lobbyTick()},()=>{})}
+ db.collection('scores').onSnapshot(q=>{scores={};for(const x of q.docs){const d=x.data()||{},v=d.v===2;scores[x.id]={v,s:sc3(v?d.s:0),w:wkCl(v&&d.w),l:wkCl(v&&d.l),cut:[0,1,2].map(i=>v&&Array.isArray(d.cut?.[i])?d.cut[i].slice(0,6).map(scN):[]),at:[0,1,2].map(i=>+d.at?.[i]||0),b:num(+d.b||0,0,PROFS.length-1)|0,pf:pfCl(d.pf)}}if(!q.metadata?.fromCache)scReady=true;scSync();lobbyTick()},()=>{})}
 /* ---------- Profilfenster ---------- */
 const isBlk=i=>!!i&&save.blk.includes(i);let pvId=null,pvPf=null,pvKey='',pvSure=false,ovBack=null;
 const ovOn=()=>!$('vpv').hidden||!$('vdm').hidden;
@@ -635,9 +684,9 @@ function ovClose(){$('vpv').hidden=$('vdm').hidden=true;pvId=null;dmId=null;ovSy
 addEventListener('keydown',e=>{if(!ovOn())return;if(mode==='play')return ovClose();e.stopImmediatePropagation();if(e.key==='Escape'){e.preventDefault();ovClose()}},true);
 document.addEventListener('click',e=>{const b=e.target.closest?.('button,[data-pv]');if(!b?.dataset.pv)return;e.stopPropagation();e.preventDefault();openPv(b.dataset.pv)},true);
 function openPv(id){if(!okId(id)||mode==='play')return;pvId=id;pvKey='';pvSure=false;$('pvm').hidden=true;ovShow('vpv');drawPv();$('pvx').focus()}
-function drawPv(){if(!pvId||$('vpv').hidden)return;const id=pvId,me=id===uid0,l=lOn().find(p=>p.by===id&&p.presence?.pf)||lOn().find(p=>p.by===id),w=me?null:whereIs(id),q=scores[id],z=seen[id],pf=me?pfCl(pfMine()):pfCl(l?.presence?.pf)||q?.pf||z?.pf||null,hs=scNew(id,me?save.hs:l?.presence?.hs||z?.s),fr=save.fr.find(f=>f.id===id),ask=asks().includes(id),n=me?nameOf(save.nick):nameOn(id)!=='Gast'?nameOn(id):seenOk(id)?z.n:'Gast',b=banOf(id);
+function drawPv(){if(!pvId||$('vpv').hidden)return;const id=pvId,me=id===uid0,l=lOn().find(p=>p.by===id&&p.presence?.pf)||lOn().find(p=>p.by===id),w=me?null:whereIs(id),q=scores[id],z=seen[id],pf=me?pfCl(pfMine()):pfCl(l?.presence?.pf)||q?.pf||z?.pf||null,hs=scNew(id,me?save.hs:l?.presence?.hm||z?.s),fr=save.fr.find(f=>f.id===id),ask=asks().includes(id),n=me?nameOf(save.nick):nameOn(id)!=='Gast'?nameOn(id):seenOk(id)?z.n:'Gast',b=banOf(id);
  pvPf=pf;const key=JSON.stringify([id,w,pf,hs,fr,ask,n,b,isBlk(id),isBan(id),pvSure,!!uid0]);if(key===pvKey)return;pvKey=key;$('pvc').dataset.p=b;$('pvn').textContent=n;$('pvw').textContent=me?'Das bist du':isBan(id)?'Gesperrt':w?'Online: '+PLACE[w]:'Offline';$('pvl').textContent=pf?'Stufe '+level(pf.x):'';
- $('pvs').innerHTML=[...LV.map((t,i)=>['Rekord '+t,hs[i]]),...(pf?[['Läufe',pf.r],['Beste Kombo',pf.m],['Meter',pf.d],['Trades',pf.t],['XP',pf.x],...(pf.k?[['Sammlung',pf.k]]:[])]:[])].map(([a,b])=>`<div><dt>${a}</dt><dd>${tsd(+b||0)}</dd></div>`).join('');
+ $('pvs').innerHTML=[...LV.map((t,i)=>['Rekord '+t,hs[i],' m']),...(pf?[['Läufe',pf.r],['Beste Kombo',pf.m],['Meter',pf.d],['Trades',pf.t],['XP',pf.x],...(pf.k?[['Sammlung',pf.k]]:[])]:[])].map(([a,b,u=''])=>`<div><dt>${a}</dt><dd>${tsd(+b||0)}${u}</dd></div>`).join('');
  patch($('pva'),me||!uid0?'':(isBlk(id)?'':`<button class="main" data-pa="dm" data-k2="dm">Anschreiben</button>`+(fr?.ok?'<button disabled>Ihr seid Freunde</button>':fr?'<button disabled>Anfrage verschickt</button>':`<button data-pa="fr" data-k2="fr">${ask?'Freundschaft annehmen':'Freundschaft anfragen'}</button>`)+(fr?.ok&&(w==='garten'||w==='markt')&&mode==='menu'?`<button data-pa="go" data-k2="go">${w==='garten'?'Zum Dachgarten':'Zum Tauschmarkt'}</button>`:''))+(WEB&&w&&mode!=='play'&&!isBlk(id)?`<button data-pa="du" data-k2="du" ${w==='duell'||duBusy()?'disabled':''}>${w==='duell'?'Ist gerade im Duell':'Zum Duell fordern'}</button>`:'')+`<button data-pa="blk" data-k2="blk">${isBlk(id)?'Nicht mehr blockieren':pvSure?'Wirklich blockieren?':'Blockieren'}</button>`)}
 $('pvx').onclick=()=>ovClose();
 $('pva').onclick=e=>{const a=e.target.closest('button')?.dataset.pa,id=pvId;if(!a||!id)return;const say=t=>{$('pvm').textContent=t;$('pvm').hidden=false};
@@ -758,7 +807,7 @@ async function redeem(t){if(norm(t).length<4)return'Gib einen Code ein.';if(!db)
 $('cform').onsubmit=async e=>{e.preventDefault();$('cgo').disabled=true;$('cmsg').textContent='Prüfe…';$('cwin').textContent='';won=null;const t=await redeem($('cin').value);$('cgo').disabled=false;if($('cmsg').textContent==='Prüfe…')$('cmsg').textContent=t;if(t.startsWith('Eingelöst')){$('cwin').innerHTML=gift(won||{});paint($('cwin'));$('cin').value='';audio();sfx('bell')}};
 /* Mod-Bereich */
 
-function drawMod(){if(!owner)return;$('vmod').innerHTML=`<div class="bar"><h2>Mod-Bereich</h2><button class="x" data-v="start" aria-label="Schließen">X</button></div>${chBox()}${evBox()}
+function drawMod(){if(!owner)return;$('vmod').innerHTML=`<div class="bar"><h2>Mod-Bereich</h2><button class="x" data-v="start" aria-label="Schließen">X</button></div>${rkBox()}${chBox()}${evBox()}
 <div class="box"><h3>Mir selbst geben</h3><div class="f"><label>Funken<input id="gc" type="number" min="0" max="1000000" value="1000"></label><label>XP<input id="gx" type="number" min="0" max="1000000" value="0"></label><label>Windstoß extra<input id="gw" type="number" min="0" max="99" value="0"></label><label>Glasglocke extra<input id="gb" type="number" min="0" max="99" value="0"></label><label>Flügelschlag extra<input id="gl" type="number" min="0" max="99" value="0"></label></div><div class="row"><button id="gcgo">Mir geben</button></div>
 </div><div class="box"><h3>Gegenstände</h3><div class="row"><button id="tgive" aria-pressed="true">Mir geben</button><button id="ttake" aria-pressed="false">Mir wegnehmen</button></div><span class="lab" id="gtx"></span><div class="pick" id="gi"></div><div class="row"><button id="gall"></button></div></div>
 <div class="box"><h3>Spieler</h3><p class="small">Gesperrte können nicht mehr spielen, und alle anderen sehen sie nicht mehr.</p><input id="psearch" maxlength="12" autocomplete="off" aria-label="Spieler suchen" placeholder="Spieler suchen"><div id="plist"></div></div>
@@ -767,7 +816,7 @@ function drawMod(){if(!owner)return;$('vmod').innerHTML=`<div class="bar"><h2>Mo
 <div class="f"><label>Einlösbar pro Spieler<input id="np" type="number" min="1" max="1000" value="1"></label><label>Einlösbar insgesamt (leer = unbegrenzt)<input id="nm" type="number" min="1" max="100000"></label><label>Gültig bis (leer = für immer)<input id="nu" type="datetime-local"></label></div>
 <div class="row"><button data-days="1">1 Tag</button><button data-days="7">7 Tage</button><button data-days="30">30 Tage</button></div>
 <button class="main" id="ngo" style="justify-self:start">Gutschein erstellen</button><p id="nmsg" role="status"></p></div>
-<div class="box"><h3>Deine Gutscheine</h3><p class="small">Alle Codes gehen sofort, auch wenn du offline bist.</p><div id="mlist"></div></div>`;chDel='';chF.id='';listCh();$('chbox').oninput=chForm;evDel='';paint($('evth'));evForm(1);listEv();ED.sel.clear();ED.it=[];ED.sure=0;edKey='';edPick();edList();$('edt').onchange=e=>{ED.to=e.target.value;ED.sel.clear();ED.sure=0;$('edm').textContent='';edDraw()};take=takeAll=false;plSure='';$('psearch').oninput=drawPl;chips();listCodes();drawPl();$('vmod').querySelector('.x').focus()}
+<div class="box"><h3>Deine Gutscheine</h3><p class="small">Alle Codes gehen sofort, auch wenn du offline bist.</p><div id="mlist"></div></div>`;chDel='';chF.id='';listCh();$('chbox').oninput=chForm;evDel='';paint($('evth'));evForm(1);listEv();ED.sel.clear();ED.it=[];ED.sure=0;edKey='';edPick();edList();$('edt').onchange=e=>{ED.to=e.target.value;ED.sel.clear();ED.sure=0;$('edm').textContent='';edDraw()};take=takeAll=false;plSure='';$('psearch').oninput=drawPl;chips();listCodes();drawPl();rkD=null;rkForm(1);$('rkbox').oninput=()=>{rkIn();rkForm()};$('vmod').querySelector('.x').focus()}
 function chips(){if(!$('ni'))return;const gl=take?mineIds():ALLID();$('gi').innerHTML=gl.map(i=>pickBtn(i,0,0,take?'data-take':'data-give',cnt(many(i)+1).replace(/\d+x/,many(i)+'x'))).join('')||'<p>Du hast keine Gegenstände.</p>';$('tgive').setAttribute('aria-pressed',!take);$('ttake').setAttribute('aria-pressed',take);$('gtx').textContent=take?'Tippe einen Gegenstand an, um eins davon zu entfernen.':'Tippe einen Gegenstand an, um ihn dir zu geben.';$('gall').textContent=take?takeAll?'Wirklich alles entfernen?':'Alle Gegenstände entfernen':'Alle Gegenstände einmal geben';$('gall').disabled=take&&!gl.length;$('ni').innerHTML=ALLID().map(i=>pickBtn(i,form.items.includes(i),0,'data-put')).join('');paint($('gi'));paint($('ni'))}
 function listCodes(){const el=$('mlist');if(!el)return;el.innerHTML=codes.length?codes.map(({h,d})=>{const st=d.off?'Gestoppt':d.until&&Date.now()>d.until?'Abgelaufen':d.max&&total(d)>=d.max?'Aufgebraucht':'Aktiv';
  return`<div class="code"><b>${esc(plain[h]||'(Code wird geladen)')}</b><div class="tls" style="justify-content:flex-start">${gift(d.r||{})}</div><span class="small">${st}. Pro Spieler ${+d.per}x. ${d.max?`Insgesamt ${total(d)} von ${+d.max} eingelöst.`:'Insgesamt unbegrenzt.'} ${d.until?'Gültig bis '+new Date(+d.until).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'})+'.':'Läuft nicht ab.'}</span><div class="row"><button data-copy="${h}">Kopieren</button><button data-off="${h}">${d.off?'Wieder aktivieren':'Stoppen'}</button><button data-del="${h}">${del===h?'Wirklich löschen?':'Löschen'}</button></div></div>`}).join(''):'<p>Noch keine Gutscheine. Erstelle oben den ersten.</p>';paint(el)}
@@ -788,7 +837,7 @@ $('vmod').addEventListener('click',async e=>{const b=e.target.closest('button');
  if(d.take&&many(d.take)){lose([d.take]);store();takeAll=false;chips();($('gi').querySelector(`[data-take="${d.take}"]`)||$('ttake')).focus({preventScroll:true});toast(item(d.take)[0]+' entfernt. Du hast noch '+many(d.take)+'.')}
  if(d.ban||d.unban||d.wipe)return modPl(d);
  if(d.th||d.ex||d.eend||d.edel||d.eadd||b.id==='evmk')return modEv(b);
- if(b.closest('#edbox'))return edClick(b);if(b.closest('#chbox'))return chClick(b);
+ if(b.closest('#edbox'))return edClick(b);if(b.closest('#chbox'))return chClick(b);if(b.closest('#rkbox'))return rkClick(b);
  if(b.id==='gall'&&take){if(!takeAll)takeAll=true;else{takeAll=false;lose([...save.own]);store();toast('Alle Gegenstände sind entfernt.')}chips()}
  else if(b.id==='gall'){grant({items:ALLID()});chips();toast('Du hast jeden Gegenstand einmal dazubekommen.')}
  if(d.put){form.items=form.items.includes(d.put)?form.items.filter(i=>i!==d.put):[...form.items,d.put];chips()}
@@ -910,7 +959,9 @@ $('vtrade').addEventListener('input',e=>{if(e.target.id!=='tc'||T.ok||!T.in||sav
 if(save.deal)market();
 /* ---------- Dachgarten: gemeinsamer Raum zum Herumlaufen und Reden ---------- */
 const CROOM='hashi-dachgarten',CW=2640,Y0=352,Y1=520,POND=[2060,445,165,42],FIRE=[2430,428,50,16],SEATS=[[330,478],[460,500],[590,478],[2300,440],[2350,494],[2500,494],[2560,440]];
-const SPOTS=[[1080,'slots','Slots spielen'],[1420,'trade','Zum Tauschmarkt'],[1760,'shop','Zum Shop']];
+const SPOTS=[[1080,'slots','Slots spielen'],[1420,'trade','Zum Tauschmarkt'],[1760,'shop','Zum Shop'],[2100,'rank','Rangliste ansehen']];
+/* Podest: x Mitte, dann je Platz x und Höhe der Oberkante */
+const PODX=2100,POD=[[2100,266],[2006,284],[2194,298]];let podL=[],podW=0,podT=-1e9;
 let C=null,cPeers=[],cJoin=false,cBack=false,cLeave=Promise.resolve(),cKey='',cSent=0,cCam=0,cS=1,cNear=null,cErr=false,cSeenT=0,cTry=0;
 const me={x:150,y:430,d:1,run:0,pose:0,go:null,wave:0,stuck:0},CK={},cg={},bub={};
 const cIn=()=>mode==='chill'||cBack;
@@ -926,6 +977,7 @@ let cwKey='';function cWho(){const o=cOther(),l=o.map(p=>p.n),nm=p=>okId(p.by)&&
 const cOff=([x,y,a,b],p)=>{const u=(p.x-x)/a,v=(p.y-y)/b,q=Math.hypot(u,v);if(q>=1)return false;const k=q<.01?[0,1]:[u/q,v/q];p.x=x+k[0]*a;p.y=y+k[1]*b;return true};
 const cClamp=p=>{p.x=Math.max(40,Math.min(CW-40,p.x));p.y=Math.max(Y0,Math.min(Y1,p.y))};
 function cTap(e){const x=e.clientX/cS+cCam,y=(e.clientY-cTop)/cS,t={x,y,sit:0};document.activeElement?.blur();const w=cOther().find(o=>okId(o.by)&&o.by!==uid0&&Math.abs(o.x-x)<32&&y>o.y-125&&y<o.y+6);if(w)return openPv(w.by);
+ const pd=podL.find((q,i)=>Math.abs(POD[i][0]-x)<42&&y>POD[i][1]-112&&y<340);if(pd&&okId(pd.id))return openPv(pd.id);
  const s=SEATS.find(q=>Math.abs(q[0]-x)<38&&Math.abs(q[1]-y)<24);if(s){t.x=s[0];t.y=s[1];t.sit=1}cClamp(t);cOff(POND,t);cOff(FIRE,t);me.go=t;me.stuck=0}
 function cStep(d,n){if(cFind){const o=cOther().find(o=>o.by===cFind.id);if(o){me.x=o.x+(o.x>CW-140?-60:60);me.y=o.y;cClamp(me);for(const q of[POND,FIRE])cOff(q,me);me.go=null;me.pose=0;cFind=null}else if(n-cFind.t>8000)cFind=null}let vx=(CK.right|0)-(CK.left|0),vy=(CK.down|0)-(CK.up|0);if(vx||vy)me.go=null;
  if(me.go){const dx=me.go.x-me.x,dy=me.go.y-me.y,q=Math.hypot(dx,dy*1.4);if(q<5||me.stuck>.5){if(me.go.sit&&q<40)me.pose=1,me.x=me.go.x,me.y=me.go.y;me.go=null}else{vx=dx/q;vy=dy*1.4/q}}
@@ -935,7 +987,7 @@ function cStep(d,n){if(cFind){const o=cOther().find(o=>o.by===cFind.id);if(o){me
  if($('csit').getAttribute('aria-pressed')!==String(me.pose===1))$('csit').setAttribute('aria-pressed',me.pose===1);
  if(C&&n-cSent>90){const v={n:nameOf(save.nick),b:save.p,c:save.skin,f:save.f,h:save.h,o:PARTS.map(k=>save[k]),x:Math.round(me.x),y:Math.round(me.y),d:me.d,p:me.pose,m:CC.mine},k=JSON.stringify(v);if(k!==cKey){cKey=k;cSent=n;C.presence(v)?.catch?.(()=>{})}}}
 const cChat=v=>{CC.open=v;chatDraw(CC);$('clog').scrollTop=1e6};$('cchat').onclick=()=>cChat(!CC.open);
-$('cx').onclick=()=>menu();$('cgoto').onclick=()=>{if(!cNear)return;const v=cNear[1];cBack=true;view=v;menu();if(v==='trade')openTrade();if(v==='slots')$('spin').focus({preventScroll:true})};
+$('cx').onclick=()=>menu();$('cgoto').onclick=()=>{if(!cNear)return;const v=cNear[1];cBack=true;view=v;menu();if(v==='trade')openTrade();if(v==='rank'){rkT=2;rkW=podW;rkDel='';drawRk();$('vrk').querySelector('.x').focus({preventScroll:true})}if(v==='slots')$('spin').focus({preventScroll:true})};
 $('cwave').onclick=()=>{me.go=null;me.pose=2;me.wave=2};$('csit').onclick=()=>{me.go=null;me.pose=me.pose===1?0:1};
 $('cbar').onsubmit=e=>{e.preventDefault();const t=chatSend(CC,$('cmsgin'));if(t){bub.me={t,u:performance.now()+7000};$('cmsgin').blur()}};
 const CKEY={ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right'};
@@ -947,6 +999,15 @@ function cLamp(x,y,c='#ff6b57',k=1){glow(x,y,46*k,'#ffb52e','55');g.beginPath();
 function cStall(x,c1,c2,t){rr(x-92,214,10,126,3);fill('#4a2c2a');rr(x+82,214,10,126,3);fill('#4a2c2a');rr(x-88,232,176,60,4);fill('#2c1338');rr(x-100,288,200,52,8);fill('#8f5a42');rr(x-104,282,208,12,6);fill('#c98a6a');
  for(let i=0;i<8;i++){g.beginPath();g.moveTo(x-108+i*27,196);g.lineTo(x-81+i*27,196);g.lineTo(x-81+i*27,226);g.arc(x-94.5+i*27,226,13.5,0,Math.PI);g.closePath();fill(i%2?c1:c2)}txt(t,x,186,24,'#fff0b8','center')}
 const cArt=(k,i,x,y,z)=>{const a=art(k,i),q=z/Math.max(a.width,a.height);g.drawImage(a,x-a.width*q/2,y-a.height*q/2,a.width*q,a.height*q)};
+/* Die Top 3 auf Schwer. Solange diese Woche noch niemand gelaufen ist, stehen die Sieger der letzten Woche da */
+function podTick(){const n=performance.now();if(n-podT<1000)return;podT=n;const k=wkNow();podL=rkRows(2,k).slice(0,3);podW=0;if(!podL.length){const l=rkRows(2,k-1).slice(0,3);if(l.length){podL=l;podW=1}}for(const q of podL){const p=q.me?null:lOn().find(p=>p.by===q.id&&p.presence?.pf);q.pf=q.me?pfCl(pfMine()):pfCl(p?.presence.pf)||scores[q.id]?.pf||seen[q.id]?.pf||null}}
+function cPod(){podTick();const x=PODX;if(x<cCam-260||x>cCam+W+260)return;
+ rr(x-156,92,312,232,10);fill('#4a2c2a');rr(x-148,100,296,224,6);g.fillStyle=lin(0,100,0,324,['#5b2a86','#8a2f6b']);g.fill();g.fillStyle='#ffffff14';for(let i=0;i<8;i++)g.fillRect(x-140+i*37,100,12,224);
+ for(let i=0;i<8;i++){g.beginPath();g.moveTo(x-148+i*37,100);g.lineTo(x-111+i*37,100);g.arc(x-129.5+i*37,100,18.5,0,Math.PI);g.closePath();fill(i%2?'#ffd76b':'#ff6b57')}
+ txt('Top 3 auf Schwer',x,142,23,'#fff0b8','center');txt(podL.length?podW?'Sieger der letzten Woche':'Diese Woche':'Noch niemand gelaufen',x,159,13,'#ffd76b','center');
+ for(const i of[2,1,0]){const[u,v]=POD[i],q=podL[i],c=['#ffcf3f','#d5dbe8','#e39a5f'][i],e=['#c9801a','#8d97ad','#9a5426'][i];rr(u-46,v,92,342-v,6);fill(e);rr(u-46,v,92,9,5);fill(c);g.fillStyle='#ffffff22';g.fillRect(u-40,v+9,8,333-v);txt(String(i+1),u,v+(q?27:32),20,'#fff3e2','center');if(q)txt(tsd(q.v)+' m',u,v+42,13,'#fff3e2','center')}
+ podL.forEach((q,i)=>{const[u,v]=POD[i],f=q.pf,up=!i&&!calm&&time%6<2.2;g.beginPath();g.ellipse(u,v+3,20,5,0,0,TAU);fill('#2c0d2255');g.save();g.translate(u,v+2);g.scale(i===2?-1.1:1.1,1.1);figure({x:0,y:0,h:52,ground:true,run:.01,pose:up?2:0,combo:0,c:SKINS[f?.c||0][0],f:f?.f||0,hat:f?.h||0,o:Object.fromEntries(PARTS.map((k,j)=>[k,f?.o[j]||0]))});g.restore()});
+ podL.forEach((q,i)=>txt(q.n,POD[i][0],POD[i][1]-88,14,q.me?'#7ff0d2':['#ffd76b','#e3e8f2','#ffc49a'][i],'center'))}
 function cScene(){
  /* Geländer und Boden */
  g.fillStyle='#5b3140';g.fillRect(0,296,CW,20);g.fillStyle='#8f5a42';g.fillRect(-60,250,CW+120,10);for(let x=-50;x<CW+60;x+=42){if(x<cCam-60||x>cCam+W+60)continue;g.fillRect(x,256,7,46)}
@@ -966,6 +1027,7 @@ function cScene(){
  for(const x of[1010,1080,1150]){rr(x-30,206,60,134,10);fill('#8e1f3f');g.strokeStyle='#2c0d22';g.lineWidth=3;g.stroke();rr(x-23,222,46,40,6);fill('#2c0d22');cArt(...[['m',4],['r',4],['m',6]][(Math.floor(time*1.6)+x)%3],x,242,32);rr(x-23,272,46,8,4);fill('#ffd76b');dot(x+34,250,6,'#ffd76b');g.fillStyle='#c98a6a';g.fillRect(x+31,254,5,22);rr(x-20,294,40,26,5);fill('#5e1230')}txt('Drachenglück',1080,194,24,'#fff0b8','center');
  cStall(1420,'#b9a2ff','#fff3e2','Tauschmarkt');cArt('h',4,1370,264,34);cArt('r',4,1420,262,40);cArt('m',2,1470,264,34);
  cStall(1760,'#ff6b57','#7ff0d2','Marktstand');cArt('h',7,1708,266,38);cArt('i',6,1760,260,40);cArt('s',4,1812,264,36);
+ cPod();
  /* Teich */
  {const[x,y,a,b]=POND;g.beginPath();g.ellipse(x,y,a-6,b-4,0,0,TAU);fill('#5a6a78');g.beginPath();g.ellipse(x,y-2,a-18,b-11,0,0,TAU);fill('#2f8fa0');g.save();g.clip();g.beginPath();g.ellipse(x-30,y-14,a*.6,b*.35,0,0,TAU);fill('#7fd8d855');for(let i=0;i<4;i++){const w=time*(.35+i*.07)+i*1.7,u=x+Math.cos(w)*(60+i*18),v=y+Math.sin(w)*(12+i*3),q=-Math.sin(w)<0?-1:1;g.save();g.translate(u,v);g.scale(q,1);g.beginPath();g.ellipse(0,0,13,5,0,0,TAU);fill(i%2?'#fff3e2':'#ff7a3d');poly(-11,0,-20,-6+Math.sin(time*8+i)*2,-20,6);fill(i%2?'#ffc9dd':'#ff7a3d');dot(-1,-1,3,i%2?'#ff6b57':'#fff3e2');g.restore()}g.restore();for(const[u,v]of[[-90,8],[70,-16],[100,10]]){g.beginPath();g.ellipse(x+u,y+v,15,6,0,.4,TAU);g.lineTo(x+u,y+v);fill('#3fae7a')}dot(x+72,y-20,4,'#ffc9dd')}
  for(const[x,y]of SEATS){g.beginPath();g.ellipse(x,y+3,34,12,0,0,TAU);fill('#2c0d2255');g.beginPath();g.ellipse(x,y,32,11,0,0,TAU);fill('#5e1230');g.beginPath();g.ellipse(x,y-3,30,9,0,0,TAU);fill(x%3?'#ff6b57':'#b9a2ff')}
@@ -1260,7 +1322,7 @@ function draw(){g.setTransform(sc,0,0,sc,0,cv.height-H*sc);if(cv.height>H*sc+1){
  for(const p of P)if(p.alive){figure(p);if(P.length>1)txt(p.name,p.x,p.y-72,14,p.c,'center')}
  for(const f of fx){g.globalAlpha=Math.min(1,f.l*2);if(f.t)txt(f.t,f.x,f.y,20,f.c,'center');else if(f.k)bit(f);else if(f.z){g.save();g.translate(f.x,f.y);g.rotate(f.a+f.l*7);g.beginPath();g.moveTo(-f.z,f.z*.5);g.lineTo(f.z*.7,f.z*.6);g.lineTo(0,-f.z);g.closePath();fill(f.c);g.restore()}else{g.fillStyle=f.c;g.fillRect(f.x-3,f.y-3,6,6)}}g.globalAlpha=1;g.restore();
  if(mode==='menu')return;
- P.forEach((p,i)=>{const x=18+i*W/Math.max(1,P.length);txt((P.length>1?p.name+'  ':'')+score(p),x,38,P.length>1?20:30,p.alive?'#fff3e2':'#b58aa5');txt((DU?'':'Wind '+p.dashN+'   Glocke '+p.bellN+'   Flügel '+p.wingN+'   ')+'Funken '+earn(p),x,60,14,p.c);if(P.length===1)txt(tsd(mOf(p))+' m',x+Math.max(74,String(score(p)).length*19+16),38,18,p.x>=DEEP?'#ff8a70':'#ffe3cf');
+ P.forEach((p,i)=>{const x=18+i*W/Math.max(1,P.length);const solo=kind==='solo'&&!DU&&P.length===1,big=solo?tsd(mOf(p))+' m':(P.length>1?p.name+'  ':'')+score(p);txt(big,x,38,P.length>1?20:30,p.alive?'#fff3e2':'#b58aa5');txt((DU?'':'Wind '+p.dashN+'   Glocke '+p.bellN+'   Flügel '+p.wingN+'   ')+'Funken '+earn(p),x,60,14,p.c);if(P.length===1)txt(solo?tsd(score(p))+' Punkte':tsd(mOf(p))+' m',x+Math.max(74,big.length*(solo?17:19)+16),38,18,p.x>=DEEP?'#ff8a70':'#ffe3cf');
   if(p.combo>2){rr(x,70,120,8,4);fill('#2c133899');rr(x,70,120*Math.max(0,p.ct/1.6),8,4);fill('#ffc9dd');txt('Kombo '+p.combo,x+128,79,14,'#ffc9dd')}});
  if(RUNEV){evTok(RUNEV.t,32,112,1);txt(evAmt(P[0])+'',52,119,20,'#ffd76b')}
  if(RUNCH&&P.length===1){const v=chVal(RUNCH,P[0]),ok=v>=RUNCH.n;txt('Challenge: '+(ok?'geschafft!':tsd(v)+' von '+tsd(RUNCH.n)+(CHK[RUNCH.k].u||'')),18,RUNEV?146:112,14,ok?'#7ff0d2':'#ffd76b')}
@@ -1442,5 +1504,5 @@ $('navdu').hidden=$('dustart').hidden=!WEB;
 if(WEB&&save.duel){const t=setInterval(()=>{if(!uid0||!room)return;clearInterval(t);if(save.duel&&!DU)duOpen(save.duel)},200)}
 
 menu();requestAnimationFrame(frame);
-if(location.protocol==='file:')self.__t={get DU(){return DU},get KM(){return KM},duStep,get duOut(){return duOut},get EV(){return EV},get RUNEV(){return RUNEV},evMark,EVT,get accs(){return accs},get mp(){return mp},seats,others,cOther,rude,me,bub,get cg(){return cg},pull,SLOT,PAIR,RAR,RN,SHOP,icon,figure,tsd,dress,set flat(v){flat=v},set g(v){g=v||G},step,draw,grow,crumble,newLevel,box,get L(){return L},set time(v){time=v},get time(){return time},begin,save,sim,get P(){return P},get mode(){return mode},newP,botRun(seed){newLevel(seed);P=[Object.assign(newP('#fff','',0),{bot:true})];mode='play';count=0;time=0;endT=0;camX=0;let i=0;while(P[0].alive&&i<120*120){sim(S);if(i++%120===0)prune()}return[Math.round(P[0].x),P[0].why]}};
+if(location.protocol==='file:')self.__t={get DU(){return DU},wkAt,cPos:(x,y)=>[(x-cCam)*cS,y*cS+cTop],get KM(){return KM},duStep,get duOut(){return duOut},get EV(){return EV},get RUNEV(){return RUNEV},evMark,EVT,get accs(){return accs},get mp(){return mp},seats,others,cOther,rude,me,bub,get cg(){return cg},pull,SLOT,PAIR,RAR,RN,SHOP,icon,figure,tsd,dress,set flat(v){flat=v},set g(v){g=v||G},step,draw,grow,crumble,newLevel,box,get L(){return L},set time(v){time=v},get time(){return time},begin,save,sim,get P(){return P},get mode(){return mode},newP,botRun(seed){newLevel(seed);P=[Object.assign(newP('#fff','',0),{bot:true})];mode='play';count=0;time=0;endT=0;camX=0;let i=0;while(P[0].alive&&i<120*120){sim(S);if(i++%120===0)prune()}return[Math.round(P[0].x),P[0].why]}};
 }
