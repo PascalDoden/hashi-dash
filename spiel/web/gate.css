@@ -13,3 +13,4 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 
 /* Der Hinweis auf eine neue Version stört nie im Lauf, im Dachgarten oder im Duell */
 body:has(#menu[hidden]) #gnew,body:has(#vdu:not([hidden])) #gnew{display:none!important}
+#glang{justify-self:center}.gso{margin-top:4px}

@@ -12,3 +12,6 @@ Ein schnelles Jump-and-Run über die Dächer eines Nachtmarkts, direkt im Browse
 ## Neu bauen
     cd spiel && npm install && cd ..
     python3 spiel/web/build.py docs
+
+## Sprachen
+Deutsch ist die Vorlage. Die englische Fassung entsteht beim Bauen aus `spiel/web/en.json`. Kommt ein neuer deutscher Text dazu, nennt der Bau ihn und bricht ab, bis die Übersetzung eingetragen ist.

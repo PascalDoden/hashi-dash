@@ -23,12 +23,27 @@ style=re.search(r'<style>(.*?)</style>',s,re.S)[1]+open(B+'/gate.css').read();js
 assert 'claude' not in(style+js+body).replace('self.claude?.use?await claude.use','').lower(),re.findall(r'.{0,60}claude.{0,40}',style+js+body,re.I)
 rude=js[js.index("const LOOK="):js.index("const plainT=")]
 shutil.rmtree(out,ignore_errors=True);os.makedirs(out);h=lambda t:hashlib.sha256(t.encode()).hexdigest()[:10]
-game='game.%s.js'%h(js);open(f'{out}/{game}','w').write(js);css='style.%s.css'%h(style);open(f'{out}/{css}','w').write(style)
-web=open(B+'/web.js').read();ver=h(js+style+web+open(B+'/gate.html').read()+json.dumps(cfg));nm=os.environ.get('NM',SRC+'/node_modules')
-tmp=out+'/_w.js';open(tmp,'w').write(web+'\n'+rude+'self.HDrude=rude;\n')
-d={'CONFIG':cfg['firebase'],'OWNER':owner,'GAME':game,'VERSION':ver,'EMU':test,'HOME':cfg.get('url','')}
-subprocess.run([nm+'/.bin/esbuild',tmp,'--bundle','--minify','--format=iife','--target=es2020','--log-level=warning',f'--outfile={out}/web.js',*[f'--define:{k}={json.dumps(v)}'for k,v in d.items()]],check=True,env={**os.environ,'NODE_PATH':nm})
-os.remove(tmp);web=f'web.{ver}.js';os.rename(out+'/web.js',f'{out}/{web}')
+gate=open(B+'/gate.html').read();web=open(B+'/web.js').read();nm=os.environ.get('NM',SRC+'/node_modules')
+# Englische Fassung: alle Texte aus en.json. Fehlt einer, bricht der Bau ab und nennt ihn
+def tr(t,name):
+    p=f'{out}/_{name}';open(p,'w').write(t)
+    q=subprocess.run(['node',B+'/i18n.js','run',p,B+'/en.json',p+'.en'],env={**os.environ,'NM':nm},capture_output=True,text=True)
+    if q.returncode:sys.exit(q.stderr)
+    t=open(p+'.en').read();os.remove(p);os.remove(p+'.en');return t
+E=json.load(open(B+'/en.json'));jse,webe=js,web
+for a,c,n in E['code']:assert jse.count(a)+webe.count(a)==n,(jse.count(a),webe.count(a),a);jse=jse.replace(a,c);webe=webe.replace(a,c)
+jse=tr(jse,'game.js');webe=tr(webe,'web.js');tr(gate+body,'body.html')
+static=dict(sorted((k,v)for k,v in E['t'].items()if k!=v and k in gate+body))
+games={}
+for l,t in(('de',js),('en',jse)):games[l]='game.%s.%s.js'%(l,h(t));open(f'{out}/{games[l]}','w').write(t)
+css='style.%s.css'%h(style);open(f'{out}/{css}','w').write(style)
+start=open(B+'/start.js').read();ver=h(js+jse+style+web+webe+start+gate+json.dumps(cfg));webs={}
+for l,t in(('de',web),('en',webe)):
+    tmp=out+'/_w.js';open(tmp,'w').write(t+'\n'+rude+'self.HDrude=rude;\n')
+    d={'CONFIG':cfg['firebase'],'OWNER':owner,'GAME':games[l],'VERSION':ver,'EMU':test,'HOME':cfg.get('url',''),'LANG':l,'STATIC':static if l=='en'else None}
+    subprocess.run([nm+'/.bin/esbuild',tmp,'--bundle','--minify','--format=iife','--target=es2022','--log-level=warning',f'--outfile={out}/web.js',*[f'--define:{k}={json.dumps(v)}'for k,v in d.items()]],check=True,env={**os.environ,'NODE_PATH':nm})
+    os.remove(tmp);webs[l]=f'web.{l}.{ver}.js';os.rename(out+'/web.js',f'{out}/{webs[l]}')
+start=start.replace('WEB_EN',webs['en']).replace('WEB_DE',webs['de']);first=f'web.start.{h(start)}.js';open(f'{out}/{first}','w').write(start)
 for w in(600,800):shutil.copy(f'{nm}/@fontsource/grandstander/files/grandstander-latin-{w}-normal.woff2',f'{out}/gs{w}.woff2')
 from PIL import Image
 i=Image.open(SRC+'/hashi-dash-icon.png').convert('RGB')
@@ -43,9 +58,9 @@ open(out+'/index.html','w').write(f'''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="{D}"><meta name="theme-color" content="#2c1338"><meta name="referrer" content="same-origin">
 <meta property="og:title" content="Hashi Dash"><meta property="og:description" content="{D}"><meta property="og:type" content="website"><meta property="og:image" content="{cfg.get('url','')}titelbild.jpg">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="app.webmanifest"><meta name="apple-mobile-web-app-title" content="Hashi Dash"><link rel="stylesheet" href="{css}">
-<script defer src="{web}"></script></head><body class="locked">
-{open(B+'/gate.html').read()}{body}
-<noscript>Für Hashi Dash muss JavaScript an sein.</noscript></body></html>
+<script src="{first}"></script></head><body class="locked">
+{gate}{body}
+<noscript>Für Hashi Dash muss JavaScript an sein. Hashi Dash needs JavaScript.</noscript></body></html>
 ''')
 open(out+'/version.json','w').write(ver);open(out+'/.nojekyll','w').close();open(B+'/../firebase-regeln.json','w').write(rules)if not test else open(out+'/../regeln.json','w').write(rules)
 print('fertig',out,ver,sum(os.path.getsize(f'{out}/{f}')for f in os.listdir(out))//1024,'KB')

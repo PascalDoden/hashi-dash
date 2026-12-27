@@ -4,7 +4,12 @@
 import{initializeApp}from'firebase/app';
 import{initializeAuth,browserLocalPersistence,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,deleteUser,updatePassword,reauthenticateWithCredential,EmailAuthProvider,connectAuthEmulator}from'firebase/auth';
 import{getDatabase,ref,get,set,update,remove,onValue,onDisconnect,serverTimestamp,increment,connectDatabaseEmulator}from'firebase/database';
-/* global CONFIG, OWNER, GAME, VERSION, EMU, HOME */
+/* global CONFIG, OWNER, GAME, VERSION, EMU, HOME, LANG, STATIC */
+/* Sprache: start.js lädt web.de oder web.en. Die festen Texte der Seite stehen deutsch im HTML, STATIC bringt sie ins Englische */
+if(STATIC){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),tr=t=>{const k=t.trim();return Object.hasOwn(STATIC,k)?t.replace(k,()=>STATIC[k]):t};while(w.nextNode()){const v=tr(w.currentNode.data);if(v!==w.currentNode.data)w.currentNode.data=v}
+ for(const a of['aria-label','placeholder','title','alt'])for(const e of document.querySelectorAll('['+a+']'))e.setAttribute(a,tr(e.getAttribute(a)))}
+const setLang=l=>{if(l===LANG||l!=='de'&&l!=='en')return;try{localStorage.setItem('hashi-lang',l)}catch(e){}flush();setTimeout(()=>location.reload(),150)};
+for(const b of document.getElementById('glang').children){b.setAttribute('aria-pressed',b.dataset.lang===LANG);b.onclick=()=>{if(!busy)setLang(b.dataset.lang)}}
 /* Die erste Adresse bei GitHub leitet auf die richtige weiter */
 const MOVED=location.hostname.endsWith('.github.io');if(MOVED)location.replace(HOME);
 const app=initializeApp(CONFIG),auth=initializeAuth(app,{persistence:browserLocalPersistence}),dbase=getDatabase(app);
@@ -127,7 +132,7 @@ $('adel').onclick=e=>{const b=e.target;if(!$('apw').value)return amsg('Gib zuers
 /* Anmeldename aus der gebauten Adresse */
 const mailName=()=>mail().split('@')[0].replace(/\+([0-9a-f]{2,3})/g,(_,h)=>String.fromCharCode(parseInt(h,16)));
 
-const HD=self.HD={start:{},save,claim,rename,account,duel,online:()=>online&&!dead,now:()=>Date.now()+tOff,use:async n=>n==='db'?db:n==='room'?roomApi():{id:async()=>uid,isOwner:async()=>auth.currentUser?.email===mailOf(OWNER)}};
+const HD=self.HD={lang:LANG,setLang,start:{},save,claim,rename,account,duel,online:()=>online&&!dead,now:()=>Date.now()+tOff,use:async n=>n==='db'?db:n==='room'?roomApi():{id:async()=>uid,isOwner:async()=>auth.currentUser?.email===mailOf(OWNER)}};
 /* Neue Version? Dann im Menü Bescheid geben, nie mitten im Lauf */
 setInterval(async()=>{if(document.hidden||dead)return;try{const v=(await(await fetch('version.json?'+Date.now(),{cache:'no-store'})).text()).trim();if(v&&v!==VERSION&&!$('menu').hidden)$('gnew').hidden=false}catch(e){}},EMU?1500:180000);
 $('gnewb').onclick=()=>{flush();location.reload()};$('gnewx').onclick=()=>{$('gnew').hidden=true};
