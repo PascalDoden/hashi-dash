@@ -717,7 +717,7 @@ const rs=()=>Math.floor(Math.random()*1e9);
 /* ---------- Bosse ----------
    Vor einem Lauf allein taucht manchmal ein Boss auf: frühestens im 3. Lauf nach dem letzten, spätestens im 14., dazwischen
    zufällig, im Schnitt etwa alle 8 Läufe. Schwere Bosse sind am seltensten. Man läuft auf der Stufe des Bosses, und wie weit er
-   kommt (d in Metern), steht vorher fest: Wer weiter läuft, gewinnt. Er hält sich in der Nähe, damit man ihn sieht.
+   kommt (d in Metern), steht vorher fest, die Ansage verrät es aber nicht: Wer weiter läuft, gewinnt. Er hält sich in der Nähe, damit man ihn sieht.
    save.bo: n Läufe seit dem letzten Boss, w Siege und f Niederlagen je Stufe. */
 const BOS=[{n:'Dachdieb Taro',p:.55,d:[900,1600],r:150,z:1.08,look:{c:'#7d8aa5',f:0,hat:0,o:{e:0,m:10,i:1,s:1,r:5,n:0}}},
  {n:'Maskenkrieger Hayato',p:.3,d:[2800,4200],r:500,z:1.4,look:{c:'#8d5cff',f:0,hat:17,o:{e:0,m:9,i:13,s:1,r:0,n:2}}},
@@ -729,7 +729,7 @@ const bossRoll=()=>{const b=save.bo;if(boNext>=0){const l=boNext;boNext=-1;retur
 /* Jeder Lauf allein startet hier. l ist die Stufe, die sich der Spieler ausgesucht hat */
 function runSolo(l){const b=bossRoll();if(b<0)return begin('solo',rs(),l);askLv(null);save.bo.n=0;store();bossShow(b,l)}
 function bossShow(l,own){const B=BOS[l];boAsk={l,own,at:performance.now()};$('bobox').dataset.l=l;$('bon').textContent=B.n;$('bol').textContent=['Leichter Boss','Normaler Boss','Schwerer Boss'][l];
- $('bop').textContent='Lauf weiter als er, dann hast du ihn besiegt. '+(l===2?'Er kommt immer über '+tsd(B.d[0])+' m weit.':'Er kommt '+tsd(B.d[0])+' bis '+tsd(B.d[1])+' m weit.')+' Ihr lauft auf '+LV[l]+'.';$('bor').textContent='Belohnung: '+tsd(B.r)+' Funken';
+ $('bop').textContent='Lauf weiter als er, dann hast du ihn besiegt. Wie weit er kommt, weiß niemand. Ihr lauft auf '+LV[l]+'.';$('bor').textContent='Belohnung: '+tsd(B.r)+' Funken';
  $('vboss').hidden=false;$('menu').inert=$('over').inert=true;audio();sfx('boss');$('bogo').focus({preventScroll:true})}
 const bossHide=()=>{if(!boAsk)return;boAsk=null;$('vboss').hidden=true;$('menu').inert=$('over').inert=false};
 /* Kurz warten, damit der letzte Tipp aufs Spiel nicht schon hier zählt */

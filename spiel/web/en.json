@@ -1223,15 +1223,8 @@
   "Leichter Boss": "Easy boss",
   "Normaler Boss": "Normal boss",
   "Schwerer Boss": "Hard boss",
-  "Lauf weiter als er, dann hast du ihn besiegt.": "Run further than the boss to win.",
-  "Er kommt immer über": "The boss always gets past",
   "m weit.": "m.",
-  "Er kommt": "The boss makes it",
-  "Ihr lauft auf": "You both run on",
   "Belohnung:": "Reward:",
-  "kam": "made it",
-  "m weit, du": "m, you made it",
-  "m. Beim nächsten Mal schaffst du ihn!": "m. You’ll get them next time!",
   "Der Boss war weiter!": "The boss got further!",
   "kam nur": "only made it",
   "m weit. Du bekommst": "m. You get",
@@ -1259,7 +1252,11 @@
   "Halt noch durch!": "Hang in there!",
   "Ein Boss erscheint!": "A boss appears!",
   "Kämpfen": "Fight",
-  "Weglaufen": "Run away"
+  "Weglaufen": "Run away",
+  "Lauf weiter als er, dann hast du ihn besiegt. Wie weit er kommt, weiß niemand. Ihr lauft auf": "Run further than the boss to win. Nobody knows how far that is. You both run on",
+  "kam": "made it",
+  "m weit, du": "m, you made it",
+  "m. Beim nächsten Mal schaffst du ihn!": "m. You’ll get them next time!"
  },
  "keep": [
   "nav button",

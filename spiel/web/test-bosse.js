@@ -11,7 +11,7 @@ T('Tabelle',await p.evaluate(()=>__t.BOS.map(b=>b.r).join()==='150,500,1000'&&__
 // 2. Kampfansage + Ablauf je Stufe
 for(const l of[0,1,2]){await p.evaluate(l=>{__t.boNext=l},l);await p.click('#solo');await p.click('#vlvl [data-l="0"]');T('Ansage '+l,await p.isVisible('#vboss'));await p.waitForTimeout(150);await p.keyboard.press('Space');T('Sofort tippen zählt nicht '+l,await p.isVisible('#vboss'));await p.waitForTimeout(2300);await p.screenshot({path:O+'ansage'+l+'.png'});
  const tx=await p.innerText('#vboss');T('Text '+l,tx.includes(['150','500','1.000'][l]+' Funken')&&tx.includes(['Leichter','Normaler','Schwerer'][l]),tx);
- await p.keyboard.press('Space');await p.waitForTimeout(80);T('Kampf läuft '+l,await p.evaluate(l=>__t.mode==='play'&&__t.BOSS?.l===l&&__t.L.l===l&&document.getElementById('vboss').hidden,l));
+T('Weite bleibt geheim '+l,!/\d\s*m\b/.test(tx),tx); await p.keyboard.press('Space');await p.waitForTimeout(80);T('Kampf läuft '+l,await p.evaluate(l=>__t.mode==='play'&&__t.BOSS?.l===l&&__t.L.l===l&&document.getElementById('vboss').hidden,l));
  const d=await p.evaluate(()=>__t.BOSS.d);T('Weite '+l,[[900,1600],[2800,4200],[10000,11500]][l][0]<=d&&d<=[[900,1600],[2800,4200],[10000,11500]][l][1],d);
  await p.waitForTimeout(4300);await p.screenshot({path:O+'lauf'+l+'.png'});
  if(l===0){await p.waitForFunction(()=>__t.mode==='over',null,{timeout:60000});T('verloren',(await p.innerText('#ot'))==='Der Boss war weiter!');T('Niederlage gezählt',await p.evaluate(()=>__t.save.bo.f[0]===1&&__t.save.bo.w[0]===0));await p.screenshot({path:O+'verloren.png'});T('kein Extra',await p.evaluate(()=>__t.save.coins<150))}
