@@ -1765,7 +1765,40 @@ function hiss(t,l,v,f){const s=A.createBufferSource(),q=A.createBiquadFilter(),a
 const mid=n=>440*2**((n-69)/12);
 const BASS=[38,38,45,38,34,34,41,34,31,31,38,43,33,33,40,45];
 const TUNE=[74,0,0,77,0,81,79,0,77,0,74,0,72,74,0,0, 70,0,74,0,77,0,0,76,74,0,72,0,70,0,69,0, 67,0,70,0,74,0,77,0,79,0,0,77,76,0,74,0, 73,0,76,0,79,0,81,0,0,82,81,0,79,76,73,0];
+/* ---------- Kampfmusik ----------
+   Jeder Boss hat ein eigenes Stück aus acht Takten: der Dieb frech und schleichend, der Krieger mit Taiko-Trommeln in einer
+   japanischen Tonleiter, der Endboss schnell, tief und bedrohlich. ro = Bass je halber Takt, me = Melodie als [Ton, Länge in 16teln],
+   0 ist Pause. Im Countdown spielen nur Bass und Trommeln, bei "Los!" setzt die Melodie ein. */
+const BMUS=[{b:148,ro:[38,38,33,33,34,34,33,33,34,31,36,33,31,38,33,33],me:[74,2,0,1,74,1,77,2,74,2,81,3,80,1,79,2,77,2, 76,2,77,2,74,4,0,2,69,2,72,2,73,2, 74,2,0,1,74,1,77,2,79,2,82,3,81,1,79,2,77,2, 81,6,79,2,76,4,73,4, 86,3,84,1,82,2,81,2,82,3,81,1,79,2,77,2, 79,3,77,1,76,2,74,2,76,4,69,4, 70,2,74,2,79,2,82,2,81,2,77,2,74,2,77,2, 76,2,73,2,76,2,79,2,81,8]},
+ {b:156,ro:[38,38,31,33,38,39,38,38,31,33,39,38,31,39,39,33],me:[74,4,75,2,74,2,70,4,69,4, 67,2,69,2,70,2,74,2,69,8, 74,4,75,2,79,2,81,4,79,2,75,2, 74,6,75,1,74,1,70,2,69,2,74,4, 82,4,81,2,79,2,81,4,75,2,79,2, 82,2,81,2,79,2,75,2,74,4,70,4, 67,2,70,2,74,2,75,2,79,2,81,2,82,2,86,2, 87,4,86,2,82,2,81,8]},
+ {b:172,ro:[38,38,34,33,38,34,32,33,38,31,39,34,39,39,33,33],me:[74,6,77,2,80,4,79,4, 77,6,76,2,74,4,73,4, 74,6,77,2,82,4,81,4, 80,4,81,4,85,8, 86,3,85,1,86,2,81,2,82,3,81,1,79,2,77,2, 79,3,77,1,79,2,75,2,77,4,74,4, 75,2,79,2,82,2,87,2,86,2,82,2,79,2,75,2, 76,2,79,2,82,2,85,2,88,4,85,4]}];
+for(const m of BMUS){m.at=[];let s=0;for(let i=0;i<m.me.length;i+=2){if(m.me[i])m.at[s]=[m.me[i],m.me[i+1]];s+=m.me[i+1]}}
+/* Gehaltener Ton mit weichem Filter, klingt voller als tone() */
+function brass(t,f,l,v,cut,type='sawtooth'){const q=A.createBiquadFilter(),a=A.createGain();q.type='lowpass';q.frequency.setValueAtTime(cut*1.6,t);q.frequency.exponentialRampToValueAtTime(cut,t+l);a.gain.setValueAtTime(.001,t);a.gain.linearRampToValueAtTime(v,t+.012);a.gain.setValueAtTime(v*.8,t+l*.7);a.gain.exponentialRampToValueAtTime(.001,t+l);q.connect(a);a.connect(out);for(const d of[-5,5]){const o=A.createOscillator();o.type=type;o.frequency.value=f;o.detune.value=d;o.connect(q);o.start(t);o.stop(t+l)}}
+const taiko=(t,v=.55,f=118)=>{tone(t,f,.34,v,'sine',44);hiss(t,.05,v*.25,900)},TAI='x..x..x.x..x.xxx',CLV='..x..x..x...x.x.';
+/* Ein Sechzehntel der Kampfmusik. l Boss, n Zähler, intro ohne Melodie, wild wenn er müde wird. Vier Runden wechseln sich ab, damit es nicht eintönig wird */
+function battle(t,l,n,intro,wild){const m=BMUS[l],e=60/m.b/4,s=n%128,q=s%16,z=(n>>7)%4,ro=m.ro[s>>3],fillIn=s>=120,low=l===2&&z===2&&!intro;
+ if(l===0){if(q%4===0)tone(t,150,.14,.36,'sine',45);if(q===4||q===12)hiss(t,.12,.16,1800);if(CLV[q]==='x')tone(t,1250,.05,.06,'square');if(q%2)hiss(t,.03,.06,7000)
+  if(q%4===0||q%8===6)brass(t,mid(ro+(q%8===6?12:0)),e*1.7,.09,800)}
+ if(l===1){if(TAI[q]==='x')taiko(t,q%8?.24:.38,q%8?140:112);if(q===4||q===12){hiss(t,.13,.17,1700);tone(t,820,.06,.06,'square',500)}if(q%2)hiss(t,.03,.06,7500)
+  if(q%2===0)brass(t,mid(ro+(q%8===6?12:0)),e*1.8,.075,760)}
+ if(l===2){if(q%2===0||q%8===7)tone(t,150,.1,.3,'sine',42);if(q===4||q===12){hiss(t,.16,.24,1500);tone(t,230,.1,.2,'triangle',120)}if(q%2===0)hiss(t,.03,.06,7800)
+  brass(t,mid(ro+[0,0,12,0,0,0,12,0,0,0,12,0,1,0,3,1][q]),e*.95,.075,760);if(q%8===0){brass(t,mid(ro+24),e*7.6,.06,900);brass(t,mid(ro+31),e*7.6,.045,900)}}
+ if(s===0&&!intro){hiss(t,.3,.3,3500);if(l)taiko(t,.45,95)}
+ if(fillIn||intro&&q>11)(l?taiko(t,.14+.025*(q%8),150+q*6):q%2===0&&hiss(t,.08,.14,1500));if(wild&&q%4===2)hiss(t,.09,.14,1700);
+ if(intro)return e;
+ const k=m.at[s];if(k){const f=mid(k[0]-(low?12:0)),d=k[1]*e;
+  if(l===0){tone(t,f,Math.min(.34,d*1.1),.17,'square');tone(t,f*2,.12,.05);if(z%2)tone(t+e/2,f/2,.2,.07)}
+  if(l===1){tone(t,f,Math.max(.3,d*1.1),.24);tone(t,f*2,.1,.07,'square');tone(t+.004,f*3,.05,.04,'sine');if(z%2)brass(t,f/2,d*.95,.075,1300)}
+  if(l===2){brass(t,f,d*.98,.13,low?1300:2400);if(z===3)brass(t,f*2,d*.98,.04,3200);if(z%2)tone(t,f/2,d,.09,'triangle')}}
+ if(z%2&&q%2===0)tone(t,mid(ro+[24,36,48,36][q/2%4]+(l===2&&q%8===4?1:0)),.1,.045,'square');
+ return e*(wild?.94:1)}
+/* Vor dem Kampf, solange die Ansage zu sehen ist: Herzschlag und ein lauernder Bass */
+function lurk(t,l,n){const e=60/[112,118,126][l]/4,q=n%16;if(q===0||q===3)taiko(t,q?.3:.5,90);if(q===8)brass(t,mid([38,38,26][l]+(n>>4)%2),e*7,.14,420);if(q%4===2)tone(t,mid(62+[0,1,3,1][(n>>2)%4]),.12,.06,'triangle');if(q%2)hiss(t,.02,.03,8000);return e}
+const musNow=()=>boAsk?'a'+boAsk.l:mode==='play'&&BOSS&&!BOSS.won?P[0].alive?(count>0?'i':'b')+BOSS.l:'q0':'';let musAt='';
 function music(){if(!A||A.state!=='running')return;if(nextT<A.currentTime-.3)nextT=A.currentTime+.05;
+ const mu=musNow();if(mu!==musAt){if(mu||musAt)beat=0;musAt=mu}
+ if(mu){while(nextT<A.currentTime+.15){const l=+mu[1],k=mu[0];nextT+=k==='q'||paused?.1:k==='a'?lurk(nextT,l,beat++):battle(nextT,l,beat++,k==='i',!!BOSS?.weak)}return}
  while(nextT<A.currentTime+.15){const s=beat%64,t=nextT,play=mode==='play'&&!paused;
   if(play||s%4===0){if(s%4===0)tone(t,150,.16,.5,'sine',45);if(play&&s%8===4)hiss(t,.12,.16,1800);if(play&&s%2)hiss(t,.03,.07,7000)}
   if(s%2===0)tone(t,mid(BASS[s>>2]+(s%4?12:0)),.17,.17,'sawtooth');
@@ -2340,5 +2373,5 @@ $('navdu').hidden=$('dustart').hidden=!WEB;
 if(WEB&&save.duel){const t=setInterval(()=>{if(!uid0||!room)return;clearInterval(t);if(save.duel&&!DU)duOpen(save.duel)},200)}
 
 menu();requestAnimationFrame(frame);
-if(location.protocol==='file:')self.__t={simB:sim,prune,get camX(){return camX},BOS,bossShow,bossRoll,bossAt,runSolo,bossFig,get BOSS(){return BOSS},set boAt(v){if(boAsk)boAsk.at=v},set boNext(v){boNext=v},loTick,loDraw,loCfg,loId,loPer,loEnd,loSt,loAlt,get LO(){return LO},get LR(){return LR},loRead,SETS,POTS,item,packPic,get AK(){return AK},akNow,akItems,akRun,akBid,akTalk,AKT,AKL,openChill,GARTEN,HALLE,get DU(){return DU},wkAt,cPos:(x,y)=>[(x-cCam)*cS,y*cS+cTop],get KM(){return KM},duStep,get duOut(){return duOut},get EV(){return EV},get RUNEV(){return RUNEV},evMark,EVT,get accs(){return accs},get mp(){return mp},seats,others,cOther,rude,me,bub,get cg(){return cg},pull,SLOT,PAIR,RAR,RN,SHOP,icon,figure,tsd,dress,set flat(v){flat=v},set g(v){g=v||G},step,draw,grow,crumble,newLevel,box,get L(){return L},set time(v){time=v},get time(){return time},begin,save,sim,get P(){return P},get mode(){return mode},newP,botRun(seed){newLevel(seed);P=[Object.assign(newP('#fff','',0),{bot:true})];mode='play';count=0;time=0;endT=0;camX=0;let i=0;while(P[0].alive&&i<120*120){sim(S);if(i++%120===0)prune()}return[Math.round(P[0].x),P[0].why]}};
+if(location.protocol==='file:')self.__t={BMUS,battle,lurk,musNow,get musAt(){return musAt},set snd([a,o,n]){A=a;out=o;noise=n},get snd(){return[A,out,noise]},simB:sim,prune,get camX(){return camX},BOS,bossShow,bossRoll,bossAt,runSolo,bossFig,get BOSS(){return BOSS},set boAt(v){if(boAsk)boAsk.at=v},set boNext(v){boNext=v},loTick,loDraw,loCfg,loId,loPer,loEnd,loSt,loAlt,get LO(){return LO},get LR(){return LR},loRead,SETS,POTS,item,packPic,get AK(){return AK},akNow,akItems,akRun,akBid,akTalk,AKT,AKL,openChill,GARTEN,HALLE,get DU(){return DU},wkAt,cPos:(x,y)=>[(x-cCam)*cS,y*cS+cTop],get KM(){return KM},duStep,get duOut(){return duOut},get EV(){return EV},get RUNEV(){return RUNEV},evMark,EVT,get accs(){return accs},get mp(){return mp},seats,others,cOther,rude,me,bub,get cg(){return cg},pull,SLOT,PAIR,RAR,RN,SHOP,icon,figure,tsd,dress,set flat(v){flat=v},set g(v){g=v||G},step,draw,grow,crumble,newLevel,box,get L(){return L},set time(v){time=v},get time(){return time},begin,save,sim,get P(){return P},get mode(){return mode},newP,botRun(seed){newLevel(seed);P=[Object.assign(newP('#fff','',0),{bot:true})];mode='play';count=0;time=0;endT=0;camX=0;let i=0;while(P[0].alive&&i<120*120){sim(S);if(i++%120===0)prune()}return[Math.round(P[0].x),P[0].why]}};
 }</script></body></html>
