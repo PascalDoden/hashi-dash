@@ -175,19 +175,19 @@ function bot(p){const v=p.vx||330;p.k.up=true;p.k.down=false;
  if(!p.ground&&p.jumps<2&&p.vy>330){const next=L.roofs.find(r=>r.x+r.w>p.x+10);if(next&&p.x<next.x-8){const h=Math.max(0,next.y-p.y),t=(-p.vy+Math.sqrt(p.vy*p.vy+2*GRAV*h))/GRAV;if(p.x+v*t<next.x+10||p.y>next.y-24)p.buf=.05}}}
 /* ---------- Ablauf ---------- */
 const COL=['#ff6b57','#7ff0d2','#b9a2ff'];let kind='solo',seedNow=1;
-function begin(k,seed,l=lvl){askLv(null);cBack=false;leaveChill();lvl=l;kind=k;seedNow=seed;newLevel(seed,l);fx=[];deepT=0;time=0;endT=0;paused=false;count=3;mode='play';evCalc();RUNEV=k==='solo'||k==='net'?EV:null;chTick();RUNCH=(k==='solo'||k==='net')&&chOk(CH)&&!chMine().got?CH:null;
+function begin(k,seed,l=lvl,boss=null){askLv(null);bossHide();BOSS=boss;cBack=false;leaveChill();lvl=l;kind=k;seedNow=seed;newLevel(seed,l);fx=[];deepT=0;time=0;endT=0;paused=false;count=3;mode='play';evCalc();RUNEV=k==='solo'||k==='net'?EV:null;chTick();RUNCH=(k==='solo'||k==='net')&&chOk(CH)&&!chMine().got?CH:null;
  P=k==='local2'||k==='local3'?COL.slice(0,k==='local2'?2:3).map((c,i)=>newP(c,'Player '+(i+1),i)):[dress(newP('',save.nick||'You',0))];
  /* Jedes Powerup geht nur einmal pro Runde. Gekaufte sind in jeder Runde wieder voll */
  if(DU)P[0].dashN=P[0].bellN=P[0].wingN=0;
  else if(k==='solo'||k==='net'){P[0].dashN=perRun('w');P[0].bellN=perRun('b');P[0].wingN=perRun('l')}
  for(const p of P)p.vx=baseV(0);camX=-W*(P.length>1?.5:.16);$('menu').hidden=$('over').hidden=true;$('sound').hidden=false;$('touch').className='on';$('sound').className='play';document.activeElement?.blur();audio()}
 function scene(){newLevel(7+Math.floor(Math.random()*999));P=[Object.assign(dress(newP('','',0)),{bot:true})];count=time=endT=0;fx=[];camX=-W*.68}
-function menu(){mode='menu';paused=false;scene();$('menu').hidden=false;$('over').hidden=true;$('touch').className='';$('sound').className='';$('vchill').hidden=true;if(!cBack)leaveChill();drawMenu()}
+function menu(){mode='menu';paused=false;bossHide();BOSS=null;scene();$('menu').hidden=false;$('over').hidden=true;$('touch').className='';$('sound').className='';$('vchill').hidden=true;if(!cBack)leaveChill();drawMenu()}
 let overAt=0;
 function finish(){mode='over';$('oev').textContent=$('och').textContent='';$('oevb').hidden=$('ochb').hidden=true;$('touch').className='';$('sound').className='';$('over').hidden=false;const me=P[0];
- if(kind==='solo'||kind==='net'){const lv=level(save.xp);const gain=earn(me);evEarn(me);chEarn(me);save.sparks+=gain;save.coins+=gain;save.runs++;save.dist+=Math.max(0,Math.floor(me.x/12));save.mc=Math.max(save.mc,me.mc);save.xp+=score(me);const mt=mOf(me);save.top=[...save.top,[mt,lvl]].sort((a,b)=>b[0]-a[0]).slice(0,5);const nl=level(save.xp);$('olv').textContent=nl>lv?'Level up! You’re now level '+nl+'!':'';const rec=mt>save.hs[lvl];if(rec)save.hs[lvl]=mt;save.best=Math.max(...save.hs);wkRoll();const wrec=mt>save.wk.m[lvl];if(wrec)save.wk.m[lvl]=mt;store();
-  $('ot').textContent=rec?'New record on '+LV[lvl]+'!':wrec?'Your best run this week!':'Flame out';$('os').textContent=me.why+'. '+tsd(mt)+' m'+(kind==='net'?'':', '+tsd(score(me))+' points')+'. '+me.sp+' Sparks collected, on '+LV[lvl]+' they count '+mulT(lvl)+(RUNEV?.x>1?', doubled with the event bonus':'')+': '+gain+' Sparks for you.'+(l=>l.length?' Left: '+l.join(', ')+'.':'')(EXTRA.filter(q=>!hasP(q[0])&&save[q[0]]>0).map(q=>save[q[0]]+'x '+q[1]))}
- else{const s=[...P].sort((a,b)=>mOf(b)-mOf(a));$('ot').textContent=mOf(s[0])===mOf(s[1])?'Same distance!':s[0].name+' wins!';$('os').textContent=$('olv').textContent=''}
+ if(kind==='solo'||kind==='net'){const lv=level(save.xp),bt=bossEnd(me);const gain=earn(me);evEarn(me);chEarn(me);save.sparks+=gain;save.coins+=gain;save.runs++;save.dist+=Math.max(0,Math.floor(me.x/12));save.mc=Math.max(save.mc,me.mc);save.xp+=score(me);const mt=mOf(me);save.top=[...save.top,[mt,lvl]].sort((a,b)=>b[0]-a[0]).slice(0,5);const nl=level(save.xp);$('olv').textContent=nl>lv?'Level up! You’re now level '+nl+'!':'';const rec=mt>save.hs[lvl];if(rec)save.hs[lvl]=mt;save.best=Math.max(...save.hs);wkRoll();const wrec=mt>save.wk.m[lvl];if(wrec)save.wk.m[lvl]=mt;store();
+  $('ot').textContent=bt||(rec?'New record on '+LV[lvl]+'!':wrec?'Your best run this week!':'Flame out');if(bt&&(rec||wrec))$('olv').textContent=(rec?'New record on '+LV[lvl]+'! ':'Your best run this week! ')+$('olv').textContent;$('os').textContent=me.why+'. '+tsd(mt)+' m'+(kind==='net'?'':', '+tsd(score(me))+' points')+'. '+me.sp+' Sparks collected, on '+LV[lvl]+' they count '+mulT(lvl)+(RUNEV?.x>1?', doubled with the event bonus':'')+': '+gain+' Sparks for you.'+(l=>l.length?' Left: '+l.join(', ')+'.':'')(EXTRA.filter(q=>!hasP(q[0])&&save[q[0]]>0).map(q=>save[q[0]]+'x '+q[1]))}
+ else{$('obo').textContent='';const s=[...P].sort((a,b)=>mOf(b)-mOf(a));$('ot').textContent=mOf(s[0])===mOf(s[1])?'Same distance!':s[0].name+' wins!';$('os').textContent=$('olv').textContent=''}
  $('again').firstChild.textContent=kind==='net'?'New race for everyone':'Again';overAt=performance.now();if(kind==='net')send(false);ranks();if(DU)duFin(DU.d.m?mOf(me):score(me))}
 function ranks(){const ol=$('ol');ol.textContent='';let l=[];
  if(kind==='net')l=others().filter(o=>o.r===round).map(o=>[o.n+(o.a?' (still running)':''),o.s]);
@@ -261,7 +261,7 @@ function drawMenu(){if(view!=='slots')settle();
  $('purse').textContent=tsd((+save.coins||0)-pend)+' Sparks';
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===view));
  $('vslots').hidden=view!=='slots';$('vinv').hidden=view!=='inv';$('vshop').hidden=view!=='shop';$('vcode').hidden=view!=='code';$('vmod').hidden=view!=='mod';$('vfr').hidden=view!=='friends';$('vev').hidden=view!=='event';$('vrk').hidden=view!=='rank';if(view==='rank')drawRk();evHead();if(view==='event')drawEv();$('vcol').hidden=view!=='coll';drawCol();$('vlot').hidden=view!=='lotto';if(view==='lotto'){loTick();drawLo()}$('vkey').hidden=view!=='keys';drawKeys();$('vduel').hidden=view!=='duel';drawDl();drawCh();$('evb').inert=view!=='start';if(view==='friends')drawFr();$('vtrade').hidden=view!=='trade';if(view!=='trade')queueMicrotask(closeMarket);$('sound').hidden=view!=='start';$('vstart').inert=document.querySelector('#menu nav').inert=view!=='start';
- $('pname').textContent=save.nick||'No name';accHead();$('card').dataset.p=save.p;
+ $('pname').textContent=save.nick||'No name';accHead();drawBob();$('card').dataset.p=save.p;
  const l=level(save.xp),lo=150*(l-1)**2,hi=150*l*l;$('plev').textContent='Level '+l+', '+(hi-save.xp)+' XP to level '+(l+1);$('bar').firstChild.style.width=(save.xp-lo)/(hi-lo)*100+'%';
  $('stats').innerHTML=[...LV.map((t,i)=>['Record '+t,save.hs[i],' m']),['Runs',save.runs],['Best combo',save.mc],['Metres',save.dist],['Total Sparks',save.sparks],['XP',save.xp],['Trades',save.trades],['Auctions won',save.auw],["Lotteries won",save.lowin],['Collection',colN()]].map(([a,b,u=''])=>`<div><dt>${a}</dt><dd>${+b||0}${u}</dd></div>`).join('');
  $('top').innerHTML=save.top.length?save.top.map((v,i)=>`<li><span>Place ${i+1} (${LV[v[1]]||LV[0]})</span><span>${tsd(+v[0]||0)} m</span></li>`).join(''):'<li>No runs yet. The very first one counts!</li>';
@@ -345,13 +345,55 @@ function spin(){if(spinT)return;const b=bet();audio();
  spinT=setTimeout(()=>{const w=o.x;settle();if(mode!=='menu')return;drawMenu();if(view==='slots'&&w)sfx(w>1?'bell':'spark',5)},ms[2]+120);
  drawMenu()}
 const rs=()=>Math.floor(Math.random()*1e9);
+/* ---------- Bosse ----------
+   Vor einem Lauf allein taucht manchmal ein Boss auf: frühestens im 3. Lauf nach dem letzten, spätestens im 14., dazwischen
+   zufällig, im Schnitt etwa alle 8 Läufe. Schwere Bosse sind am seltensten. Man läuft auf der Stufe des Bosses, und wie weit er
+   kommt (d in Metern), steht vorher fest: Wer weiter läuft, gewinnt. Er hält sich in der Nähe, damit man ihn sieht.
+   save.bo: n Läufe seit dem letzten Boss, w Siege und f Niederlagen je Stufe. */
+const BOS=[{n:'Roof Thief Taro',p:.55,d:[900,1600],r:150,z:1.08,look:{c:'#7d8aa5',f:0,hat:0,o:{e:0,m:10,i:1,s:1,r:5,n:0}}},
+ {n:'Masked Warrior Hayato',p:.3,d:[2800,4200],r:500,z:1.4,look:{c:'#8d5cff',f:0,hat:17,o:{e:0,m:9,i:13,s:1,r:0,n:2}}},
+ {n:'Night Lord Kagemaru',p:.15,d:[10000,11500],r:1000,z:1.85,look:{c:'#e0243a',f:0,hat:0,o:{e:0,m:0,i:9,s:6,r:8,n:1}}}];
+const BTI=[[1,'Boss Fighter'],[5,'Boss Hunter'],[10,'Boss Slayer'],[25,'Night Legend']],bTitle=n=>BTI.filter(q=>n>=q[0]).pop()?.[1]||'';
+{const q=save.bo&&typeof save.bo==='object'?save.bo:{},l=a=>[0,1,2].map(i=>Math.max(0,Math.floor(+a?.[i]||0)));save.bo={n:Math.max(0,Math.floor(+(q.n??5)||0)),w:l(q.w),f:l(q.f)}}
+let BOSS=null,boAsk=null,boNext=-1;
+const bossRoll=()=>{const b=save.bo;if(boNext>=0){const l=boNext;boNext=-1;return l}if((save.runs|0)<2||self.__t&&!self.__bo)return-1;b.n++;const hit=b.n>=14||b.n>=3&&Math.random()<.13;store();if(!hit)return-1;let q=Math.random();for(let l=2;l>0;l--){if(q<BOS[l].p)return l;q-=BOS[l].p}return 0};
+/* Jeder Lauf allein startet hier. l ist die Stufe, die sich der Spieler ausgesucht hat */
+function runSolo(l){const b=bossRoll();if(b<0)return begin('solo',rs(),l);askLv(null);save.bo.n=0;store();bossShow(b,l)}
+function bossShow(l,own){const B=BOS[l];boAsk={l,own,at:performance.now()};$('bobox').dataset.l=l;$('bon').textContent=B.n;$('bol').textContent=['Easy boss','Normal boss','Hard boss'][l];
+ $('bop').textContent='Run further than the boss to win. '+(l===2?'The boss always gets past '+tsd(B.d[0])+' m.':'The boss makes it '+tsd(B.d[0])+' until '+tsd(B.d[1])+' m.')+' You both run on '+LV[l]+'.';$('bor').textContent='Reward: '+tsd(B.r)+' Sparks';
+ $('vboss').hidden=false;$('menu').inert=$('over').inert=true;audio();sfx('boss');$('bogo').focus({preventScroll:true})}
+const bossHide=()=>{if(!boAsk)return;boAsk=null;$('vboss').hidden=true;$('menu').inert=$('over').inert=false};
+/* Kurz warten, damit der letzte Tipp aufs Spiel nicht schon hier zählt */
+const bossPick=fight=>{const a=boAsk;if(!a||performance.now()-a.at<(calm?300:1250))return;bossHide();if(!fight)return begin('solo',rs(),a.own);const[x,y]=BOS[a.l].d;begin('solo',rs(),a.l,{l:a.l,own:a.own,d:x+Math.floor(Math.random()*(y-x+1)),x:90,y:410,run:0,ph:Math.random()*6,out:0,won:false})};
+$('bogo').onclick=()=>bossPick(true);$('bono').onclick=()=>bossPick(false);
+addEventListener('keydown',e=>{if(!boAsk)return;if(e.key==='Escape'){e.preventDefault();bossPick(false)}else if(e.key==='Tab'){e.preventDefault();(document.activeElement===$('bogo')?$('bono'):$('bogo')).focus()}else if(e.repeat)e.preventDefault();e.stopImmediatePropagation()},true);
+/* Wo der Boss an der Stelle x ist: Er springt über Lücken und Hindernisse und rutscht unter allem durch, was hängt */
+const BLOW=['tuch','rabe'],BUP={fass:0,spitz:24,feuer:112,ballen:44,pendel:96,hammer:112,drachen:130,dampf:112};
+function bossAt(x){let i=0;while(i<L.roofs.length-1&&L.roofs[i+1].x+30<=x)i++;const a=L.roofs[i],b=L.roofs[i+1];if(!a)return{y:410,low:false,air:false,vy:0};const A=a.x+a.w-24,ay=a.y0??a.y;
+ if(b&&x>A){const B=b.x+30,t=Math.min(1,(x-A)/Math.max(1,B-A));return{y:ay+((b.y0??b.y)-ay)*t-(60+(B-A)*.16)*4*t*(1-t),low:false,air:true,vy:t-.5}}
+ let up=0,vy=0,low=false;for(const o of L.obs){if(o.gone||o.t==='glas'||o.x<x-330||o.x>x+330)continue;const w=o.w||0,c=o.x+w/2,e=Math.abs(x-c);if(BLOW.includes(o.t)){if(e<w/2+52)low=true;continue}const q=w/2+105,k=(BUP[o.t]||o.h)+48;if(e<q){const t=(x-c+q)/(2*q),h=k*4*t*(1-t);if(h>up){up=h;vy=t-.5}}}
+ return{y:ay-up,low:low&&up<8,air:up>=8,vy}}
+function bossStep(d){const b=BOSS,p=P[0],D=b.d*12;for(const q of L.roofs)q.y0??=q.y;if(b.say>0)b.say-=d;
+ if(b.out){b.out+=d;b.vy+=1500*d;b.y+=b.vy*d;b.x+=120*d}
+ else{const om=Math.min(560,W*.56),rest=D-b.x,off=rest<4200?om*.7:om*(.76+.24*Math.sin(time*.4+b.ph)),v=baseV(b.x),to=p.alive?p.x+off:b.x+300;b.x+=(v+Math.max(-v*.3,Math.min(v*.45,(to-b.x)*.9)))*d;b.run+=v*d/26;
+  if(rest<3600&&!b.weak){b.weak=true;b.say=2.4}const q=bossAt(b.x),u=1150*d;b.y+=Math.max(-u,Math.min(u,q.y-b.y));b.low=q.low;b.air=q.air;b.up=q.vy;
+  if(b.x>=D||mOf(p)>b.d){b.out=.001;b.vy=-520;b.say=2.4;sfx('crack');sfx('drum');puff(b.x,b.y-40,BOS[b.l].look.c,30)}}
+ if(p.alive&&mOf(p)>b.d)bossWin()}
+function bossWin(){const b=BOSS;if(!b||b.won)return;b.won=true;b.say=3;const R=BOS[b.l].r,t=bTitle(save.bo.w[2]);save.bo.w[b.l]++;save.coins+=R;save.sparks+=R;b.title=bTitle(save.bo.w[2])!==t?bTitle(save.bo.w[2]):'';store();sfx('win');
+ for(let i=0;i<70;i++)fx.push({x:P[0].x+(Math.random()-.3)*420,y:P[0].y-60-Math.random()*170,c:['#ffd76b','#ff6b57','#7ff0d2','#fff3e2'][i%4],l:1.6,vx:P[0].vx+(Math.random()-.5)*260,vy:-Math.random()*320})}
+/* Ergebnis nach dem Lauf */
+function bossEnd(me){const b=BOSS;$('obo').textContent='';$('obo').className='';if(!b)return'';if(mOf(me)>b.d)bossWin();const B=BOS[b.l];if(!b.won){save.bo.f[b.l]++;$('obo').textContent=B.n+' made it '+tsd(b.d)+' m, you made it '+tsd(mOf(me))+' m. You’ll get them next time!';return'The boss got further!'}
+ $('obo').className='win';$('obo').textContent=B.n+' only made it '+tsd(b.d)+' m. You get '+tsd(B.r)+' extra Sparks!'+(b.title?' Your new title: '+b.title+'.':b.l===2?' Hard bosses beaten: '+save.bo.w[2]+'.':'');return'Boss beaten!'}
+let bobKey='';function drawBob(){const w=save.bo.w,key=JSON.stringify(w);if(key===bobKey)return;bobKey=key;const t=bTitle(w[2]),nx=BTI.find(q=>w[2]<q[0]);
+ $('bob').innerHTML=`<h3>Your bosses</h3><ul>${BOS.map((b,l)=>`<li class="${w[l]?'on':''}" style="--c:${['#7ff0d2','#ffd76b','#ff6b57'][l]}"><canvas width="168" height="168" aria-hidden="true"></canvas><small>${b.n}</small><small>${LV[l]}</small><b>${w[l]}x</b><small>beaten</small></li>`).join('')}</ul><p>${t?`Your title: <b>${t}</b>. `:''}${nx?`For the title “${nx[1]}”, still to beat: ${nx[0]-w[2]} ${nx[0]-w[2]===1?'hard boss':'hard bosses'}.`:'That’s as high as it gets!'}</p>`;
+ $('bob').querySelectorAll('canvas').forEach((c,l)=>{const q=c.getContext('2d'),z=[2.1,1.62,1.02][l];g=q;flat=true;try{q.setTransform(z,0,0,z,l===2?84:76,156);bossFig({l,x:0,y:0,run:.9});if(!w[l]){q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='source-atop';q.fillStyle='#4b2a5c';q.fillRect(0,0,168,168)}}finally{g=G;flat=false}})}
 /* Vor jedem Spiel wird gefragt, wie schwer es sein soll. askLv(null) schließt das Fenster */
 let lvGo=null;function askLv(go){const open=!!go,was=!!lvGo;lvGo=go;$('vlvl').hidden=!open;$('menu').inert=$('over').inert=open;if(open)$('vlvl').querySelector(`[data-l="${save.lvl||0}"]`).focus();else if(was)(mode==='over'?$('again'):$('solo')).focus()}
 $('vlvl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return e.target===$('vlvl')&&askLv(null);const go=lvGo;askLv(null);if(b.dataset.l&&go){save.lvl=+b.dataset.l;store();go(save.lvl)}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&lvGo)askLv(null)});
-for(const[id,k]of[['solo','solo'],['two','local2'],['three','local3']])$(id).onclick=()=>askLv(l=>begin(k,rs(),l));
-$('olvl').onclick=()=>askLv(l=>kind==='net'?startNet(l):begin(kind,rs(),l));
-$('again').onclick=()=>kind==='net'?startNet(lvl):begin(kind,rs(),lvl);$('back').onclick=menu;
+for(const[id,k]of[['solo','solo'],['two','local2'],['three','local3']])$(id).onclick=()=>askLv(l=>k==='solo'?runSolo(l):begin(k,rs(),l));
+$('olvl').onclick=()=>askLv(l=>kind==='net'?startNet(l):kind==='solo'?runSolo(l):begin(kind,rs(),l));
+$('again').onclick=()=>kind==='net'?startNet(lvl):kind==='solo'?runSolo(BOSS?BOSS.own:lvl):begin(kind,rs(),lvl);$('back').onclick=menu;
 /* ---------- Chat ----------
    Nachrichten reisen in den Anwesenheitsdaten mit, gespeichert wird nichts. Der Wortfilter läuft beim Senden und
    noch einmal beim Empfangen, damit auch eine veränderte Seite nichts durchbringt.
@@ -443,7 +485,7 @@ function drawEv(){if(view!=='event'||mode!=='menu')return;const v=evMine(),key=J
  ${evTop(EV).length?`<h3>Best of the pass</h3><div class="tls evbest">${evTops(EV)}</div>`:''}<p>${T.many} appear now and then on the track, solo and in online races. There are a few more on Hard. ${EV.g===1?'Each one is a level.':EV.g+' '+T.many+' are one level.'} Whatever you reach by the end is yours to keep.</p>`);
  paint(el);el.scrollTop=top;$('evtr').scrollLeft=was;if(evSee){evSee=false;evTo(o[0]||l||1,1)}}
 const evTo=(n,now)=>{const t=$('evtr'),c=t?.querySelectorAll('li')[n-1];if(c)t.scrollTo({left:c.offsetLeft-t.clientWidth/2+c.offsetWidth/2,behavior:now||calm?'auto':'smooth'})};
-$('vev').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!EV)return;const v=evMine(),d=b.dataset;if(b.id==='evgo')return askLv(l=>{view='start';begin('solo',rs(),l)});
+$('vev').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!EV)return;const v=evMine(),d=b.dataset;if(b.id==='evgo')return askLv(l=>{view='start';runSolo(l)});
  if(d.go){const t=$('evtr');return+d.go?t.scrollBy({left:d.go*t.clientWidth*.8,behavior:calm?'auto':'smooth'}):evTo(evLv(v,EV)||1)}
  const o=evOpen(v,EV),l=b.id==='evall'?o:o.filter(n=>n===+d.claim);if(!l.length||save.ev?.id!==EV.id)return;e.stopPropagation();v.got.push(...l);const x=evPay(l.map(n=>EV.p[n-1]));audio();sfx('bell');toast(l.length===1?'Level '+l[0]+' claimed!':l.length+' rewards claimed!',x);($('vev').querySelector('[data-claim]')||$('evgo')).focus({preventScroll:true})});
 let evWait=true;setTimeout(()=>{evWait=false;drawEv()},10000);
@@ -635,8 +677,8 @@ const wkOf=(o,k)=>o?.w?.k===k?o.w.m:o?.l?.k===k?o.l.m:[0,0,0],wkPr=p=>({w:wkCl(p
 let scores={},scReady=false,rkT=0,rkW=0,rkKey='',rkDel='';const scBusy=new Set,scAt={},scN=v=>Math.floor(num(+v||0,0,200000)),sc3=a=>[0,1,2].map(i=>scN(Array.isArray(a)?a[i]:0)),scCut=(o,i,v)=>!!o&&!!v&&o.cut[i].includes(v),scMine=()=>sc3(save.hs);
 const banOf=i=>{if(i===uid0)return save.p;const p=lOn().find(p=>p.by===i);return p?banP(p):scores[i]?.b??seen[i]?.b??0};
 /* Kurzprofil: Stufe, Zähler und Aussehen. Kommt aus der Lobby und wird bei den Rekorden mitgespeichert */
-const pfMine=()=>({x:save.xp|0,r:save.runs|0,m:save.mc|0,d:save.dist|0,t:save.trades|0,a:save.auw|0,k:colN(),c:save.skin,f:save.f,h:save.h,o:PARTS.map(k=>save[k])});
-const pfCl=q=>{if(!q||typeof q!=='object')return null;const n=(v,m)=>Math.floor(num(v,0,m));return{x:n(q.x,1e9),r:n(q.r,1e7),m:n(q.m,1e5),d:n(q.d,1e9),t:n(q.t,1e6),a:n(q.a,1e6),k:n(q.k,COLL.length),c:n(q.c,SKINS.length-1),f:n(q.f,1),h:n(q.h,HATS.length-1),o:PARTS.map((k,i)=>n(Array.isArray(q.o)?q.o[i]:0,RAR[k].length-1))}};
+const pfMine=()=>({x:save.xp|0,r:save.runs|0,m:save.mc|0,d:save.dist|0,t:save.trades|0,a:save.auw|0,b:save.bo.w,k:colN(),c:save.skin,f:save.f,h:save.h,o:PARTS.map(k=>save[k])});
+const pfCl=q=>{if(!q||typeof q!=='object')return null;const n=(v,m)=>Math.floor(num(v,0,m));return{x:n(q.x,1e9),r:n(q.r,1e7),m:n(q.m,1e5),d:n(q.d,1e9),t:n(q.t,1e6),a:n(q.a,1e6),b:[0,1,2].map(i=>n(Array.isArray(q.b)?q.b[i]:0,1e5)),k:n(q.k,COLL.length),c:n(q.c,SKINS.length-1),f:n(q.f,1),h:n(q.h,HATS.length-1),o:PARTS.map((k,i)=>n(Array.isArray(q.o)?q.o[i]:0,RAR[k].length-1))}};
 /* Was dieses Gerät schon gesehen hat, bleibt sichtbar, auch wenn der Spieler und der Mod offline sind.
    Einträge zählen nur für die eigene Anzeige und werden nie an andere weitergegeben. */
 const SEEN='laternenlauf-seen2';let seen={};function seenLoad(){if(!WEB)try{const q=JSON.parse(localStorage.getItem(SEEN)||'{}');for(const i in q)if(okId(i)&&q[i]&&typeof q[i]==='object')seen[i]={n:nameOf(q[i].n),s:sc3(q[i].s),wk:wkArr(wkCl(q[i].wk)),lw:wkArr(wkCl(q[i].lw)),b:num(q[i].b,0,PROFS.length-1)|0,pf:pfCl(q[i].pf),reg:q[i].reg?1:0,at:+q[i].at||0}}catch(e){}}
@@ -711,8 +753,8 @@ addEventListener('keydown',e=>{if(!ovOn())return;if(mode==='play')return ovClose
 document.addEventListener('click',e=>{const b=e.target.closest?.('button,[data-pv]');if(!b?.dataset.pv)return;e.stopPropagation();e.preventDefault();openPv(b.dataset.pv)},true);
 function openPv(id){if(!okId(id)||mode==='play')return;pvId=id;pvKey='';pvSure=false;$('pvm').hidden=true;ovShow('vpv');drawPv();$('pvx').focus()}
 function drawPv(){if(!pvId||$('vpv').hidden)return;const id=pvId,me=id===uid0,l=lOn().find(p=>p.by===id&&p.presence?.pf)||lOn().find(p=>p.by===id),w=me?null:whereIs(id),q=scores[id],z=seen[id],pf=me?pfCl(pfMine()):pfCl(l?.presence?.pf)||q?.pf||z?.pf||null,hs=scNew(id,me?save.hs:l?.presence?.hm||z?.s),fr=save.fr.find(f=>f.id===id),ask=asks().includes(id),n=me?nameOf(save.nick):nameOn(id)!=='Gast'?nameOn(id):seenOk(id)?z.n:'Gast',b=banOf(id);
- pvPf=pf;const key=JSON.stringify([id,w,pf,hs,fr,ask,n,b,isBlk(id),isBan(id),pvSure,!!uid0]);if(key===pvKey)return;pvKey=key;$('pvc').dataset.p=b;$('pvn').textContent=n;$('pvw').textContent=me?'That’s you':isBan(id)?'Banned':w?'Online: '+PLACE[w]:'Offline';$('pvl').textContent=pf?'Level '+level(pf.x):'';
- $('pvs').innerHTML=[...LV.map((t,i)=>['Record '+t,hs[i],' m']),...(pf?[['Runs',pf.r],['Best combo',pf.m],['Metres',pf.d],['Trades',pf.t],['Auctions won',pf.a],['XP',pf.x],...(pf.k?[['Collection',pf.k]]:[])]:[])].map(([a,b,u=''])=>`<div><dt>${a}</dt><dd>${tsd(+b||0)}${u}</dd></div>`).join('');
+ pvPf=pf;const key=JSON.stringify([id,w,pf,hs,fr,ask,n,b,isBlk(id),isBan(id),pvSure,!!uid0]);if(key===pvKey)return;pvKey=key;$('pvc').dataset.p=b;$('pvn').textContent=n;$('pvw').textContent=me?'That’s you':isBan(id)?'Banned':w?'Online: '+PLACE[w]:'Offline';$('pvl').textContent=pf?'Level '+level(pf.x)+(bTitle(pf.b[2])?', '+bTitle(pf.b[2]):''):'';
+ $('pvs').innerHTML=[...LV.map((t,i)=>['Record '+t,hs[i],' m']),...(pf?[['Runs',pf.r],['Best combo',pf.m],['Metres',pf.d],['Trades',pf.t],['Auctions won',pf.a],['Bosses beaten',pf.b[0]+pf.b[1]+pf.b[2]],['Hard bosses',pf.b[2]],['XP',pf.x],...(pf.k?[['Collection',pf.k]]:[])]:[])].map(([a,b,u=''])=>`<div><dt>${a}</dt><dd>${tsd(+b||0)}${u}</dd></div>`).join('');
  patch($('pva'),me||!uid0?'':(isBlk(id)?'':`<button class="main" data-pa="dm" data-k2="dm">Message</button>`+(fr?.ok?'<button disabled>You’re friends</button>':fr?'<button disabled>Request sent</button>':`<button data-pa="fr" data-k2="fr">${ask?'Accept friend request':'Add as friend'}</button>`)+(fr?.ok&&PGO[w]&&mode==='menu'?`<button data-pa="go" data-k2="go">${PGO[w]}</button>`:''))+(WEB&&w&&mode!=='play'&&!isBlk(id)?`<button data-pa="du" data-k2="du" ${w==='duell'||duBusy()?'disabled':''}>${w==='duell'?'In a duel right now':'Challenge to a duel'}</button>`:'')+`<button data-pa="blk" data-k2="blk">${isBlk(id)?'Unblock':pvSure?'Really block?':'Block'}</button>`)}
 $('pvx').onclick=()=>ovClose();
 $('pva').onclick=e=>{const a=e.target.closest('button')?.dataset.pa,id=pvId;if(!a||!id)return;const say=t=>{$('pvm').textContent=t;$('pvm').hidden=false};
@@ -835,7 +877,7 @@ $('cform').onsubmit=async e=>{e.preventDefault();$('cgo').disabled=true;$('cmsg'
 
 function drawMod(){if(!owner)return;$('vmod').innerHTML=`<div class="bar"><h2>Mod area</h2><button class="x" data-v="start" aria-label="Close">X</button></div><div id="mwrap"><div id="mnav" role="group" aria-label="Sections">${MODS.map(([t,l])=>`<b>${t}</b>`+l.map(([i,n,[k,j]])=>`<button data-mg="${i}"><canvas data-k="${k}" data-i="${j}"></canvas>${n}</button>`).join('')).join('')}</div><div>
 <section data-ms="rang">${rkBox()}</section><section data-ms="los">${loBox()}</section><section data-ms="chal">${chBox()}</section><section data-ms="event">${evBox()}</section>
-<section data-ms="geben"><div class="box"><h3>Give to myself</h3><div class="f"><label>Sparks<input id="gc" type="number" min="0" max="1000000" value="1000"></label><label>XP<input id="gx" type="number" min="0" max="1000000" value="0"></label><label>Extra gust<input id="gw" type="number" min="0" max="99" value="0"></label><label>Extra glass bell<input id="gb" type="number" min="0" max="99" value="0"></label><label>Extra wing flap<input id="gl" type="number" min="0" max="99" value="0"></label></div><div class="row"><button id="gcgo">Give to me</button></div>
+<section data-ms="geben"><div class="box"><h3>Give to myself</h3><div class="f"><label>Sparks<input id="gc" type="number" min="0" max="1000000" value="1000"></label><label>XP<input id="gx" type="number" min="0" max="1000000" value="0"></label><label>Extra gust<input id="gw" type="number" min="0" max="99" value="0"></label><label>Extra glass bell<input id="gb" type="number" min="0" max="99" value="0"></label><label>Extra wing flap<input id="gl" type="number" min="0" max="99" value="0"></label></div><div class="row"><button id="gcgo">Give to me</button></div><span class="lab">Test a boss: it shows up on your next run</span><div class="row"><button data-bot="0">Easy boss</button><button data-bot="1">Normal boss</button><button data-bot="2">Hard boss</button></div>
 </div><div class="box"><h3>Items</h3><div class="row"><button id="tgive" aria-pressed="true">Give to me</button><button id="ttake" aria-pressed="false">Take from me</button></div><span class="lab" id="gtx"></span><div class="pick" id="gi"></div><div class="row"><button id="gall"></button></div></div>
 </section><section data-ms="spieler"><div class="box"><h3>Player</h3><p class="small">Banned players can’t play any more, and nobody else sees them.</p><input id="psearch" maxlength="12" autocomplete="off" aria-label="Search players" placeholder="Search players"><div id="plist"></div></div>
 </section><section data-ms="code"><div class="box"><h3>Create gift code</h3><div class="f"><label>Code (empty = random)<input id="nc" maxlength="40" autocomplete="off" spellcheck="false"></label><label>Sparks<input id="nf" type="number" min="0" max="1000000" value="100"></label><label>XP<input id="nx" type="number" min="0" max="1000000" value="0"></label><label>Extra gust<input id="nw" type="number" min="0" max="99" value="0"></label><label>Extra glass bell<input id="nb" type="number" min="0" max="99" value="0"></label><label>Extra wing flap<input id="nl" type="number" min="0" max="99" value="0"></label></div>
@@ -873,6 +915,7 @@ async function create(){const msg=t=>$('nmsg').textContent=t,code=($('nc').value
  $('ngo').disabled=false}
 $('vmod').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!owner)return;const d=b.dataset;if(d.mg)return modGo(d.mg);if(d.pr!=null){const i=b.closest('.pf').dataset.pf;PF[i].r=d.pr;return pfRun(i)}
  if(b.id==='gcgo'){const x=swapP({coins:iv('gc',1e6),xp:iv('gx',1e6),w:iv('gw',99),b:iv('gb',99),l:iv('gl',99)});if(describe(x)){grant(x);toast('You get: '+describe(x))}}
+ if(d.bot){boNext=+d.bot;toast(BOS[boNext].n+' is waiting for you. Start a solo run.')}
  if(d.give){grant({items:[d.give]});chips();toast(item(d.give)[0]+': you now have '+many(d.give)+'.',{items:[d.give]})}
  if(b.id==='tgive'||b.id==='ttake'){take=b.id==='ttake';takeAll=false;chips()}
  if(d.take&&many(d.take)){lose([d.take]);store();takeAll=false;chips();($('gi').querySelector(`[data-take="${d.take}"]`)||$('ttake')).focus({preventScroll:true});toast(item(d.take)[0]+' removed. You still have '+many(d.take)+'.')}
@@ -1364,7 +1407,8 @@ function sfx(k,n=1){if(!A)return;const t=A.currentTime;
  if(k==='spark')tone(t,mid(74+[0,3,5,7,10,12][n%6]+(n>11?12:0)),.16,.14,'sine');
  if(k==='glass'){hiss(t,.25,.3,4200);for(const[i,f]of[2100,2800,3500,2450].entries())tone(t+i*.035,f,.22,.07,'sine')}if(k==='crack')hiss(t,.2,.25,500);
  if(k==='dash')hiss(t,.28,.35,900);if(k==='wing'){hiss(t,.16,.3,500);hiss(t+.13,.2,.18,700);tone(t,380,.3,.12,'sine',820)}if(k==='bell'){tone(t,1180,.9,.16,'sine');tone(t,1770,.6,.08,'sine')}
- if(k==='out'){tone(t,420,.6,.28,'triangle',60);hiss(t,.28,.3,500)}if(k==='tick')tone(t,520,.12,.2);if(k==='go')tone(t,1040,.3,.2)}
+ if(k==='out'){tone(t,420,.6,.28,'triangle',60);hiss(t,.28,.3,500)}if(k==='boss')for(const[i,f]of[196,185,196,185,147,110].entries()){tone(t+i*.13,f,.16+.5*(i===5),.2,'sawtooth',f*.94);if(i%2===0)tone(t+i*.13,90,.25,.4,'sine',45)}if(k==='win')for(const[i,n]of[62,67,71,74,79].entries()){tone(t+i*.09,mid(n),.3+.4*(i===4),.18,'triangle');tone(t+i*.09,mid(n+12),.2,.06,'square')}
+ if(k==='tick')tone(t,520,.12,.2);if(k==='go')tone(t,1040,.3,.2)}
 const mt=()=>$('sound').textContent=save.mute?'Sound off':'Sound on';mt();
 $('sound').onclick=()=>{save.mute=!save.mute;store();mt();audio();if(A)out.gain.value=save.mute?0:.5};
 /* ---------- Zeichnen ---------- */
@@ -1687,6 +1731,35 @@ function stick(p,al){g.save();g.globalAlpha=al;g.translate(p.x,p.y);const o=p.o|
  hand(o.i|0,...arms[1][1],p);face(o.e,o.m,...head);
  hat(p.hat,head[0],head[1]-7);
  if(p.bell>0){g.beginPath();g.ellipse(2,-30,33,38,0,0,TAU);fill('#c8fff033');g.strokeStyle='#dffff6';g.lineWidth=3;g.stroke()}g.restore()}
+/* Boss zeichnen: b {l,x,y,run,low,air,up,out}. Der schwere trägt Hörner, Glutaugen und eine brennende Aura */
+function bossFig(b,al=1){const B=BOS[b.l],z=B.z,t=flat?1.3:time;g.save();g.globalAlpha=al;g.translate(b.x,b.y);if(b.out)g.rotate(b.out*3.2);g.scale(z,z);const low=b.low&&!b.out,hx=low?-22:b.air?7:9,hy=low?-27:b.air?-52:-51;
+ if(b.l===1&&!flat){glow(2,-28,58,'#8d5cff','55');for(let i=0;i<4;i++){const q=(t*.8+i/4)%1;g.globalAlpha=al*(1-q)*.7;dot(-14-q*34+Math.sin(i*9)*8,-8-q*46-i*5,3.2*(1-q)+1,'#c3a5ff')}g.globalAlpha=al}
+ if(b.l===2){glow(0,-30,82,'#ff2a2a','66');for(let i=0;i<9;i++){const q=(t*(.7+i%3*.17)+i/9)%1,x=-26+i*6.2+Math.sin(t*3+i)*4;lick(x-q*10,-2-q*30,12*(1-q*.6),(26+i%3*10)*(1-q*.5),-8,i%3===0?'#ffb52ecc':i%3===1?'#ff4a2fbb':'#7a0f2fcc')}
+  g.beginPath();g.moveTo(hx-3,hy+10);g.quadraticCurveTo(hx-34,hy+16+Math.sin(t*9)*4,hx-46,hy+44+Math.sin(t*9+1)*5);g.lineTo(hx-37,hy+39);g.lineTo(hx-33,hy+50);g.lineTo(hx-24,hy+42);g.lineTo(hx-17,hy+50);g.lineTo(hx-7,hy+36);g.closePath();fill('#3a0716');ink('#ff4a2f',1.4)}
+ stick({x:0,y:0,h:low?28:52,ground:!b.air&&!b.out,vy:b.up||0,run:b.run||.9,combo:0,bell:0,...B.look},al);
+ if(b.l===2){g.lineJoin=g.lineCap='round';if(!low)for(const d of[-1,1]){g.beginPath();g.moveTo(3+d*3,-44);g.lineTo(3+d*15,-49);g.lineTo(3+d*12,-39);g.closePath();fill('#5a0f22');ink('#ffcf3f',1.2)}
+  dot(hx,hy,10.5,'#1a0510');for(const d of[-1,1]){g.beginPath();g.moveTo(hx+d*4,hy-8);g.quadraticCurveTo(hx+d*19,hy-9,hx+d*15,hy-29);g.quadraticCurveTo(hx+d*9,hy-17,hx+d*1,hy-10);g.closePath();fill(lin(hx,hy-30,hx,hy-8,['#fff1b0','#ffb52e','#a3202f']));ink('#14060c',1.4)}
+  poly(hx-5,hy-9,hx,hy-21,hx+5,hy-9);fill('#ffcf3f');ink('#14060c',1.3);dot(hx,hy-12.5,1.9,'#e0243a');glow(hx+4,hy-1,13,'#ff3a1f','aa');for(const x of[0,7]){poly(hx+x-2.4,hy-4,hx+x+3,hy-1.6,hx+x-1.6,hy+.8);fill('#fff2a8');ink('#ff4a1f',.9)}
+  g.beginPath();g.moveTo(hx-4,hy+4);for(let i=0;i<=6;i++)g.lineTo(hx-3+i*2,hy+(i%2?7:4));ink('#ff8a4a',1.5);
+  if(!flat)for(let i=0;i<3;i++){const a=t*2.1+i*TAU/3,x=2+Math.cos(a)*42,y=-34+Math.sin(a)*15;glow(x,y,11,'#ff7a2d','bb');dot(x,y,3.4,'#ffe08a')}}
+ g.restore()}
+/* Zielfahne, wo der Boss gestürzt ist */
+function bossFlag(){const b=BOSS,x=b.d*12;if(!b.out||x<camX-60||x>camX+W+60)return;const y=Math.max(320,bossAt(x).y);g.fillStyle='#ffe3cf';g.fillRect(x-2,y-128,4,128);poly(x,y-128,x+64,y-116,x,y-100);fill('#ffd76b');ink('#2c0d22',2);txt(tsd(b.d)+' m',x,y-138,16,'#ffd76b','center')}
+/* Hinter Dächern und Hindernissen, damit er nie etwas verdeckt, dem man ausweichen muss */
+function bossDraw(){const b=BOSS;if(b.y>H+200)return;bossFig(b);if(!b.out&&time<5)txt(BOS[b.l].n,b.x,b.y-[78,112,170][b.l],15,['#7ff0d2','#ffd76b','#ff8a70'][b.l],'center')}
+function bossHud(){const b=BOSS,B=BOS[b.l],c=['#7ff0d2','#ffd76b','#ff8a70'][b.l],sm=W<1000,y=sm?90:28,x=sm?W-18:W/2,al=sm?'right':'center';txt(B.n,x,y,sm?16:19,c,al);txt(b.won?'Beaten!':b.out?'Fell at '+tsd(b.d)+' m':tsd(mOf(b))+' m',x,y+20,sm?14:15,b.won?'#7ff0d2':'#fff3e2',al);
+ if(b.say>0&&count<=0){g.globalAlpha=Math.min(1,b.say*2);const z=W<700?.55:1;txt(b.won?'Boss beaten!':b.out?'The boss fell!':'The boss is getting tired!',W/2,150,54*z,b.won?'#ffd76b':c,'center');txt(b.won?'+'+tsd(B.r)+' Sparks':b.out?'Run further than '+tsd(b.d)+' m!':'Hang in there!',W/2,184,26*z,'#fff3e2','center');g.globalAlpha=1}}
+/* Bühne der Kampfansage: links du, rechts der Boss */
+function drawBossIntro(n){if(!boAsk)return;const c=$('bocv'),q=c.getContext('2d'),l=boAsk.l,a=(performance.now()-boAsk.at)/1000,e=k=>calm?1:1-(1-Math.max(0,Math.min(1,(a-k)/.6)))**3,o=time,w=1040,h=500;g=q;time=n/1000;try{q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,w,h);q.save();q.beginPath();q.roundRect(0,0,w,h,34);q.clip();
+ q.fillStyle=lin(0,0,0,h,[['#1f5f66','#2f8f8a','#7ff0d2'],['#2a1458','#6a3aa8','#ffb86b'],['#08020c','#3a0714','#b0202a']][l]);q.fillRect(0,0,w,h);
+ q.save();q.translate(740,250);q.rotate(calm?0:time*.12);q.fillStyle=l===2?'#ff3a2f26':'#ffffff1c';for(let i=0;i<14;i++){q.beginPath();q.moveTo(0,0);q.arc(0,0,900,i*TAU/14,(i+.5)*TAU/14);q.fill()}q.restore();
+ q.fillStyle='#0000003a';for(let i=0;i<9;i++){const x=(i*171-(calm?0:time*620))%1500,X=(x+1500)%1500-230;q.fillRect(X,40+i*47,190,5)}
+ const plat=(x,y,k,c1,c2)=>{q.beginPath();q.ellipse(x,y+12*k,170*k,34*k,0,0,TAU);fill('#0005');q.beginPath();q.ellipse(x,y,166*k,32*k,0,0,TAU);fill(c1);ink(c2,6)};
+ const bx=740+(1-e(1))*700,px=255-(1-e(1.05))*620;plat(bx,408,1.2,['#8ef5da','#ffd98a','#5a0f1c'][l],['#1f6f6a','#5a2f8f','#ff4a2f'][l]);plat(px,430,.95,'#ffe3cf','#5a2350');
+ q.save();q.translate(bx,404);const z=[4.9,3.25,2.5][l];q.scale(-z,z);bossFig({l,x:l===2?4:0,y:0,run:calm?.9:n/130});q.restore();
+ q.save();q.translate(px,426);q.scale(3.7,3.7);figure({x:0,y:0,h:52,ground:true,run:calm?.9:n/120,combo:0,...dress({})});q.restore();
+ const v=e(1.45);if(v>0){q.save();q.translate(490,215);q.rotate(-.1);q.scale(2.4-1.4*v,2.4-1.4*v);q.globalAlpha=v;txt('VS',0,34,104,'#fff3e2','center');q.restore()}
+ q.restore()}finally{g=G;time=o}}
 /* Ein Flügel, von der Schulter nach rechts: große Schwungfedern hängen von einem gebogenen Arm. a dreht ihn, z ist die Größe */
 function wing1(a,z=1){g.save();g.rotate(-a);g.scale(z,z);g.lineJoin='round';g.lineWidth=1.6;g.strokeStyle='#2c0d22';
  g.beginPath();g.moveTo(-1,3);g.quadraticCurveTo(4,-16,20,-19);g.quadraticCurveTo(31,-20,39,-13);g.quadraticCurveTo(36,-6,31,-6);g.quadraticCurveTo(33,0,26,1);g.quadraticCurveTo(27,7,19,6);g.quadraticCurveTo(18,11,11,9);g.quadraticCurveTo(5,11,-1,3);g.closePath();fill('#ffd98a');g.stroke();
@@ -1705,7 +1778,7 @@ function lantern(p,al=1){g.save();g.globalAlpha=al;g.translate(p.x,p.y);const lo
  if(p.bell>0){g.beginPath();g.ellipse(0,-30,33,38,0,0,TAU);fill('#c8fff033');g.strokeStyle='#dffff6';g.lineWidth=3;g.stroke()}g.restore()}
 const txt=(t,x,y,s,c='#fff3e2',a='left')=>{g.font=`800 ${s}px Grandstander,"Trebuchet MS",sans-serif`;g.textAlign=a;g.lineWidth=s/6;g.lineJoin='round';g.strokeStyle='#2c1338';g.strokeText(t,x,y);g.fillStyle=c;g.fillText(t,x,y)};
 function draw(){g.setTransform(sc,0,0,sc,0,cv.height-H*sc);if(cv.height>H*sc+1){g.fillStyle=PAL[save.g][0];g.fillRect(0,-cv.height/sc,W,cv.height/sc)}
- sky();{const v=mode==='menu'||P.length>1?EV:RUNEV;if(v)evSky(v.t)}weather();if(mode!=='menu'){const q=deep(camX+W*.16);if(q){g.fillStyle=`rgba(150,12,40,${.26*q})`;g.fillRect(0,0,W,H)}}g.save();g.translate(-camX,0);world();
+ sky();{const v=mode==='menu'||P.length>1?EV:RUNEV;if(v)evSky(v.t)}weather();if(mode!=='menu'){const q=deep(camX+W*.16);if(q){g.fillStyle=`rgba(150,12,40,${.26*q})`;g.fillRect(0,0,W,H)}}g.save();g.translate(-camX,0);if(BOSS&&mode!=='menu')bossDraw();world();if(BOSS&&mode!=='menu')bossFlag();
  if(kind==='net'&&mode!=='menu')for(const o of others())if(o.r===round&&o.a){const s=ghosts[o.id]||={x:o.x,y:o.y};s.x+=(o.x-s.x)*.3;s.y+=(o.y-s.y)*.4;figure({...o,...s,ground:true},.6);txt(o.n,s.x,s.y-72,14,o.c,'center')}
  for(const p of P)if(p.alive){figure(p);if(P.length>1)txt(p.name,p.x,p.y-72,14,p.c,'center')}
  for(const f of fx){g.globalAlpha=Math.min(1,f.l*2);if(f.t)txt(f.t,f.x,f.y,20,f.c,'center');else if(f.k)bit(f);else if(f.z){g.save();g.translate(f.x,f.y);g.rotate(f.a+f.l*7);g.beginPath();g.moveTo(-f.z,f.z*.5);g.lineTo(f.z*.7,f.z*.6);g.lineTo(0,-f.z);g.closePath();fill(f.c);g.restore()}else{g.fillStyle=f.c;g.fillRect(f.x-3,f.y-3,6,6)}}g.globalAlpha=1;g.restore();
@@ -1716,14 +1789,15 @@ function draw(){g.setTransform(sc,0,0,sc,0,cv.height-H*sc);if(cv.height>H*sc+1){
  if(RUNCH&&P.length===1){const v=chVal(RUNCH,P[0]),ok=v>=RUNCH.n;txt('Challenge: '+(ok?'complete!':tsd(v)+' of '+tsd(RUNCH.n)+(CHK[RUNCH.k].u||'')),18,RUNEV?146:112,14,ok?'#7ff0d2':'#ffd76b')}
  if(P.length===1&&W>700)txt('Speed '+Math.round(P[0].vx/12)+' m/s',W-18,34,16,'#fff3e2','right');if(W>700)txt(LV[L.l],W-18,P.length===1?56:34,14,['#7ff0d2','#ffd76b','#ff6b57'][L.l],'right');
  if(DU&&mode==='play'){const[a,b]=duWins(DU.me,DU.ot),o=duLive();txt('Duel '+a+' : '+b,W/2,30,20,'#ffd76b','center');txt(DU.d.n+': '+(DU.ot.r[DU.run]!=null?tsd(DU.ot.r[DU.run])+(DU.d.m?' m':'')+' (done)':o&&o.r===round?tsd(mOf({x:num(o.x,0,2e6)}))+' m':'startet'),W/2,50,14,'#ffc9dd','center')}
- if(deepT>0){deepT-=1/60;g.globalAlpha=Math.min(1,deepT*2);txt('5.000 m!',W/2,140,64,'#ff6b57','center');txt('From here on it gets really hard',W/2,176,24,'#ffd76b','center');g.globalAlpha=1}
+ if(BOSS)bossHud();
+ if(deepT>0){deepT-=1/60;g.globalAlpha=Math.min(1,deepT*2);txt(tsd(5000)+' m!',W/2,140,64,'#ff6b57','center');txt('From here on it gets really hard',W/2,176,24,'#ffd76b','center');g.globalAlpha=1}
  if(count>0)txt(Math.ceil(count),W/2,190,110,'#ff6b57','center');else if(time<.8&&mode==='play')txt('Go!',W/2,150,80,'#7ff0d2','center');
  if(paused)txt('Paused: click or press a key',W/2,H/2,40,'#fff3e2','center')}
 /* ---------- Schleife ---------- */
 let last=performance.now(),acc=0,tick=0;const S=1/120;
 function sim(d){
  if(count>0){const c=Math.ceil(count);count-=d;if(Math.ceil(count)!==c)sfx(count>0?'tick':'go');return}
- time+=d;const lead=Math.max(...P.map(p=>p.alive?p.x:-1e9));if(lead>-1e8)grow(lead+W*1.6+900);if(RUNEV)evMark();
+ time+=d;const lead=Math.max(...P.map(p=>p.alive?p.x:-1e9));if(lead>-1e8)grow(lead+W*1.6+900);if(RUNEV)evMark();if(BOSS&&mode==='play')bossStep(d);
  for(const p of P){if(p.bot)bot(p);step(p,d);if(P.length>1&&p.alive&&p.x<camX-30)die(p,'Left behind')}
  crumble(d);for(const r of L.drums)if(r.hit>0)r.hit-=d;
  if(lead>-1e8){const t=lead-W*(P.length>1?.5:mode==='menu'?.68:.16);camX+=(t-camX)*Math.min(1,d*(P.length>1?4:9))}
@@ -1732,7 +1806,7 @@ function prune(){const c=camX-900,k=a=>a.filter(o=>o.x+(o.w||0)>c);L.roofs=k(L.r
 /* Ein Fehler in einem Bild darf nie das ganze Spiel anhalten */
 let bad=0;
 function frame(n){requestAnimationFrame(frame);
- try{if(innerWidth!==fitW||innerHeight!==fitH)fit();loop(n);drawPvFig(n);bad=0}
+ try{if(innerWidth!==fitW||innerHeight!==fitH)fit();loop(n);drawPvFig(n);drawBossIntro(n);bad=0}
  catch(e){if(!bad)console.error(e);g=G;for(let i=0;i<12;i++)G.restore();G.globalAlpha=1;acc=0;cBack=false;
   if(++bad===60){bad=0;try{menu();toast('Something went wrong. Your progress is safe, just start again.')}catch(x){}}}}
 /* Figur im Profilfenster, liegt über allen Räumen */
@@ -1897,5 +1971,5 @@ $('navdu').hidden=$('dustart').hidden=!WEB;
 if(WEB&&save.duel){const t=setInterval(()=>{if(!uid0||!room)return;clearInterval(t);if(save.duel&&!DU)duOpen(save.duel)},200)}
 
 menu();requestAnimationFrame(frame);
-if(location.protocol==='file:')self.__t={loTick,loDraw,loCfg,loId,loPer,loEnd,loSt,loAlt,get LO(){return LO},get LR(){return LR},loRead,SETS,POTS,item,packPic,get AK(){return AK},akNow,akItems,akRun,akBid,akTalk,AKT,AKL,openChill,GARTEN,HALLE,get DU(){return DU},wkAt,cPos:(x,y)=>[(x-cCam)*cS,y*cS+cTop],get KM(){return KM},duStep,get duOut(){return duOut},get EV(){return EV},get RUNEV(){return RUNEV},evMark,EVT,get accs(){return accs},get mp(){return mp},seats,others,cOther,rude,me,bub,get cg(){return cg},pull,SLOT,PAIR,RAR,RN,SHOP,icon,figure,tsd,dress,set flat(v){flat=v},set g(v){g=v||G},step,draw,grow,crumble,newLevel,box,get L(){return L},set time(v){time=v},get time(){return time},begin,save,sim,get P(){return P},get mode(){return mode},newP,botRun(seed){newLevel(seed);P=[Object.assign(newP('#fff','',0),{bot:true})];mode='play';count=0;time=0;endT=0;camX=0;let i=0;while(P[0].alive&&i<120*120){sim(S);if(i++%120===0)prune()}return[Math.round(P[0].x),P[0].why]}};
+if(location.protocol==='file:')self.__t={simB:sim,prune,get camX(){return camX},BOS,bossShow,bossRoll,bossAt,runSolo,bossFig,get BOSS(){return BOSS},set boAt(v){if(boAsk)boAsk.at=v},set boNext(v){boNext=v},loTick,loDraw,loCfg,loId,loPer,loEnd,loSt,loAlt,get LO(){return LO},get LR(){return LR},loRead,SETS,POTS,item,packPic,get AK(){return AK},akNow,akItems,akRun,akBid,akTalk,AKT,AKL,openChill,GARTEN,HALLE,get DU(){return DU},wkAt,cPos:(x,y)=>[(x-cCam)*cS,y*cS+cTop],get KM(){return KM},duStep,get duOut(){return duOut},get EV(){return EV},get RUNEV(){return RUNEV},evMark,EVT,get accs(){return accs},get mp(){return mp},seats,others,cOther,rude,me,bub,get cg(){return cg},pull,SLOT,PAIR,RAR,RN,SHOP,icon,figure,tsd,dress,set flat(v){flat=v},set g(v){g=v||G},step,draw,grow,crumble,newLevel,box,get L(){return L},set time(v){time=v},get time(){return time},begin,save,sim,get P(){return P},get mode(){return mode},newP,botRun(seed){newLevel(seed);P=[Object.assign(newP('#fff','',0),{bot:true})];mode='play';count=0;time=0;endT=0;camX=0;let i=0;while(P[0].alive&&i<120*120){sim(S);if(i++%120===0)prune()}return[Math.round(P[0].x),P[0].why]}};
 }
