@@ -26,6 +26,6 @@ const n=await A.evaluate(()=>__t.save.auw),an=n?'Anna':'';await w(900);await B.e
 await coins(A,9000);await coins(B,9000);await clock([A,B],-1);await A.click('nav [data-v=auk]').catch(()=>{});await B.click('nav [data-v=auk]');await ph(A,'bieten',0);await ph(B,'bieten',0);await B.click('[data-ab="3000"]');await B.waitForFunction(()=>__t.save.auk?.a===3000);await B.click('#cx');await A.waitForFunction(()=>__t.akNow().cur?.a===3000);await A.click('[data-k2=ab2]');await B.waitForFunction(()=>__t.save.coins===9000,null,{timeout:5000});T('im Menü überboten',/überboten/.test(await B.textContent('#toast')));
 await ph(A,'weg',0);await A.click('#akok');T('A zahlt 4.000',await coins(A)===5000,await coins(A));await ph(A,'weg',1);await w(500);T('niemand bietet',/Nicht verkauft/.test(await A.textContent('#aho')));await w(300);T('B hat kein offenes Gebot',await B.evaluate(()=>!__t.save.auk));
 // Aufräumen in der nächsten Stunde
-await clock([A,B],600);await w(2500);const rs=Object.keys(await DB('rooms')||{}).filter(k=>k.startsWith('w-auk'));T('alte Gebote weg',!rs.length,rs);
+await clock([A,B],600);await w(2500);const rs=async()=>Object.keys(await DB('rooms')||{}).filter(k=>k.startsWith('w-auk'));T('Gebote bleiben für Spätere liegen',(await rs()).length>0);const o2=off;off+=46*864e5;await clock([A,B]);await w(2500);T('nach 46 Tagen aufgeräumt',!(await rs()).length,await rs());off=o2;
 }catch(e){T('Abbruch',0,e.stack.slice(0,900))}
 console.log('Auktion',ok+' ok',bad+' falsch');await b.close()})();
