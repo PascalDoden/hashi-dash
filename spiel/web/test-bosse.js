@@ -7,7 +7,7 @@ if(A.includes('a')){
 // 1. Zufall
 const st=await p.evaluate(()=>{const q=[0,0,0];let gap=0,mx=0,mn=99,n=0;self.__bo=1;__t.save.bo.n=0;for(let i=0;i<40000;i++){gap++;const l=__t.bossRoll();if(l>=0){q[l]++;n++;mx=Math.max(mx,gap);mn=Math.min(mn,gap);gap=0;__t.save.bo.n=0}}self.__bo=0;return{q,mx,mn,avg:40000/n}});console.log(JSON.stringify(st));
 const N=st.q[0]+st.q[1]+st.q[2];T('selten genug',st.avg>6&&st.avg<10,st.avg);T('Höchstabstand',st.mx<=14,st.mx);T('Mindestabstand',st.mn>=3,st.mn);T('schwer am seltensten',st.q[2]<st.q[1]&&st.q[1]<st.q[0]);T('schwer 15 %',Math.abs(st.q[2]/N-.15)<.02);
-T('Tabelle',await p.evaluate(()=>__t.BOS.map(b=>b.r).join()==='150,500,1000'&&__t.BOS[2].d[0]>=10000));
+T('Tabelle',await p.evaluate(()=>__t.BOS.map(b=>b.r).join()==='150,500,1000,3000'&&__t.BOS[2].d[0]>=10000));
 // 2. Kampfansage + Ablauf je Stufe
 for(const l of[0,1,2]){await p.evaluate(l=>{__t.boNext=l},l);await p.click('#solo');await p.click('#vlvl [data-l="0"]');T('Ansage '+l,await p.isVisible('#vboss'));await p.waitForTimeout(150);await p.keyboard.press('Space');T('Sofort tippen zählt nicht '+l,await p.isVisible('#vboss'));await p.waitForTimeout(2300);await p.screenshot({path:O+'ansage'+l+'.png'});
  const tx=await p.innerText('#vboss');T('Text '+l,tx.includes(['150','500','1.000'][l]+' Funken')&&tx.includes(['Leichter','Normaler','Schwerer'][l]),tx);
@@ -23,7 +23,7 @@ const sim=await p.evaluate(()=>{const out=[];for(const l of[0,1,2])for(let k=0;k
   while(!b.won&&i<120*900){p.alive=true;p.bell=9;const S=1/120;p.y=300;p.vy=0;__t.simB(S);i++;if(!b.out){off++;const s=b.x-__t.camX;if(s>0&&s<innerWidth*540/innerHeight)nah++;if(oy!=null)jump=Math.max(jump,Math.abs(b.y-oy));oy=b.y}else oy=null;if(i%120===0)__t.prune()}
   out.push({l,d:b.d,mOut:Math.floor(b.x/12),won:b.won,sec:Math.round(i/120),sicht:+(nah/off).toFixed(3),jump:+jump.toFixed(1),plus:__t.save.coins-c0,m:Math.floor(p.x/12)});}return out});
 for(const r of sim){console.log(JSON.stringify(r));T('besiegt '+r.l,r.won);T('Belohnung '+r.l,r.plus===[150,500,1000][r.l],r.plus);T('sichtbar '+r.l,r.sicht>.97,r.sicht);T('kein Sprung im Bild '+r.l,r.jump<14,r.jump);T('knapp nach d '+r.l,r.m-r.d<=2,r.m+' '+r.d)}
-T('gezählt',await p.evaluate(()=>__t.save.bo.w.join()==='3,3,3'));
+T('gezählt',await p.evaluate(()=>__t.save.bo.w.join()==='3,3,3,0'));
 await p.evaluate(()=>{__t.P[0].y=900;__t.P[0].alive=false;__t.P[0].why='Test'});await p.waitForFunction(()=>__t.mode==='over',null,{timeout:9000});T('Titel gewonnen',(await p.innerText('#ot'))==='Boss besiegt!');T('Zeile',(await p.innerText('#obo')).includes('1.000 Funken extra'));await p.waitForTimeout(200);await p.screenshot({path:O+'gewonnen.png'});
 // Nochmal: eigene Stufe, kein Boss
 await p.waitForTimeout(400);await p.keyboard.press('Space');await p.waitForTimeout(60);T('Nochmal auf eigener Stufe',await p.evaluate(()=>__t.mode==='play'&&!__t.BOSS&&__t.L.l===0));
