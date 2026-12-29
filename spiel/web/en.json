@@ -1575,7 +1575,12 @@
   ". Verlierst du kein Herz, gibt es ein Ultra-Set!": ". Lose no heart to win an Ultra set!",
   "Alle Bosse, drei Herzen. Verlierst du keins, gibt es ein Ultra-Set!": "Every boss, three hearts. Lose none to win an Ultra set!",
   "Kein Herz verloren: Set des Schöpfers!": "No heart lost: Creator Set!",
-  "Niemand weiß, was hier drin ist.": "Nobody knows what’s inside."
+  "Niemand weiß, was hier drin ist.": "Nobody knows what’s inside.",
+  "Von der Hand des Schöpfers erwischt": "Caught by the Creator’s hand",
+  "Von einer rollenden Welt überrannt": "Run over by a rolling world",
+  "Spiegelwelt": "Mirror World",
+  "Genug gespielt!": "Enough games!",
+  "Jetzt endet alles!": "Now everything ends!"
  },
  "keep": [
   "nav button",
