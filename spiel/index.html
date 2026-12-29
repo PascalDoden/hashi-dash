@@ -299,7 +299,7 @@ button.who,.fr button.bnr{min-height:44px;box-shadow:none;align-items:center;col
 #bob{background:#38143f;border-radius:20px;padding:12px 14px 14px;margin:14px 0;width:100%}#bob h3{margin:0 0 8px}#bob ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#bob li{background:#1d0a27;border-radius:14px;padding:8px 4px;display:grid;justify-items:center;text-align:center;gap:2px;line-height:1.2;border:3px solid #ffffff1a}#bob li.on{border-color:var(--c)}#bob canvas{position:static;width:84px;height:84px}#bob b{font-size:24px;color:var(--c)}#bob small{font-size:13px}#bob p{margin:8px 0 0;font-size:15px}#bob p b{font-size:inherit;color:#ffd76b}
 #bob li.un{grid-column:1/-1;grid-template-columns:84px 1fr;justify-items:start;align-items:center;text-align:left;gap:12px;padding:8px 14px 8px 8px;background:radial-gradient(circle at 12% 50%,#5a2a9a 0,#2a1160 32%,#0a0420 78%)}#bob li.un div{display:grid;gap:3px}#bob li.un b{font-size:20px}
 #vboss .bo[data-l="3"]{--c:#e09bff}#vboss .bo[data-l=x]{--c:#a99ac4}#vboss .bo[data-l=x] #bor{color:#a99ac4}
-#obo{background:#1d0a27cc;border-radius:16px;padding:10px 18px;font-weight:800}#obo.win{background:#ffd76b;color:#2c0d22}#obo:empty{display:none}
+#obo{background:#1d0a27cc;border-radius:16px;padding:10px 18px;font-weight:800}#obo.win{background:#ffd76b;color:#2c0d22}#obo:empty{display:none}#orv{max-width:520px;background:#1c0840e6;border:3px solid #e09bff;border-radius:20px;padding:14px 18px}#orv p{margin:0 0 8px}#orv .row{margin:0}#orc{color:#ffd76b;font-weight:800}#orgo:disabled{opacity:.5}
 /* Erfolge */
 #verf{position:fixed;inset:0;z-index:4;overflow:auto;background:#2b2350;padding:16px max(4vw,14px) 40px}#verf[hidden]{display:none}#verf>*{max-width:980px;margin-inline:auto}#erfl{margin-block:0 6px!important}#erfl [aria-pressed=true],#erbox [aria-pressed=true]{background:#7ff0d2;box-shadow:0 4px 0 #2f9c86}#verf .cols{--r:#8d7ae0}
 .ers{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,390px),1fr));gap:10px}.er{--c:#7ff0d2;display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:center;gap:12px;background:#2f2758;border-radius:16px;padding:10px 12px;margin:0;animation:none!important}.er[data-s="1"]{--c:#ffd76b}.er[data-s="2"]{--c:#ff8f7e}.er[data-s="3"]{--c:#e09bff}
@@ -362,7 +362,7 @@ button.who,.fr button.bnr{min-height:44px;box-shadow:none;align-items:center;col
 <button class="lv" data-l="0"><b>Leicht</b><span>Zum Warmlaufen und Üben.</span><em>Funken zählen einfach</em></button>
 <button class="lv" data-l="1"><b>Normal</b><span>Schneller, engere Hindernisse, größere Lücken.</span><em>Funken zählen 1,5-fach</em></button>
 <button class="lv" data-l="2"><b>Schwer</b><span>Sehr schnell, alles kommt früh und dicht. Nur für Profis.</span><em>Funken zählen doppelt</em></button></div></div>
-<section class="panel" id="over" hidden><h2 id="ot"></h2><p id="obo"></p><p id="oer"></p><p id="os"></p><p id="olv"></p><p id="oev"></p><button class="evbtn" id="oevb" hidden>Belohnung abholen</button><p id="och"></p><button class="evbtn" id="ochb" hidden>Challenge-Belohnung abholen</button><ol id="ol"></ol><div class="row" style="justify-content:center"><button class="main" id="again"><span>Nochmal</span><kbd>Leertaste</kbd></button><button id="olvl">Andere Schwierigkeit</button><button id="back">Zum Menü</button></div></section>
+<section class="panel" id="over" hidden><h2 id="ot"></h2><p id="obo"></p><div id="orv" hidden><p id="orp"></p><p id="orc"></p><div class="row" style="justify-content:center"><button class="main" id="orgo"></button><button id="orno">Weglaufen</button></div></div><p id="oer"></p><p id="os"></p><p id="olv"></p><p id="oev"></p><button class="evbtn" id="oevb" hidden>Belohnung abholen</button><p id="och"></p><button class="evbtn" id="ochb" hidden>Challenge-Belohnung abholen</button><ol id="ol"></ol><div class="row" id="orow" style="justify-content:center"><button class="main" id="again"><span>Nochmal</span><kbd>Leertaste</kbd></button><button id="olvl">Andere Schwierigkeit</button><button id="back">Zum Menü</button></div></section>
 <div id="vboss" role="dialog" aria-modal="true" aria-labelledby="bon" aria-describedby="bop" hidden><div id="bfl" aria-hidden="true"></div><div class="bo" id="bobox"><p id="bot">Ein Boss erscheint!</p><canvas id="bocv" width="1040" height="500" aria-hidden="true"></canvas><h2 id="bon"></h2><span id="bol"></span><p id="bop"></p><p id="bor"></p><div class="row"><button class="main" id="bogo">Kämpfen</button><button id="bono">Weglaufen</button></div></div></div>
 <div id="vset" class="wpop" role="dialog" aria-modal="true" aria-labelledby="zeh" hidden><div class="sheet"><h2 id="zeh" tabindex="-1"></h2><div class="tls" id="zet"></div><p id="zep"></p><div class="row" id="zeb" style="justify-content:center"></div></div></div>
 <div id="vlow" class="wpop" role="dialog" aria-modal="true" aria-labelledby="loh" hidden><div class="sheet"><p>Lotterie</p><div class="lball" id="lob" aria-hidden="true"></div><h2 id="loh" tabindex="-1"></h2><div class="tls" id="lot"></div><p id="lop"></p><button class="main" id="loy"></button></div></div>
@@ -514,7 +514,7 @@ const mOf=p=>Math.max(0,Math.floor(p.x/12));
 const score=p=>Math.max(0,Math.floor(p.x/12))+p.bonus;
 function say(x,y,t,c){fx.push({x,y,t,c,l:1.1,vx:0,vy:-45})}
 function puff(x,y,c,n){for(let i=0;i<n;i++)fx.push({x,y,c,l:.7,vx:(Math.random()-.5)*300,vy:-Math.random()*260})}
-function press(p,k){if(k==='up')p.buf=.12;
+function press(p,k){if(ekT()>2&&save.bo.w[3]>1&&mode==='play'&&k==='up'){p.why='Der Endkampf ist vorbei';return finish()}if(k==='up')p.buf=.12;
  if(mode!=='play'||count>0||!p.alive)return;
  const own=kind==='solo'||kind==='net',use=q=>{p.pu=1;if(own&&!hasP(q)){save[q]=Math.max(0,(+save[q]||0)-1);store()}};
  const no=own&&{dash:!p.dashN&&'w',bell:!p.bellN&&'b',wing:!p.wingN&&'l'}[k];if(no){const[,nm,,mx]=EXTRA.find(q=>q[0]===no);say(p.x,p.y-100,DU?'Im Duell ohne Powerups':hasP(no)||save[no]>0?'Nur '+mx+'x pro Runde':nm+' gibt es im Shop','#ffc9dd')}
@@ -529,7 +529,7 @@ function shatter(o,p){for(let i=0;i<30;i++)fx.push({x:o.x+6,y:o.y+Math.random()*
 function die(p,why){if(!p.alive||L.safe)return;p.alive=false;p.why=why;puff(p.x,p.y-25,p.c,26);if(!p.bot)sfx('out')}
 function step(p,d){
  if(!p.alive)return;
- const b=baseV(p.x),aim=b*(p.k.right?1.22:p.k.left?.9:1)*(L.safe?EK?.por?.42:.6:1);
+ const b=baseV(p.x),aim=b*(p.k.right?1.22:p.k.left?.9:1)*(L.safe?EK?.por?.42:EK?.st==='win'?.34:.6:1);
  p.vx+=(aim-p.vx)*Math.min(1,d*4);
  /* Einstürzendes Dach: Wer darauf steht, sinkt mit und gilt weiter als am Boden. Fällt man davon herunter, ohne zu springen
     (p.off), bleiben beide Sprünge */
@@ -580,7 +580,7 @@ function finish(){mode='over';$('oev').textContent=$('och').textContent='';$('oe
  if(kind==='solo'||kind==='net'){const lv=level(save.xp),bt=bossEnd(me);const gain=earn(me);evEarn(me);chEarn(me);save.sparks+=gain;save.coins+=gain;save.runs++;save.dist+=Math.max(0,Math.floor(me.x/12))+(EK?.m||0);save.mc=Math.max(save.mc,me.mc);save.xp+=score(me);const mt=mOf(me),gal=lvl>2;if(!gal)save.top=[...save.top,[mt,lvl]].sort((a,b)=>b[0]-a[0]).slice(0,5);const nl=level(save.xp);$('olv').textContent=nl>lv?'Aufgestiegen: Du bist jetzt Stufe '+nl+'!':'';const rec=!gal&&mt>save.hs[lvl];if(rec)save.hs[lvl]=mt;save.best=Math.max(...save.hs);wkRoll();const wrec=!gal&&mt>save.wk.m[lvl];if(wrec)save.wk.m[lvl]=mt;erRun(me);store();
   $('ot').textContent=bt||(rec?'Neuer Rekord auf '+LV[lvl]+'!':wrec?'Dein bester Lauf der Woche!':'Flamme aus');if(bt&&(rec||wrec))$('olv').textContent=(rec?'Neuer Rekord auf '+LV[lvl]+'! ':'Dein bester Lauf der Woche! ')+$('olv').textContent;$('os').textContent=me.why+'. '+tsd(mt+(EK?.m||0))+' m weit'+(kind==='net'?'':', '+tsd(score(me))+' Punkte')+'. '+me.sp+' Funken gesammelt, auf '+lvN(lvl)+' zählen sie '+mulT(lvl)+(RUNEV?.x>1?', mit Event-Bonus doppelt':'')+': '+gain+' Funken für dich.'+(l=>l.length?' Noch übrig: '+l.join(', ')+'.':'')(EXTRA.filter(q=>!hasP(q[0])&&save[q[0]]>0).map(q=>save[q[0]]+'x '+q[1]))}
  else{$('obo').textContent='';const s=[...P].sort((a,b)=>mOf(b)-mOf(a));$('ot').textContent=mOf(s[0])===mOf(s[1])?'Gleich weit!':s[0].name+' gewinnt!';$('os').textContent=$('olv').textContent=''}
- $('again').firstChild.textContent=kind==='net'?'Neues Rennen für alle':'Nochmal';overAt=performance.now();erOver();if(kind==='net')send(false);ranks();if(DU)duFin(DU.d.m?mOf(me):score(me))}
+ $('again').firstChild.textContent=kind==='net'?'Neues Rennen für alle':'Nochmal';overAt=performance.now();rvShow();erOver();if(kind==='net')send(false);ranks();if(DU)duFin(DU.d.m?mOf(me):score(me))}
 function ranks(){const ol=$('ol');ol.textContent='';let l=[];
  if(kind==='net')l=others().filter(o=>o.r===round).map(o=>[o.n+(o.a?' (läuft noch)':''),o.s]);
  if(kind!=='solo')l.push(...P.map(p=>[p.name,mOf(p)]));
@@ -745,9 +745,9 @@ const rs=()=>Math.floor(Math.random()*1e9);
    save.bo: n Läufe seit dem letzten Boss, w Siege und f Niederlagen je Stufe.
    Der vierte ist der Endboss: Er taucht erst nach BOAB Siegen gegen den schweren auf und ist noch seltener. Mit ihm beginnt der
    Endkampf, siehe dort. In der Ansage bleibt er immer unbekannt, seinen Namen erfährt man erst in seiner Galaxie. */
-const BOS=[{n:'Dachdieb Taro',p:.55,d:[900,1600],r:150,z:1.08,look:{c:'#7d8aa5',f:0,hat:0,o:{e:0,m:10,i:1,s:1,r:5,n:0}}},
+const BOS=[{n:'Dachdieb Taro',p:.42,d:[900,1600],r:150,z:1.08,look:{c:'#7d8aa5',f:0,hat:0,o:{e:0,m:10,i:1,s:1,r:5,n:0}}},
  {n:'Maskenkrieger Hayato',p:.3,d:[2800,4200],r:500,z:1.4,look:{c:'#8d5cff',f:0,hat:17,o:{e:0,m:9,i:13,s:1,r:0,n:2}}},
- {n:'Nachtfürst Kagemaru',p:.15,d:[10000,11500],r:1000,z:1.85,look:{c:'#e0243a',f:0,hat:0,o:{e:0,m:0,i:9,s:6,r:8,n:1}}},
+ {n:'Nachtfürst Kagemaru',p:.28,d:[10000,11500],r:1000,z:1.85,look:{c:'#e0243a',f:0,hat:0,o:{e:0,m:0,i:9,s:6,r:8,n:1}}},
  {n:'Kuromu, Verschlinger der Galaxien',p:.08,r:10000,z:2.15,look:{c:'#e09bff'}}];
 const BOAB=5,boN=l=>l<3?BOS[l].n:'Der Unbekannte';
 const BTI=[[1,'Bosskämpfer'],[5,'Bossjäger'],[10,'Bossbezwinger'],[25,'Nachtlegende']],bTitle=n=>BTI.filter(q=>n>=q[0]).pop()?.[1]||'',boTit=w=>w[3]>0?'Sternenbezwinger':bTitle(w[2]);
@@ -780,7 +780,7 @@ function bossRun(b,d,p,k=1){const D=b.d*12;if(b.say>0)b.say-=d;
  if(rest<3600&&!b.weak){b.weak=true;b.say=2.4}
  const q=bossAt(b.x),u=1150*d;b.y+=Math.max(-u,Math.min(u,q.y-b.y));b.low=q.low;b.air=q.air;b.up=q.vy;
  if(b.x>=D||mOf(p)>b.d){b.out=.001;b.vy=-520;b.say=2.4;sfx('crack');sfx('drum');puff(b.x,b.y-40,BOS[b.l].look.c,30)}}
-function bossWin(){const b=BOSS;if(!b||b.won)return;b.won=true;b.say=3;const R=BOS[b.l].r,t=boTit(save.bo.w);save.bo.w[b.l]++;save.coins+=R;save.sparks+=R;b.title=boTit(save.bo.w)!==t?boTit(save.bo.w):'';store();sfx('win');
+function bossWin(still){const b=BOSS;if(!b||b.won)return;b.won=true;b.say=3;const R=BOS[b.l].r,t=boTit(save.bo.w);save.bo.w[b.l]++;save.coins+=R;save.sparks+=R;b.title=boTit(save.bo.w)!==t?boTit(save.bo.w):'';store();if(still)return;sfx('win');
  for(let i=0;i<70;i++)fx.push({x:P[0].x+(Math.random()-.3)*420,y:P[0].y-60-Math.random()*170,c:['#ffd76b','#ff6b57','#7ff0d2','#fff3e2'][i%4],l:1.6,vx:P[0].vx+(Math.random()-.5)*260,vy:-Math.random()*320})}
 /* Ergebnis nach dem Lauf */
 function bossEnd(me){const b=BOSS;$('obo').textContent='';$('obo').className='';if(!b)return'';if(EK)return ekEnd();if(mOf(me)>b.d)bossWin();const B=BOS[b.l];if(!b.won){save.bo.f[b.l]++;$('obo').textContent=boN(b.l)+' kam '+tsd(b.d)+' m weit, du '+tsd(mOf(me))+' m. Beim nächsten Mal schaffst du ihn!';return'Der Boss war weiter!'}
@@ -793,13 +793,25 @@ function bossEnd(me){const b=BOSS;$('obo').textContent='';$('obo').className='';
    gal    Runde EK.n von 3 in seiner Galaxie (Stufe 2+n), jede beginnt bei 0 m. Wer weiter kommt als er, nimmt ihm ein Leben.
    gate   Leben verloren: sicherer Weg bis zum nächsten Portal.   win  Letztes Leben verloren, der Lauf endet von selbst.
    Wie weit die Bosse kommen, verrät das Spiel nirgends. m = Meter aus den Abschnitten davor. Nichts davon zählt für Rekorde. */
-let EK=null,ekFrom=0;
+let EK=null,ekFrom=0,ekRv=0;
 const EKW=[[1800,2200],[4700,5300],[9500,10000]],EKG=[[3300,3700],[6200,6800],[9500,10000]],SETK='z7',BOSSI=['z7','h23','r15','i17','t15'];
 /* Das Set gibt es nur einmal. Wer es oder ein Teil davon schon hat, bekommt keins mehr */
 const setGot=()=>!!save.bo.k||BOSSI.some(many);
-function ekStart(own){const f=ekFrom;ekFrom=0;begin('solo',rs(),3,mkBoss(2,own,EKW[2]));newLevel(seedNow,2);P[0].vx=baseV(0);EK={st:'trio',t:0,n:0,m:0,bs:[mkBoss(0,own,EKW[0]),mkBoss(1,own,EKW[1]),BOSS].map((b,i)=>Object.assign(b,{x:110+Math.min(560,W*.56)*[.3,.62,.95][i]})),rage:0,por:null,dk:0,fl:0,ab:null,abT:5,abN:0,gh:[],say:null};
+const ekNew=x=>({st:'trio',t:0,n:0,m:0,bs:[],rage:0,por:null,dk:0,fl:0,ab:null,abT:5,abN:0,gh:[],say:null,...x});
+function ekStart(own){const f=ekFrom;ekFrom=ekRv=0;begin('solo',rs(),3,mkBoss(2,own,EKW[2]));newLevel(seedNow,2);P[0].vx=baseV(0);EK=ekNew({bs:[mkBoss(0,own,EKW[0]),mkBoss(1,own,EKW[1]),BOSS].map((b,i)=>Object.assign(b,{x:110+Math.min(560,W*.56)*[.3,.62,.95][i]}))});
  /* Nur für den Mod: gleich an einer späteren Stelle beginnen */
  if(f===1){count=0;grow(3000);ekDark()}if(f>1){ekRound(Math.min(3,f));if(f>3)BOSS.d=200}}
+/* ---------- Revanche ----------
+   Nur wer Kuromu selbst unterliegt, darf ihn gegen Funken sofort noch einmal fordern. Jede weitere Revanche derselben Begegnung kostet
+   1.000 mehr. Es geht im Dunkeln vor seinem Portal weiter, er hat wieder drei Leben. Wer wegläuft, muss warten, bis er wiederkommt. */
+const rvP=()=>5000+1000*ekRv,rvOk=()=>mode==='over'&&!!EK?.n&&EK.st!=='win';
+function rvShow(){const on=rvOk(),c=rvP(),z=c-save.coins;$('orv').hidden=!on;$('orow').hidden=on;if(!on)return;
+ $('orp').textContent='Er wartet noch! Du startest direkt vor seinem Portal, und er hat wieder drei Leben. Läufst du weg, ist die Chance vorbei.';
+ $('orc').textContent=z>0?'Du hast '+tsd(save.coins)+' Funken. Dir fehlen noch '+tsd(z)+'.':'Du hast '+tsd(save.coins)+' Funken. Jede weitere Revanche kostet 1.000 mehr.';
+ $('orgo').textContent='Revanche: '+tsd(c)+' Funken';$('orgo').disabled=z>0}
+/* Kurz warten, damit der letzte Tipp aufs Spiel nichts kauft */
+$('orgo').onclick=()=>{if(!rvOk()||save.coins<rvP()||performance.now()-overAt<900)return;save.coins-=rvP();ekRv++;store();const own=BOSS.own;begin('solo',rs(),3,mkBoss(2,own,EKW[2]));newLevel(seedNow,2);P[0].vx=baseV(0)*.6;EK=ekNew({rev:ekRv});count=0;grow(3000);ekDark();EK.t=4.4;EK.dk=1;EK.fl=1};
+$('orno').onclick=()=>{if(performance.now()-overAt<900)return;$('orv').hidden=true;$('orow').hidden=false;$('obo').textContent='Kuromu ist in der Dunkelheit verschwunden. Irgendwann taucht er wieder auf.';$('again').focus()};
 const ekSay=(a,b='',c='#fff3e2',l=2.8)=>{EK.say={a,b,c,t:l}};
 /* Ab hier kann nichts mehr passieren: Hindernisse verschwinden, die Lücken schließen sich */
 function ekSafe(){const p=P[0],r=L.roofs.find(q=>p.x>=q.x-13&&p.x<=q.x+q.w+13)||L.roofs.find(q=>q.x>p.x)||L.roofs[L.roofs.length-1],y=r.y0??r.y,x=Math.min(p.x-60,r.x);L.safe=true;
@@ -813,19 +825,19 @@ function ekStep(d){const e=EK,p=P[0],b=BOSS;e.t+=d;if(e.say&&(e.say.t-=d)<=0)e.s
   if(!e.rage&&e.bs[0].won&&e.bs[1].won){e.rage=.001;e.rageT=1.7}if(e.rageT>0&&(e.rageT-=d)<=0){L.rage=true;sfx('boss');sfx('boss3');ekSay('Kagemaru rastet aus!','Pass auf seine Feuersicheln auf',BC[2],3.2)}
   if(e.rage)e.rage+=d;if(b.won&&p.alive)ekDark();return}
  if(e.st==='dark'){for(const q of e.bs)if(q.out)bossRun(q,d,p);e.dk=Math.min(1,Math.max(0,(e.t-.9)/2.4));
-  if(e.t>5&&!e.kb){e.kb={l:3,x:0,y:-260,out:0,st:1,run:0};sfx('raun')}
+  if(e.t>5&&!e.kb){e.kb={l:3,x:0,y:-260,out:0,st:1,run:0};sfx('raun');if(e.rev)ekSay(['Du schon wieder?','Du gibst nicht auf …','Wie oft denn noch?'][Math.min(2,e.rev-1)],'Komm in meine Galaxie!',BC[3],3)}
   if(e.kb){const k=Math.min(1,(e.t-5)/2.6),u=1-(1-k)**3;e.kb.y=-260+u*500+Math.sin(time*1.4)*8*u;if(!e.por)e.kb.x=p.x+Math.max(520,W*.74)*.72;else e.kb.x+=(e.por.x-e.kb.x)*Math.min(1,d*3)}
   if(e.t>8.4&&!e.por)ekGate();if(e.por&&p.x>=e.por.x-14)ekEnter();return}
  /* In der Galaxie schwebt er voraus */
  if(!b.won){const om=Math.min(560,W*.56),v=p.vx,to=e.por?e.por.x:p.x+om*(.78+.22*Math.sin(time*.4+b.ph));b.x+=(e.por?0:v*d)+(to-b.x)*Math.min(1,d*(e.por?3:.9));b.y+=(292+Math.sin(time*1.3+b.ph)*26-b.y)*Math.min(1,d*4)}
- else{b.out+=d;b.x+=p.vx*d}
+ else if(e.st==='win'){b.x+=p.vx*d+(p.x+Math.min(420,W*.4)-b.x)*Math.min(1,d*2);b.y+=(300+Math.sin(time*1.3)*8-b.y)*Math.min(1,d*3)}
  if(b.hurt>0)b.hurt-=d;
  if(e.st==='gal'){if(!p.alive){e.ab=null;return}ekAb(d);if(mOf(p)>b.d-300&&!b.weak){b.weak=true;ekSay('Er wird müde!','Halt noch durch!',BC[3],2.2)}
   if(mOf(p)>b.d){e.ab=null;e.gh=[];ekSafe();e.t=0;b.hurt=1.6;sfx('crack');sfx('drum');for(let i=0;i<46;i++)fx.push({x:b.x+(Math.random()-.5)*90,y:b.y-70+(Math.random()-.5)*110,c:['#ff6fb8','#ffe3a8','#a8f3ff','#fff'][i%4],l:1.3,vx:p.vx+(Math.random()-.5)*620,vy:-Math.random()*420});
    if(e.n<3){e.st='gate';sfx('win');ekSay(['Sein erstes Leben ist weg!','Sein zweites Leben ist weg!'][e.n-1],'Er flieht durch ein Portal. Hinterher!','#ffd76b',3.4)}else{e.st='win';ekWin()}}return}
  if(e.st==='gate'){if(e.t>2.3&&!e.por)ekGate();if(e.por&&p.x>=e.por.x-14)ekEnter();return}
- if(e.st==='win'&&e.t>4.2&&mode==='play'){p.why='Der Endkampf ist vorbei';finish()}}
-function ekEnter(){sfx('dash');sfx('bell');if(EK.n)return ekRound(EK.n+1);EK.por=null;EK.fl=1;bossShow(3,BOSS.own,true)}
+ if(e.st==='win')ekFall(d);if(e.st==='win'&&e.t>WEND&&mode==='play'){p.why='Der Endkampf ist vorbei';finish()}}
+function ekEnter(){sfx('dash');sfx('bell');if(EK.n||EK.rev)return ekRound(EK.n+1);EK.por=null;EK.fl=1;bossShow(3,BOSS.own,true)}
 /* Eine Runde beginnt: neue Strecke ab 0 m, die Powerups sind wieder voll */
 function ekRound(n){const e=EK,p=P[0],own=BOSS.own,m=mOf(p);e.m+=m;p.bonus+=m;Object.assign(e,{n,st:'gal',t:0,por:null,kb:null,dk:0,ab:null,abT:n===3?4:5.5,abN:0,gh:[],say:null,fl:1});
  newLevel(rs(),2+n);BOSS={...mkBoss(3,own,EKG[n-1]),y:300,x:W*.4,st:n};
@@ -835,12 +847,21 @@ function ekRound(n){const e=EK,p=P[0],own=BOSS.own,m=mOf(p);e.m+=m;p.bonus+=m;Ob
    trug = Trugbilder, die sich vor dem Läufer auflösen und nie treffen, hast = die Zeit rast */
 const AB={dunkel:['Finsternis',4.4],zeit:['Zeitlupe',2.6],trug:['Trugbilder',4.6],hast:['Zeitraffer',3.6]},ABR=[[],['dunkel'],['zeit','dunkel'],['zeit','trug','hast','dunkel']],ABW=1;
 const ekEnv=k=>{const a=EK?.ab;if(!a||a.k!==k)return 0;const t=a.t-ABW,l=AB[k][1];return Math.max(0,Math.min(1,t/.45,(l-t)/.45))};
-const ekWarp=()=>EK&&mode==='play'&&!P[0].bot?1-.45*ekEnv('zeit')+.13*ekEnv('hast'):1;
+const ekWarp=()=>EK&&mode==='play'&&!P[0].bot?ekT()&&ekT()<.7?.45:1-.45*ekEnv('zeit')+.13*ekEnv('hast'):1;
 function ekAb(d){const e=EK,p=P[0];if(e.ab){const a=e.ab;a.t+=d;if(a.k==='trug'&&a.t>=ABW&&!a.on){a.on=1;const v=baseV(p.x);for(let i=0;i<5;i++){const x=p.x+v*(1.15+i*.85+Math.random()*.35),r=L.roofs.find(q=>x>q.x+60&&x<q.x+q.w-60&&!q.br);if(r&&!L.obs.some(o=>!o.gone&&Math.abs(o.x+(o.w||0)/2-x)<v*.3))e.gh.push({x,y:r.y,h:[46,88,60][i%3],k:i%3,l:0})}}
    if(a.t>ABW+AB[a.k][1]){e.ab=null;e.abT=[0,9,5.2,3.4][e.n]}}
  else if((e.abT-=d)<=0){const l=ABR[e.n],k=l[e.abN++%l.length];e.ab={k,t:0};sfx(k==='zeit'||k==='hast'?'zeit':'raun')}
  for(const q of e.gh)if(!q.l&&q.x-p.x<baseV(p.x)*.42){q.l=.001;puff(q.x,q.y-30,'#e09bff',9)}else if(q.l)q.l+=d;e.gh=e.gh.filter(q=>q.l<.5)}
-function ekWin(){const b=BOSS;bossWin();b.out=.001;ekSay('Kuromu ist besiegt!','+'+tsd(BOS[3].r)+' Funken','#ffd76b',4);if(!setGot()){save.own.push(SETK);b.set=1}save.bo.k=1;store()}
+/* ---------- Kuromus Ende ----------
+   Ein kleiner Film, nichts darin kann schiefgehen, die Belohnung ist beim Treffer schon gebucht. Sekunden nach dem Treffer:
+   WORT letzte Worte, WIM er fällt in sich zusammen, WEX Explosion und seine Galaxie zerbricht, WEYE sein Auge blinkt noch einmal, WEND Schluss. */
+const WORT=[[1.7,'Unmöglich …'],[4,'Meine Galaxie … sie zerbricht!'],[6.8,'Ich werde wiederkommen!']],WIM=9.6,WEX=10.8,WEYE=16.6,WEND=18.6;
+const ekT=()=>EK?.st==='win'?EK.t:0;
+function ekFall(d){const e=EK,b=BOSS,p=P[0],at=[[1.7,()=>sfx('wort')],[2.9,()=>ekRiss()],[4,()=>sfx('wort')],[5.3,()=>ekRiss()],[6.8,()=>sfx('wort')],[8,()=>ekRiss()],[8.8,()=>ekRiss()],[WIM,()=>sfx('implo')],[WEX,()=>{sfx('expl');e.fl=calm?.5:1;b.out=.001;
+  for(let i=0;i<110;i++){const a=i*2.399,v=120+Math.random()*620;fx.push({x:b.x,y:b.y-70,c:['#ff6fb8','#ffe3a8','#a8f3ff','#fff','#b48cff'][i%5],l:1.2+Math.random()*1.4,vx:p.vx+Math.cos(a)*v,vy:Math.sin(a)*v-160})}}],[WEX+1.1,()=>sfx('win')],[WEYE,()=>sfx('raun')]];
+ b.hurt=e.t<1.2?1.2:.18+.5*Math.min(1,e.t/WIM);if(b.out)b.out+=d;while(e.ev<at.length&&e.t>=at[e.ev][0])at[e.ev++][1]()}
+function ekRiss(){const b=BOSS;sfx('crack');sfx('drum');for(let i=0;i<16;i++)fx.push({x:b.x+(Math.random()-.5)*80,y:b.y-60+(Math.random()-.5)*110,c:i%2?'#fff':'#ffe3a8',l:.8,vx:P[0].vx+(Math.random()-.5)*420,vy:-Math.random()*300})}
+function ekWin(){const b=BOSS;bossWin(true);EK.say=null;EK.ev=0;EK.fl=calm?.4:.9;$('touch').className='';if(!setGot()){save.own.push(SETK);b.set=1}save.bo.k=1;store()}
 /* Ergebnis des Endkampfs */
 function ekEnd(){const e=EK,b=BOSS,o=$('obo');if(e.st==='win'){o.className='win';o.textContent='Du hast den Endboss besiegt! Du bekommst '+tsd(BOS[3].r)+' Funken extra!'+(b.set?' Das Set der Leere liegt jetzt in deinem Inventar!':'')+(b.title?' Dein neuer Titel: '+b.title+'.':'');return'Kuromu ist besiegt!'}
  save.bo.f[3]++;if(!e.n){o.textContent=e.rage?'Kagemaru war zu stark. Beim nächsten Mal schaffst du ihn!':'Die drei Bosse waren zu stark. Beim nächsten Mal schaffst du sie!';return'Der Endkampf ist verloren'}
@@ -1935,7 +1956,7 @@ function key(e,on){if(mode!=='play'||e.target.matches?.('input')||on&&(e.ctrlKey
  if(hit)e.preventDefault()}
 addEventListener('keydown',e=>key(e,true));addEventListener('keyup',e=>key(e,false));
 /* Nach dem Lauf startet die Leertaste sofort neu. Kurz warten, damit der letzte Sprung nicht schon zählt. Im Online-Raum erst, wenn alle fertig sind */
-addEventListener('keydown',e=>{if(e.code!=='Space'||mode!=='over'||$('over').hidden||$('over').inert||lvGo)return;const a=document.activeElement;if(a&&a!==document.body&&a!==$('again')&&$('over').contains(a))return;e.preventDefault();
+addEventListener('keydown',e=>{if(e.code!=='Space'||mode!=='over'||$('over').hidden||$('over').inert||lvGo||!$('orv').hidden)return;const a=document.activeElement;if(a&&a!==document.body&&a!==$('again')&&$('over').contains(a))return;e.preventDefault();
  if(e.repeat||performance.now()-overAt<350)return;if(kind==='net'&&others().some(o=>o.a&&o.r===round))return toast('Es laufen noch nicht alle ins Ziel. Warte kurz.');$('again').click()});
 addEventListener('blur',()=>{for(const p of P)if(!p.bot)p.k={};if(mode==='play'&&kind!=='net')paused=true});
 $('touch').querySelectorAll('button').forEach(b=>{b.onpointerdown=e=>{const k=b.dataset.k;e.preventDefault();if(paused){paused=false;return}press(P[0],k);P[0].k[k]=true};b.onpointerup=b.onpointercancel=b.onpointerleave=()=>{P[0].k[b.dataset.k]=false}});
@@ -2008,8 +2029,16 @@ function ekPlay(t,k,n){
   if(q===8||q===9)tone(t,62,.3,q===8?.26:.16,'sine',40);if(z===52)tone(t,2100,2,.02,'sine',300);return e}
  /* m: Er zeigt sich. Schwere Schläge, der Chor steigt an */
  if(k==='m'){const e=60/88/4,q=n%16,z=(n>>4)%4,ro=[26,27,29,33][z],th=[3,4,3,4][z];if(q===0||q===6){taiko(t,q?.3:.6,74);tone(t,mid(ro),1.4,.24,'sine')}if(q===0){for(const u of[24,24+th,31,36])choir(t,mid(ro+12+u),e*15,.07);organ(t,mid(ro+12),e*15,.07)}if(q===12||q===14)taiko(t,.25,110);if(q%2===0)tone(t,mid(ro+48+[0,th,7,12,7,th,0,-1][q/2]),.4,.045,'sine');return e}
- /* z: geschafft. Die Sterne leuchten wieder */
- if(k==='z'){const e=60/96/4,q=n%16,[ro,th]=[[38,4],[43,4],[35,3],[45,4]][(n>>4)%4];if(q===0){for(const u of[12,12+th,19])choir(t,mid(ro+u),e*15,.07);tone(t,mid(ro),1.8,.2,'sine')}if(q%2===0){const f=mid(ro+36+[0,th,7,12,th+12,12,7,th][q/2]);tone(t,f,.7,.07,'sine');tone(t,f*2,.4,.02,'sine')}return e}
+ /* u: seine letzten Worte. Seine Melodie aus der Rage, ganz langsam, mit Orgel und Chor, bis die Trommeln ihn überrollen */
+ if(k==='u'){const e=60/66/4,q=n%8,z=n>>3,[ro,th]=[[38,3],[34,4],[31,3],[33,4],[26,3]][Math.min(4,z)],m={0:[74,6],6:[69,2],8:[70,4],12:[74,4],16:[79,5],21:[77,3],24:[76,4],28:[81,4],32:[86,8]}[n];
+  if(q===0){for(const u of[24,24+th,31])choir(t,mid(ro+u),e*7.6,.05+.008*z);organ(t,mid(ro),e*7.6,.09);tone(t,mid(ro-(ro>34?12:0)),e*7,.3,'sine');taiko(t,.4+.08*z,70)}if(q===4)taiko(t,.2+.06*z,86);
+  if(q%2===0)tone(t,mid(ro+36+[0,th,7,12][q/2]),.5,.05,'triangle');if(m){brass(t,mid(m[0]),m[1]*e*.97,.075,2200);choir(t,mid(m[0]),m[1]*e,.07)}if(n>23)taiko(t,.1+.028*(n-23),110+(n-23)*7);return e}
+ /* f: Triumph in Dur. Bläser, Chor, Glocken und Pauken, der letzte Akkord klingt aus */
+ if(k==='f'){const e=60/126/4,q=n%16,z=n>>4;if(z>3)return e;const[ro,th]=[[38,4],[43,4],[33,4],[38,4]][z],m=[{0:[74,4],4:[78,2],6:[81,6],12:[86,4]},{0:[83,6],6:[81,2],8:[79,4],12:[83,4]},{0:[81,4],4:[85,4],8:[88,8]},{0:[90,20]}][z][q];
+  if(q===0){for(const u of[24,24+th,31])for(const h of[choir,brass])h(t,mid(ro+u),e*(z>2?24:15),h===choir?.06:.03,2400);organ(t,mid(ro),e*(z>2?24:15),.09);taiko(t,.55,72);hiss(t,.3,.28,3000)}
+  if(m){brass(t,mid(m[0]),m[1]*e*.97,.1,3200);brass(t,mid(m[0]-12),m[1]*e*.97,.06,2000);tone(t,mid(m[0]+12),Math.min(1.2,m[1]*e*1.5),.05,'sine')}
+  if(z<3){if('x..x..x.x.x.xxxx'[q]==='x')taiko(t,q%8?.22:.36,q%8?130:96);if(q%4===0)tone(t,150,.12,.3,'sine',44);if(q===4||q===12)hiss(t,.15,.18,1600)}
+  if(q%2===0)tone(t,mid(ro+36+[0,th,7,12,th+12,12,7,th][q/2]),.4,z>2?.035:.05,'sine');return e}
  const intro=k<'a',v=k.toLowerCase(),race=v==='t'||v==='w',rage=v==='r',m=EMU[race?'T':rage?'R':'G'],hot=v==='w'||v==='h',up=v==='w'?2:v==='h'?3:0,e=60/(m.b*(v==='w'?1.05:v==='h'?1.05:1))/4,s=n%m.len,q=s%16,z=Math.floor(n/m.len)%2,[r0,th]=m.c[s>>4],ro=r0+up,half=s>=128,hit=m.at[s],f=hit&&mid(hit[0]+up),d=hit&&hit[1]*e;
  if(race){/* Rennen */
   if('x..x..x...x.x...'[q]==='x')tone(t,150,.11,.32,'sine',42);if(q===4||q===12){hiss(t,.15,.2,1500);tone(t,225,.1,.16,'triangle',110)}if(q%2===0)hiss(t,.03,.055,7600);if('..x..x.x..x..xx.'[q]==='x')tone(t,q%4===2?330:250,.07,.1,'sine',190);
@@ -2041,7 +2070,7 @@ function ekPlay(t,k,n){
 function lurk(t,l,n){const e=60/[112,118,126][l]/4,q=n%16;if(q===0||q===3)taiko(t,q?.3:.5,90);if(q===8)brass(t,mid([38,38,26][l]+(n>>4)%2),e*7,.14,420);if(q%4===2)tone(t,mid(62+[0,1,3,1][(n>>2)%4]),.12,.06,'triangle');if(q%2)hiss(t,.02,.03,8000);return e}
 /* Welches Stück im Endkampf läuft. Großbuchstabe heißt Countdown, dann spielt nur der Auftakt */
 const ekMus=()=>{const e=EK,w=e.n===3?'r':e.n===2?'h':'g';if(!P[0].alive)return'q0';if(count>0)return(e.st==='trio'?'T':w.toUpperCase())+'3';
- if(e.st==='trio')return e.rage?'w3':'t3';if(e.st==='dark')return e.t<3.2?'w3':'y3';if(e.st==='win')return e.t<.5?w+'3':'z3';return w+'3'};
+ if(e.st==='trio')return e.rage?'w3':'t3';if(e.st==='dark')return e.t<3.2?'w3':'y3';if(e.st==='win')return e.t<1.1||e.t>=WIM&&e.t<WEX+1?'q0':e.t<WIM?'u3':'f3';return w+'3'};
 const musNow=()=>boAsk?boAsk.l===3?boAsk.meet?'m3':'y3':'a'+boAsk.l:EK&&mode==='play'?ekMus():mode==='play'&&BOSS&&!BOSS.won?P[0].alive?(count>0?'i':'b')+BOSS.l:'q0':'';let musAt='';
 /* ---------- Event-Musik ----------
    Während eines Events spielt die normale Melodie in einem neuen Gewand: eigene Tonart, eigenes Tempo, eigene Instrumente.
@@ -2083,7 +2112,10 @@ function sfx(k,n=1){if(!A)return;const t=A.currentTime;
  if(k==='spark')tone(t,mid(74+[0,3,5,7,10,12][n%6]+(n>11?12:0)),.16,.14,'sine');
  if(k==='glass'){hiss(t,.25,.3,4200);for(const[i,f]of[2100,2800,3500,2450].entries())tone(t+i*.035,f,.22,.07,'sine')}if(k==='crack')hiss(t,.2,.25,500);
  if(k==='dash')hiss(t,.28,.35,900);if(k==='wing'){hiss(t,.16,.3,500);hiss(t+.13,.2,.18,700);tone(t,380,.3,.12,'sine',820)}if(k==='bell'){tone(t,1180,.9,.16,'sine');tone(t,1770,.6,.08,'sine')}
- if(k==='out'){tone(t,420,.6,.28,'triangle',60);hiss(t,.28,.3,500)}if(k==='boss')for(const[i,f]of[196,185,196,185,147,110].entries()){tone(t+i*.13,f,.16+.5*(i===5),.2,'sawtooth',f*.94);if(i%2===0)tone(t+i*.13,90,.25,.4,'sine',45)}if(k==='boss3'){for(const[i,f]of[110,104,98,73].entries())tone(t+i*.3,f,.5+.9*(i===3),.22,'sawtooth',f*.9);tone(t,55,2,.4,'sine',30);tone(t+.2,1500,1.6,.05,'sine',180);hiss(t+.9,.3,.3,400)}if(k==='raun'){for(const[i,f]of[98,103.8,146.8].entries())choir(t+i*.12,f,1.9,.09);tone(t,1900,1.8,.03,'sine',240);tone(t,49,2,.3,'sine',36)}if(k==='por'){tone(t,70,1.6,.4,'sine',210);tone(t,240,1.3,.12,'sawtooth',960);for(let i=0;i<7;i++)tone(t+.15+i*.09,mid(62+[0,3,7,10,12,15,19][i]),.5,.07,'sine');hiss(t+.1,.3,.2,1200)}if(k==='zeit'){for(let i=0;i<4;i++)tone(t+i*.16,i%2?900:1200,.06,.13,'square');tone(t+.6,700,.7,.12,'sine',160)}if(k==='win')for(const[i,n]of[62,67,71,74,79].entries()){tone(t+i*.09,mid(n),.3+.4*(i===4),.18,'triangle');tone(t+i*.09,mid(n+12),.2,.06,'square')}
+ if(k==='out'){tone(t,420,.6,.28,'triangle',60);hiss(t,.28,.3,500)}if(k==='wort')for(const[i,f]of[74,66,70,58].entries()){tone(t+i*.16,f,.42,.2,'sawtooth',f*.8);tone(t+i*.16,f*1.5,.4,.09,'square',f*1.2);tone(t+i*.16,f/2,.5,.3,'sine')}
+ if(k==='implo'){tone(t,60,1.15,.3,'sine',1400);tone(t,90,1.15,.12,'sawtooth',1900);for(let i=0;i<14;i++)hiss(t+i*.08,.09,.02+.014*i,900+i*320)}
+ if(k==='expl'){tone(t,110,2.8,.9,'sine',20);tone(t+.03,70,2.2,.4,'triangle',24);for(let i=0;i<16;i++)hiss(t+i*.11,.29,.42*(1-i/17)**1.6,i?260+i*40:120);for(const[i,f]of[2100,2800,3500,1700,2450].entries())tone(t+.12+i*.07,f,.7,.05,'sine',f*.6)}
+ if(k==='boss')for(const[i,f]of[196,185,196,185,147,110].entries()){tone(t+i*.13,f,.16+.5*(i===5),.2,'sawtooth',f*.94);if(i%2===0)tone(t+i*.13,90,.25,.4,'sine',45)}if(k==='boss3'){for(const[i,f]of[110,104,98,73].entries())tone(t+i*.3,f,.5+.9*(i===3),.22,'sawtooth',f*.9);tone(t,55,2,.4,'sine',30);tone(t+.2,1500,1.6,.05,'sine',180);hiss(t+.9,.3,.3,400)}if(k==='raun'){for(const[i,f]of[98,103.8,146.8].entries())choir(t+i*.12,f,1.9,.09);tone(t,1900,1.8,.03,'sine',240);tone(t,49,2,.3,'sine',36)}if(k==='por'){tone(t,70,1.6,.4,'sine',210);tone(t,240,1.3,.12,'sawtooth',960);for(let i=0;i<7;i++)tone(t+.15+i*.09,mid(62+[0,3,7,10,12,15,19][i]),.5,.07,'sine');hiss(t+.1,.3,.2,1200)}if(k==='zeit'){for(let i=0;i<4;i++)tone(t+i*.16,i%2?900:1200,.06,.13,'square');tone(t+.6,700,.7,.12,'sine',160)}if(k==='win')for(const[i,n]of[62,67,71,74,79].entries()){tone(t+i*.09,mid(n),.3+.4*(i===4),.18,'triangle');tone(t+i*.09,mid(n+12),.2,.06,'square')}
  if(k==='tick')tone(t,520,.12,.2);if(k==='go')tone(t,1040,.3,.2)}
 const mt=()=>$('sound').textContent=save.mute?'Ton aus':'Ton an';mt();
 $('sound').onclick=()=>{save.mute=!save.mute;store();mt();audio();if(A)out.gain.value=save.mute?0:.5};
@@ -2334,8 +2366,14 @@ let galPic=null;function galMake(){const c=document.createElement('canvas'),n=90
  for(let i=0;i<2600;i++){const k=Math.sqrt(r()),a=k*8.2+(i%2)*Math.PI+(r()-.5)*1.1*(1.2-k*.5),d=24+k*390+(r()-.5)*40;q.globalAlpha=.25+r()*.75;q.fillStyle=['#fff','#ffd6f5','#a8f3ff','#ffe3a8','#c8a2ff'][i%5];q.beginPath();q.arc(Math.cos(a)*d,Math.sin(a)*d,.5+r()*r()*2.4,0,TAU);q.fill()}
  q.globalAlpha=1;R(0,0,150,'#fff3d6cc','#ffb0e000');R(0,0,62,'#ffffff','#ffe3a800');q.globalCompositeOperation='source-over';q.beginPath();q.arc(0,0,25,0,TAU);q.fillStyle='#05010d';q.fill();q.lineWidth=4;q.strokeStyle='#fff6d8';q.stroke();return c}
 function galPut(x,y,z,t,k=.5){galPic||=galMake();g.save();g.translate(x,y);g.rotate(-.32);g.scale(z,z*k);g.rotate(t);g.drawImage(galPic,-450,-450);g.restore()}
-function galSky(){const st=BOSS?.st||1;for(let i=0;i<110;i++){const x=((i*137.5-camX*.012*(1+i%3))%W+W)%W;g.globalAlpha=.3+.65*Math.abs(Math.sin(time*(.6+i%4*.2)+i*1.7));dot(x,i*61.3%470,i%7?1.1:2.1,['#fff','#c8f3ff','#ffd6f5'][i%3])}g.globalAlpha=1;
- galPut(W*.56,200,Math.max(.95,W/960),calm?.4:time*.05);
+/* Die Galaxie in 16 Scherben, einmal zugeschnitten */
+let galSp=null;function galSplit(){galPic||=galMake();const r=rng(77),pt=[];for(let y=0;y<5;y++)for(let x=0;x<5;x++)pt.push([x*225+(x%4?(r()-.5)*130:0),y*225+(y%4?(r()-.5)*130:0)]);galSp=[];
+ for(let i=0;i<16;i++){const x=i%4,y=i>>2,a=[y*5+x,y*5+x+1,y*5+x+6,y*5+x+5].map(j=>pt[j]),c=document.createElement('canvas'),q=c.getContext('2d'),X=x*225-65,Y=y*225-65;c.width=c.height=355;q.beginPath();for(const[u,v]of a)q.lineTo(u-X,v-Y);q.closePath();q.save();q.clip();q.drawImage(galPic,-X,-Y);q.restore();q.lineJoin='round';q.lineWidth=3;q.strokeStyle='#ffffffcc';q.stroke();galSp.push([c,x*225+112-450,y*225+112-450])}}
+function galBreak(u){galSp||galSplit();const z=Math.max(.95,W/960)*.8;g.save();g.translate(W*.56,200);g.rotate(-.32);g.scale(z,z*.5);for(const[i,[c,x,y]]of galSp.entries()){const k=1+u*(.55+i%3*.2)+(1-Math.exp(-u*4))*.35,a=Math.max(0,1-u/(3.2+i%4*.5));if(!a)continue;g.globalAlpha=a;g.save();g.translate(x*k,y*k+u*u*18);g.rotate(u*(i%2?.5:-.4));g.drawImage(c,-177,-177);g.restore()}g.restore();g.globalAlpha=1}
+function galSky(){const st=BOSS?.st||1,wt=ekT(),br=Math.max(0,wt-WEX),im=wt>WIM&&!br?((wt-WIM)/(WEX-WIM))**2:0;for(let i=0;i<110;i++){const x=((i*137.5-camX*.012*(1+i%3))%W+W)%W;g.globalAlpha=.3+.65*Math.abs(Math.sin(time*(.6+i%4*.2)+i*1.7));dot(x,i*61.3%470,i%7?1.1:2.1,['#fff','#c8f3ff','#ffd6f5'][i%3])}g.globalAlpha=1;
+ if(!wt)galPut(W*.56,200,Math.max(.95,W/960),calm?.4:time*.05);else if(br)galBreak(br);else galPut(W*.56,200,Math.max(.95,W/960)*(1-im*.3),(calm?.4:time*.05)+im*2.5);
+ if(br){const k=Math.min(1,br/4.5);g.globalAlpha=k;g.fillStyle=lin(0,0,0,H,['#1a1250','#5a3a9a','#ff9a8a','#ffe3a8']);g.fillRect(0,0,W,H);if(cv.height>H*sc+1){g.fillStyle='#1a1250';g.fillRect(0,-cv.height/sc,W,cv.height/sc+1)}g.globalAlpha=(1-k*.4)*.9;for(let i=0;i<50;i++)dot(i*137.5%W,i*61.3%300,i%7?1.1:2.1,'#fff');glow(W*.56,H*.86,300*k,'#fff3d6','88');g.globalAlpha=1;
+  const o=Math.min(1,(wt-WEYE)/.5,(WEND-.5-wt)/.3);if(o>0){const x=W*.6,y=150;glow(x,y,95*o,'#2a0a5a','ee');g.save();g.translate(x,y);g.scale(2.6,2.6*o);g.beginPath();g.moveTo(-10,0);g.quadraticCurveTo(0,-9,10,0);g.quadraticCurveTo(0,9,-10,0);fill('#ff2f6a');g.beginPath();g.ellipse(0,0,2,5,0,0,TAU);fill('#05010d');g.restore()}return true}
  const x=W*.13,y=96;g.save();g.translate(x,y);dot(0,0,46,'#3fb8c9');g.beginPath();g.arc(0,0,46,0,TAU);g.clip();for(const[a,h,c]of[[-30,10,'#8ff0e0'],[-6,16,'#2a8fae'],[22,9,'#7fe3ea']]){g.fillStyle=c;g.fillRect(-50,a,100,h)}g.fillStyle='#05010d99';g.beginPath();g.arc(-20,14,52,0,TAU);g.rect(80,-80,-160,160);g.fill('evenodd');g.restore();g.save();g.translate(x,y);g.rotate(.35);g.beginPath();g.ellipse(0,0,80,16,0,-.3,Math.PI+.3);ink('#ffc9f0cc',6);g.beginPath();g.ellipse(0,0,95,20,0,-.3,Math.PI+.3);ink('#b58cff88',3);g.restore();
  dot(W*.36,58,13,'#ff8a6b');dot(W*.36-4,54,3.6,'#c9573f');
  if(st>2){g.fillStyle='rgba(255,40,120,'+(.1+.06*Math.sin(time*5))+')';g.fillRect(0,0,W,H)}return true}
@@ -2512,8 +2550,26 @@ let shC=null;function shade(x,y,z,al=1,sq=1){shC||=document.createElement('canva
 function portal(q){const k=1-(1-Math.min(1,q.t/.8))**3,x=q.x,y=q.y-118,a=74*k,b=126*k;if(k<=0)return;glow(x,y,250*k,'#b44fff','88');g.save();g.beginPath();g.ellipse(x,y,a,b,0,0,TAU);g.clip();g.fillStyle='#07010f';g.fillRect(x-a,y-b,a*2,b*2);galPut(x,y,.5,time*1.6,.9);g.restore();
  for(const[u,w,c]of[[1.08,9,'#7a2fd8'],[1.02,5,'#ff6fb8'],[.97,2.5,'#fff']]){g.beginPath();for(let i=0;i<=40;i++){const v=i/40*TAU,z=u+.035*Math.sin(v*7+time*9)+.025*Math.sin(v*11-time*7);g.lineTo(x+Math.cos(v)*a*z,y+Math.sin(v)*b*z)}g.closePath();ink(c,w)}
  for(let i=0;i<14;i++){const v=i*2.4+time*(1.6+i%3*.5),z=1.1+.5*((time*.7+i*.37)%1);g.globalAlpha=1-(z-1.1)*1.9;dot(x+Math.cos(v)*a*z,y+Math.sin(v)*b*z,2.4,i%2?'#ffe3a8':'#a8f3ff')}g.globalAlpha=1}
+/* Kuromus Ende: Risse aus Licht, Strahlen, dann stürzt er in sich zusammen und zerspringt */
+const RISS=[[[-2,-50],[-12,-34],[-5,-24],[-15,-8]],[[4,-46],[14,-30],[7,-18],[16,-2]],[[-4,-70],[3,-62],[-3,-56]],[[-5,-24],[4,-12],[-3,4],[3,14]],[[7,-18],[-2,-6],[8,8]]];
+function ekTod(){const e=EK,b=BOSS,t=e.t,cx=b.x,cy=b.y-70;
+ if(t>=WEX){const u=t-WEX;for(let i=0;i<4;i++){const q=(u-i*.2)*760;if(q>0&&q<W*1.5){g.globalAlpha=(1-q/(W*1.5))*.9;g.beginPath();g.arc(cx,cy,q,0,TAU);ink(['#fff','#ff9ad8','#a8f3ff','#ffe3a8'][i],26*(1-q/(W*1.5))+2)}}
+  if(u<3)for(let i=0;i<18;i++){const a=i*2.399,v=150+i%5*70,k=1-u/3,z=9+i%4*7;g.globalAlpha=k;g.save();g.translate(cx+Math.cos(a)*v*u,cy+Math.sin(a)*v*u*.8+70*u*u);g.rotate(a+u*(2+i%3)*(i%2?1:-1));poly(-z,z*.6,z*.2,-z,z,z*.4,z*.1,z*.9);fill(i%3?'#1a0a3a':'#4a1f8a');ink('#e9c8ff',1.6);g.restore()}
+  if(u<1.6)glow(cx,cy,420*(1-u/1.6)+30,'#fff3d6',u<.5?'ee':'88');g.globalAlpha=1;return}
+ const k=Math.max(0,Math.min(1,(t-1.4)/(WIM-1.4))),v=t>WIM?(t-WIM)/(WEX-WIM):0,z=Math.max(.05,1-v*v*.95);
+ glow(cx,cy,90+230*k,'#ffe3f4','66');for(let i=0;i<Math.round(k*13);i++){const a=i*2.399+time*(calm?0:.25),l=(110+i%4*60+230*k)*(1-v*.8),w=.05+.02*(i%3);g.globalAlpha=.16+.2*k*(calm?.6:.5+.5*Math.sin(time*5+i*2));g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(a-w)*l,cy+Math.sin(a-w)*l);g.lineTo(cx+Math.cos(a+w)*l,cy+Math.sin(a+w)*l);g.closePath();fill(i%3?'#fff3d6':'#ff9ad8')}g.globalAlpha=1;
+ if(v)for(let i=0;i<40;i++){const a=i*2.399,q=1-(time*1.5+i*.37)%1,d=40+q*W*.5;g.globalAlpha=(1-q)*.9;g.beginPath();g.moveTo(cx+Math.cos(a)*d,cy+Math.sin(a)*d);g.lineTo(cx+Math.cos(a)*(d+34),cy+Math.sin(a)*(d+34));ink(i%2?'#fff':'#e09bff',2.5)}g.globalAlpha=1;
+ g.save();g.translate(cx,cy);g.rotate(v*v*3);g.scale(z,z);g.translate(-cx,-cy);bossGal(b,1);
+ g.translate(b.x+(b.hurt>0?Math.sin(time*70)*7*b.hurt:0),b.y+(b.hurt>0?Math.cos(time*61)*5*b.hurt:0));g.scale(2.15,2.15);g.lineCap=g.lineJoin='round';const n=[2.9,5.3,5.3,8,8.8];RISS.forEach((l,i)=>{const q=Math.min(1,(t-n[i])/.25);if(q<=0)return;g.beginPath();l.forEach(([x,y],j)=>j/(l.length-1)<=q&&g.lineTo(x,y));ink('#ff6fb8aa',5);ink('#fff',2.2)});g.restore();
+ if(v)glow(cx,cy,60+120*v,'#ffffff','ee')}
+/* Kinobalken, seine letzten Worte Buchstabe für Buchstabe und am Ende der Sieg */
+function ekFilm(){const t=EK.t,o=H-cv.height/sc,c=Math.min(1,Math.max(0,t-.5)/.6)*Math.min(1,Math.max(0,WEND-t)/.4),sm=W<700;g.fillStyle='#05020a';g.fillRect(0,o,W,46*c);g.fillRect(0,H-46*c,W,46*c);
+ const w=WORT.findLast(q=>t>=q[0]);if(w&&t<WIM&&t<w[0]+2.7){const a=Math.min(1,(w[0]+2.7-t)*3),s=w===WORT[2]?sm?38:58:sm?32:46,all=w[1],b=all.split(' '),l=[];if(sm&&all.length>16){let i=1;while(b.slice(0,i).join(' ').length<all.length/2-2)i++;l.push(b.slice(0,i).join(' '),b.slice(i).join(' '))}else l.push(all);
+  let n=Math.floor((t-w[0])*20);g.globalAlpha=a;const y0=sm?114:134;txt('Kuromu',W/2,y0-s-2,sm?17:20,BC[3],'center');l.forEach((q,i)=>{g.font='800 '+s+'px Grandstander,"Trebuchet MS",sans-serif';const m=g.measureText(q).width,f=Math.min(1,(W-36)/m),z=s*f;if(n>0)txt(q.slice(0,n),W/2-m*f/2,y0+i*(s+6),z,w===WORT[2]?'#ff6f9a':'#fff3e2');n-=q.length+1});g.globalAlpha=1}
+ if(t>WEX+1.2){const k=Math.min(1,(t-WEX-1.2)/.45),z=(sm?.6:1)*(1+.5*(1-k)**2);g.globalAlpha=k*Math.min(1,Math.max(0,WEYE-t)*3);txt('Kuromu ist besiegt!',W/2,150,58*z,'#ffd76b','center');if(t>WEX+2)txt('+'+tsd(BOS[3].r)+' Funken',W/2,190,(sm?22:30),'#fff3e2','center');g.globalAlpha=1}
+ if(save.bo.w[3]>1&&t>2&&t<WEX)txt('Springen: Szene überspringen',W/2,H-16,14,'#b9a2ff','center')}
 /* Hinter der Strecke */
-function ekBack(){const e=EK,b=BOSS;if(e.st==='trio'||e.st==='dark'){for(const q of[...e.bs].reverse()){if(q.y>H+200)continue;const wild=q.l===2&&e.rage&&!q.out;
+function ekBack(){const e=EK,b=BOSS;if(e.st==='win')return ekTod();if(e.st==='trio'||e.st==='dark'){for(const q of[...e.bs].reverse()){if(q.y>H+200)continue;const wild=q.l===2&&e.rage&&!q.out;
    if(wild){const k=Math.min(1,e.rage),f=.7+.3*Math.sin(time*11);glow(q.x,q.y-60,170*k,'#ff2f1f','99');for(let i=0;i<9;i++){const u=(time*1.7+i/9)%1,x=q.x-62+i*37%124+Math.sin(time*5+i)*8;g.globalAlpha=(1-u)*k;g.beginPath();g.moveTo(x,q.y-20-u*170);g.quadraticCurveTo(x+13,q.y-u*140,x,q.y+6-u*130);g.quadraticCurveTo(x-13,q.y-u*140,x,q.y-20-u*170);fill(['#ff5a1f','#ffb52e','#e0243a'][i%3])}g.globalAlpha=f}g.globalAlpha=1;
    bossFig(q);if(!q.out&&time<5)txt(BSN[q.l],q.x,q.y-[78,112,170][q.l],15,BC[q.l],'center')}return}
  let c=0;for(const o of L.obs)if(!o.gone&&(o.t==='komet'||o.t==='welle')){const u=eta(o);if(u>.3&&u<1.3)c=Math.max(c,Math.min(1,(1.3-u)*3,(u-.3)*4))}b.cast=e.ab&&e.ab.t<ABW?1:c;
@@ -2530,7 +2586,7 @@ function ekFront(){const e=EK,p=P[0];if(e.st==='trio'&&e.rage){const k=Math.min(
 function ekHud(){const e=EK,sm=W<1000;if(e.st==='trio')e.bs.forEach((b,i)=>{const x=sm?18:W/2+(i-1)*190,y=sm?102+i*35:28,al=sm?'left':'center',on=!b.won;g.globalAlpha=on?1:.55;txt(BSN[i],x,y,sm?15:18,i===2&&e.rage&&on?'#ff4a3a':BC[i],al);txt(!on?'Besiegt!':b.out?'Gestürzt!':tsd(mOf(b))+' m',x,y+(sm?16:19),sm?13:14,on?'#fff3e2':'#7ff0d2',al);g.globalAlpha=1});
  else if(e.n){const x=sm?W-18:W/2,y=sm?90:28,al=sm?'right':'center',l=e.st==='gal'?4-e.n:3-e.n;txt('Kuromu',x,y,sm?17:20,BC[3],al);for(let i=0;i<3;i++){star(sm?W-74+i*24:W/2-26+i*26,y+18,10,4.6,5);fill(i<l?'#ff6fb8':'#2a1160');ink('#14041f',2);}
   if(count>0)txt(['Runde 1 von 3','Runde 2 von 3','Runde 3 von 3'][e.n-1],W/2,W<700?92:84,W<700?26:34,e.n===3?'#ff6fb8':'#ffe3a8','center')}
- if(count>0)return;const q=e.say,z=W<700?.52:1;if(q){g.globalAlpha=Math.min(1,q.t*2);txt(q.a,W/2,150,50*z,q.c,'center');if(q.b)txt(q.b,W/2,184,Math.max(15,25*z),'#fff3e2','center');g.globalAlpha=1}
+ if(count>0)return;const q=e.say,z=W<700?.52:1;if(q){g.globalAlpha=Math.min(1,q.t*2);const x=e.st==='dark'?W*.34:W/2;txt(q.a,x,150,(e.st==='dark'?42:50)*z,q.c,'center');if(q.b)txt(q.b,x,184,Math.max(15,25*z),'#fff3e2','center');g.globalAlpha=1}
  else if(e.ab&&e.ab.t<ABW+.6){g.globalAlpha=Math.min(1,e.ab.t*6,(ABW+.6-e.ab.t)*4);txt(AB[e.ab.k][0]+'!',W/2,140,40*Math.max(.7,z),{dunkel:'#b48cff',zeit:'#8fd8ff',trug:'#e09bff',hast:'#ff6f8a'}[e.ab.k],'center');g.globalAlpha=1}}
 /* Bühne der Kampfansage: links du, rechts der Boss. Vor dem Endkampf sieht man nur einen Umriss im Nebel (un) */
 function drawBossIntro(n){if(!boAsk)return;const c=$('bocv'),q=c.getContext('2d'),l=boAsk.l,un=l===3&&!boAsk.meet,a=(performance.now()-boAsk.at)/1000,e=k=>calm?1:1-(1-Math.max(0,Math.min(1,(a-k)/.6)))**3,o=time,w=1040,h=500;g=q;time=n/1000;try{q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,w,h);q.save();q.beginPath();q.roundRect(0,0,w,h,34);q.clip();
@@ -2563,11 +2619,11 @@ function lantern(p,al=1){g.save();g.globalAlpha=al;g.translate(p.x,p.y);const lo
  if(p.bell>0){g.beginPath();g.ellipse(0,-30,33,38,0,0,TAU);fill('#c8fff033');g.strokeStyle='#dffff6';g.lineWidth=3;g.stroke()}g.restore()}
 const txt=(t,x,y,s,c='#fff3e2',a='left')=>{g.font=`800 ${s}px Grandstander,"Trebuchet MS",sans-serif`;g.textAlign=a;g.lineWidth=s/6;g.lineJoin='round';g.strokeStyle='#2c1338';g.strokeText(t,x,y);g.fillStyle=c;g.fillText(t,x,y)};
 function draw(){g.setTransform(sc,0,0,sc,0,cv.height-H*sc);if(cv.height>H*sc+1){g.fillStyle=PAL[gNow()][0];g.fillRect(0,-cv.height/sc,W,cv.height/sc)}
- sky();{const v=mode==='menu'||P.length>1?EV:RUNEV;if(v)evSky(v.t)}weather();if(mode!=='menu'&&L.l<3){const q=deep(camX+W*.16);if(q){g.fillStyle=`rgba(150,12,40,${.26*q})`;g.fillRect(0,0,W,H)}}g.save();g.translate(-camX,0);if(BOSS&&mode!=='menu')bossDraw();world();if(BOSS&&mode!=='menu')bossFlag();
+ sky();{const v=mode==='menu'||P.length>1?EV:RUNEV;if(v)evSky(v.t)}weather();if(mode!=='menu'&&L.l<3){const q=deep(camX+W*.16);if(q){g.fillStyle=`rgba(150,12,40,${.26*q})`;g.fillRect(0,0,W,H)}}g.save();{const t=ekT(),k=calm||!t?0:t<1?1-t:t>WEX&&t<WEX+1.6?(WEX+1.6-t)*1.3:t>WIM&&t<WEX?(t-WIM)*.4:0;g.translate(-camX+Math.sin(time*83)*9*k,Math.cos(time*71)*7*k)}if(BOSS&&mode!=='menu')bossDraw();world();if(BOSS&&mode!=='menu')bossFlag();
  if(kind==='net'&&mode!=='menu')for(const o of others())if(o.r===round&&o.a){const s=ghosts[o.id]||={x:o.x,y:o.y};s.x+=(o.x-s.x)*.3;s.y+=(o.y-s.y)*.4;figure({...o,...s,ground:true},.6);txt(o.n,s.x,s.y-72,14,o.c,'center')}
  for(const p of P)if(p.alive){figure(p);if(P.length>1)txt(p.name,p.x,p.y-72,14,p.c,'center')}
  for(const f of fx){g.globalAlpha=Math.min(1,f.l*2);if(f.t)txt(f.t,f.x,f.y,20,f.c,'center');else if(f.k)bit(f);else if(f.z){g.save();g.translate(f.x,f.y);g.rotate(f.a+f.l*7);g.beginPath();g.moveTo(-f.z,f.z*.5);g.lineTo(f.z*.7,f.z*.6);g.lineTo(0,-f.z);g.closePath();fill(f.c);g.restore()}else{g.fillStyle=f.c;g.fillRect(f.x-3,f.y-3,6,6)}}g.globalAlpha=1;g.restore();if(EK&&mode!=='menu')ekFront();
- if(mode==='menu')return;
+ if(mode==='menu')return;if(EK?.st==='win'&&mode==='play')return ekFilm();
  P.forEach((p,i)=>{const x=18+i*W/Math.max(1,P.length);const solo=kind==='solo'&&!DU&&P.length===1,big=(P.length>1?p.name+'  ':'')+tsd(mOf(p))+' m';txt(big,x,38,P.length>1?20:30,p.alive?'#fff3e2':'#b58aa5');txt((DU?'':'Wind '+p.dashN+'   Glocke '+p.bellN+'   Flügel '+p.wingN+'   ')+'Funken '+earn(p),x,60,14,p.c);if(solo)txt(tsd(score(p))+' Punkte',x+Math.max(74,big.length*17+16),38,18,p.x>=DEEP?'#ff8a70':'#ffe3cf');
   if(p.combo>2){rr(x,70,120,8,4);fill('#2c133899');rr(x,70,120*Math.max(0,p.ct/1.6),8,4);fill('#ffc9dd');txt('Kombo '+p.combo,x+128,79,14,'#ffc9dd')}});
  if(RUNEV){evTok(RUNEV.t,32,112,1);txt(evAmt(P[0])+'',52,119,20,'#ffd76b')}
@@ -2758,5 +2814,5 @@ $('navdu').hidden=$('dustart').hidden=!WEB;
 if(WEB&&save.duel){const t=setInterval(()=>{if(!uid0||!room)return;clearInterval(t);if(save.duel&&!DU)duOpen(save.duel)},200)}
 
 menu();requestAnimationFrame(frame);
-if(location.protocol==='file:')self.__t={setEv(e){evs=e?[e]:[];evCalc()},set cnt(v){count=v},ERK,ERG,ERS,erAll,erT,erV,erN,erCheck,erRun,erRead,get ERM(){return ERM},BMUS,battle,lurk,ekPlay,EMU,ekMuf,boTit,by,deep,baseV,KITX,bossGal,GAL,box,get EK(){return EK},set ekFrom(v){ekFrom=v},ekRound,ekDark,ekWarp,ekEnv,AB,EKW,EKG,BOSSI,setGot,EMUS,fest,norm0,evMu,musNow,get musAt(){return musAt},set snd([a,o,n]){A=a;out=o;noise=n},get snd(){return[A,out,noise]},simB:sim,prune,get camX(){return camX},BOS,bossShow,bossRoll,bossAt,runSolo,bossFig,get BOSS(){return BOSS},set boAt(v){if(boAsk)boAsk.at=v},set boNext(v){boNext=v},loTick,loDraw,loCfg,loId,loPer,loEnd,loSt,loAlt,get LO(){return LO},get LR(){return LR},loRead,SETS,POTS,item,packPic,get AK(){return AK},akNow,akItems,akRun,akBid,akTalk,AKT,AKL,openChill,GARTEN,HALLE,get DU(){return DU},wkAt,cPos:(x,y)=>[(x-cCam)*cS,y*cS+cTop],get KM(){return KM},duStep,get duOut(){return duOut},get EV(){return EV},get RUNEV(){return RUNEV},evMark,EVT,get accs(){return accs},get mp(){return mp},seats,others,cOther,rude,me,bub,get cg(){return cg},pull,SLOT,PAIR,RAR,RN,SHOP,icon,figure,tsd,dress,set flat(v){flat=v},set g(v){g=v||G},step,draw,grow,crumble,newLevel,box,get L(){return L},set time(v){time=v},get time(){return time},begin,save,sim,get P(){return P},get mode(){return mode},newP,botRun(seed){newLevel(seed);P=[Object.assign(newP('#fff','',0),{bot:true})];mode='play';count=0;time=0;endT=0;camX=0;let i=0;while(P[0].alive&&i<120*120){sim(S);if(i++%120===0)prune()}return[Math.round(P[0].x),P[0].why]}};
+if(location.protocol==='file:')self.__t={setEv(e){evs=e?[e]:[];evCalc()},set cnt(v){count=v},ERK,ERG,ERS,erAll,erT,erV,erN,erCheck,erRun,erRead,get ERM(){return ERM},BMUS,battle,lurk,press,ekPlay,EMU,ekMuf,boTit,by,deep,baseV,KITX,bossGal,GAL,box,WORT,WIM,WEX,WEND,rvP,rvOk,get ekRv(){return ekRv},get EK(){return EK},set ekFrom(v){ekFrom=v},ekRound,ekDark,ekWarp,ekEnv,AB,EKW,EKG,BOSSI,setGot,EMUS,fest,norm0,evMu,musNow,get musAt(){return musAt},set snd([a,o,n]){A=a;out=o;noise=n},get snd(){return[A,out,noise]},simB:sim,prune,get camX(){return camX},BOS,bossShow,bossRoll,bossAt,runSolo,bossFig,get BOSS(){return BOSS},set boAt(v){if(boAsk)boAsk.at=v},set boNext(v){boNext=v},loTick,loDraw,loCfg,loId,loPer,loEnd,loSt,loAlt,get LO(){return LO},get LR(){return LR},loRead,SETS,POTS,item,packPic,get AK(){return AK},akNow,akItems,akRun,akBid,akTalk,AKT,AKL,openChill,GARTEN,HALLE,get DU(){return DU},wkAt,cPos:(x,y)=>[(x-cCam)*cS,y*cS+cTop],get KM(){return KM},duStep,get duOut(){return duOut},get EV(){return EV},get RUNEV(){return RUNEV},evMark,EVT,get accs(){return accs},get mp(){return mp},seats,others,cOther,rude,me,bub,get cg(){return cg},pull,SLOT,PAIR,RAR,RN,SHOP,icon,figure,tsd,dress,set flat(v){flat=v},set g(v){g=v||G},step,draw,grow,crumble,newLevel,box,get L(){return L},set time(v){time=v},get time(){return time},begin,save,sim,get P(){return P},get mode(){return mode},newP,botRun(seed){newLevel(seed);P=[Object.assign(newP('#fff','',0),{bot:true})];mode='play';count=0;time=0;endT=0;camX=0;let i=0;while(P[0].alive&&i<120*120){sim(S);if(i++%120===0)prune()}return[Math.round(P[0].x),P[0].why]}};
 }</script></body></html>

@@ -6,7 +6,7 @@ let p=await open();const A=process.argv[4]||'abc';
 if(A.includes('a')){
 // 1. Zufall
 const st=await p.evaluate(()=>{const q=[0,0,0];let gap=0,mx=0,mn=99,n=0;self.__bo=1;__t.save.bo.n=0;for(let i=0;i<40000;i++){gap++;const l=__t.bossRoll();if(l>=0){q[l]++;n++;mx=Math.max(mx,gap);mn=Math.min(mn,gap);gap=0;__t.save.bo.n=0}}self.__bo=0;return{q,mx,mn,avg:40000/n}});console.log(JSON.stringify(st));
-const N=st.q[0]+st.q[1]+st.q[2];T('selten genug',st.avg>6&&st.avg<10,st.avg);T('Höchstabstand',st.mx<=14,st.mx);T('Mindestabstand',st.mn>=3,st.mn);T('schwer am seltensten',st.q[2]<st.q[1]&&st.q[1]<st.q[0]);T('schwer 15 %',Math.abs(st.q[2]/N-.15)<.02);
+const N=st.q[0]+st.q[1]+st.q[2];T('selten genug',st.avg>6&&st.avg<10,st.avg);T('Höchstabstand',st.mx<=14,st.mx);T('Mindestabstand',st.mn>=3,st.mn);T('schwer am seltensten',st.q[2]<st.q[1]&&st.q[1]<st.q[0]);T('schwer 28 %, etwa alle 30 Läufe',Math.abs(st.q[2]/N-.28)<.02&&40000/st.q[2]>26&&40000/st.q[2]<34,40000/st.q[2]);
 T('Tabelle',await p.evaluate(()=>__t.BOS.map(b=>b.r).join()==='150,500,1000,10000'&&__t.BOS[2].d[0]>=10000));
 // 2. Kampfansage + Ablauf je Stufe
 for(const l of[0,1,2]){await p.evaluate(l=>{__t.boNext=l},l);await p.click('#solo');await p.click('#vlvl [data-l="0"]');T('Ansage '+l,await p.isVisible('#vboss'));await p.waitForTimeout(150);await p.keyboard.press('Space');T('Sofort tippen zählt nicht '+l,await p.isVisible('#vboss'));await p.waitForTimeout(2300);await p.screenshot({path:O+'ansage'+l+'.png'});

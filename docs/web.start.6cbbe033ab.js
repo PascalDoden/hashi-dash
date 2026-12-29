@@ -1,5 +1,5 @@
 /* Wählt die Sprache und lädt die passende Fassung. Ohne eigene Wahl zählt die Sprache des Browsers.
    Geladen wird sofort, gestartet erst, wenn die Seite ganz aufgebaut ist */
 {let l;try{l=localStorage.getItem('hashi-lang')}catch(e){}if(l!=='de'&&l!=='en')l=/^(de|gsw|lb)/i.test(navigator.language||'de')?'de':'en';
-const D=document,u=l==='en'?'web.en.210389077d.js':'web.de.210389077d.js',p=D.createElement('link');D.documentElement.lang=l;p.rel='preload';p.as='script';p.href=u;D.head.append(p);
+const D=document,u=l==='en'?'web.en.fbf3ed3ecf.js':'web.de.fbf3ed3ecf.js',p=D.createElement('link');D.documentElement.lang=l;p.rel='preload';p.as='script';p.href=u;D.head.append(p);
 const go=()=>{const s=D.createElement('script');s.src=u;D.head.append(s)};D.readyState==='loading'?D.addEventListener('DOMContentLoaded',go):go()}

@@ -1480,7 +1480,20 @@
   "Runde 2 von 3": "Round 2 of 3",
   "Runde 3 von 3": "Round 3 of 3",
   "Endkampf": "Final battle",
-  "Das Seltenste, was es gibt. Die Sachen der Leere bekommt nur, wer den unbekannten Boss besiegt, und man kann sie nicht tauschen.": "The rarest items of all. The Void items only go to players who beat the unknown boss, and they can’t be traded."
+  "Das Seltenste, was es gibt. Die Sachen der Leere bekommt nur, wer den unbekannten Boss besiegt, und man kann sie nicht tauschen.": "The rarest items of all. The Void items only go to players who beat the unknown boss, and they can’t be traded.",
+  "Er wartet noch! Du startest direkt vor seinem Portal, und er hat wieder drei Leben. Läufst du weg, ist die Chance vorbei.": "He’s still waiting! You start right in front of his portal, and he has all three lives again. If you run away, the chance is gone.",
+  "Funken. Dir fehlen noch": "Sparks. You still need",
+  "Funken. Jede weitere Revanche kostet 1.000 mehr.": "Sparks. Each further rematch costs 1,000 more.",
+  "Revanche:": "Rematch:",
+  "Kuromu ist in der Dunkelheit verschwunden. Irgendwann taucht er wieder auf.": "Kuromu has vanished into the darkness. He’ll show up again someday.",
+  "Du schon wieder?": "You again?",
+  "Du gibst nicht auf …": "You won’t give up …",
+  "Wie oft denn noch?": "How many more times?",
+  "Komm in meine Galaxie!": "Come to my galaxy!",
+  "Unmöglich …": "Impossible …",
+  "Meine Galaxie … sie zerbricht!": "My galaxy … it’s breaking apart!",
+  "Ich werde wiederkommen!": "I will return!",
+  "Springen: Szene überspringen": "Jump: skip scene"
  },
  "keep": [
   "nav button",
