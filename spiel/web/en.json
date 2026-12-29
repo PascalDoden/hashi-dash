@@ -1580,7 +1580,9 @@
   "Von einer rollenden Welt überrannt": "Run over by a rolling world",
   "Spiegelwelt": "Mirror World",
   "Genug gespielt!": "Enough games!",
-  "Jetzt endet alles!": "Now everything ends!"
+  "Jetzt endet alles!": "Now everything ends!",
+  "Im Boss Rush gibt es keine neuen": "No refills in Boss Rush",
+  "Deine Powerups müssen für alle Bosse reichen": "Your power-ups must last for every boss"
  },
  "keep": [
   "nav button",

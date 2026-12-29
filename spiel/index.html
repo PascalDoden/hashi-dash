@@ -532,7 +532,7 @@ function puff(x,y,c,n){for(let i=0;i<n;i++)fx.push({x,y,c,l:.7,vx:(Math.random()
 function press(p,k){if(mode==='play'&&k==='up'&&(ekT()>2&&save.bo.w[3]>1||EK?.st==='fin'&&EK.t>2&&save.br.w>1)){p.why=EK.br?'Der Boss Rush ist vorbei':'Der Endkampf ist vorbei';return finish()}if(k==='up')p.buf=.12;
  if(mode!=='play'||count>0||!p.alive)return;
  const own=kind==='solo'||kind==='net',use=q=>{p.pu=1;if(own&&!hasP(q)){save[q]=Math.max(0,(+save[q]||0)-1);store()}};
- const no=own&&{dash:!p.dashN&&'w',bell:!p.bellN&&'b',wing:!p.wingN&&'l'}[k];if(no){const[,nm,,mx]=EXTRA.find(q=>q[0]===no);say(p.x,p.y-100,DU?'Im Duell ohne Powerups':hasP(no)||save[no]>0?'Nur '+mx+'x pro Runde':nm+' gibt es im Shop','#ffc9dd')}
+ const no=own&&{dash:!p.dashN&&'w',bell:!p.bellN&&'b',wing:!p.wingN&&'l'}[k];if(no){const[,nm,,mx]=EXTRA.find(q=>q[0]===no);say(p.x,p.y-100,DU?'Im Duell ohne Powerups':hasP(no)||save[no]>0?EK?.br?'Im Boss Rush gibt es keine neuen':'Nur '+mx+'x pro Runde':nm+' gibt es im Shop','#ffc9dd')}
  if(k==='dash'&&p.dashN>0&&p.dash<=0){use('w');p.dashN--;p.dash=.32;p.vy=0;sfx('dash');puff(p.x,p.y-25,'#7ff0d2',8)}
  if(k==='bell'&&p.bellN>0&&p.bell<=0){use('b');p.bellN--;p.bell=4;sfx('bell')}
  /* Flügelschlag: ein Schub nach oben, danach segelt man. Der Doppelsprung bleibt dabei erhalten */
@@ -859,10 +859,10 @@ function ekStep(d){if(EK.br)return brStep(d);const e=EK,p=P[0],b=BOSS;e.t+=d;if(
  if(e.st==='gate'){if(e.t>2.3&&!e.por)ekGate();if(e.por&&p.x>=e.por.x-14)ekEnter();return}
  if(e.st==='win')ekFall(d);if(e.st==='win'&&e.t>WEND&&mode==='play'){p.why='Der Endkampf ist vorbei';finish()}}
 function ekEnter(){sfx('dash');sfx('bell');if(EK.n||EK.rev)return ekRound(EK.n+1);EK.por=null;EK.fl=1;bossShow(3,BOSS.own,true)}
-/* Eine Runde beginnt: neue Strecke ab 0 m, die Powerups sind wieder voll */
+/* Eine Runde beginnt: neue Strecke ab 0 m, die Powerups sind wieder voll. Nur im Boss Rush nicht, dort müssen sie für den ganzen Lauf reichen */
 function ekRound(n){const e=EK,p=P[0],own=BOSS.own,m=mOf(p);e.m+=m;p.bonus+=m;Object.assign(e,{n,st:'gal',t:0,por:null,kb:null,dk:0,ab:null,abT:n===3?4:5.5,abN:0,gh:[],say:null,fl:1});
  newLevel(rs(),2+n);BOSS={...mkBoss(3,own,EKG[n-1]),y:300,x:W*.4,st:n};ekFresh(p);if(n===3)GOD.alles(1)}
-function ekFresh(p){Object.assign(p,{x:0,y:410,vx:baseV(0),vy:0,h:52,jumps:0,ground:true,on:null,off:false,launch:false,dash:0,bell:0,wing:0,buf:0,coy:0,combo:0,ct:0,got:new Set,near:new Set,min:new Map,dashN:perRun('w'),bellN:perRun('b'),wingN:perRun('l')});
+function ekFresh(p){Object.assign(p,{x:0,y:410,vx:baseV(0),vy:0,h:52,jumps:0,ground:true,on:null,off:false,launch:false,dash:0,bell:0,wing:0,buf:0,coy:0,combo:0,ct:0,got:new Set,near:new Set,min:new Map},EK?.br?{}:{dashN:perRun('w'),bellN:perRun('b'),wingN:perRun('l')});
  fx=[];camX=-W*.16;time=0;count=3;endT=0}
 /* Fähigkeiten: Kuromu nutzt immer nur eine zugleich, jede wird vorher angesagt. Die letzten fünf gehören Sozoru: schoepf = die Welt entsteht erst
    kurz vor dem Läufer, feder = schwerelos, puppen = Marionetten alter Bosse, die nie treffen, beben = die Welt wackelt, spiegel = alles läuft andersherum. Zwei in einer Klammer wirken zugleich. dunkel = er frisst das Licht, zeit = Zeitlupe,
@@ -2730,7 +2730,7 @@ function brHud(e,sm){const b=BOSS,k=e.k,x=sm?W-18:W/2,y=sm?90:28,al=sm?'right':'
  if(e.st==='dark')return;txt(BSN[b.l],x,y,sm?17:20,BC[b.l],al);
  if(k<3)txt(b.won?'Besiegt!':b.out?'Gestürzt!':tsd(mOf(b))+' m',x,y+20,sm?14:15,b.won?'#7ff0d2':'#fff3e2',al);
  if(k>3){const l=e.st==='br'?7-k:6-k;for(let i=0;i<3;i++){star(sm?W-74+i*24:W/2-26+i*26,y+18,10,4.6,5);fill(i<l?k===6?'#ff7a3a':'#ffd76b':'#2a1160');ink('#14041f',2)}}
- if(count>0){const l=W<700;txt(k<4?'Boss '+(k+1):['Runde 1 von 3','Runde 2 von 3','Runde 3 von 3'][k-4],W/2,l?92:84,l?26:34,BC[b.l],'center');if(e.hp<3)txt(e.hp===2?'Noch zwei Herzen':'Dein letztes Herz!',W/2,l?232:236,l?22:26,'#ff8a9a','center')}}
+ if(count>0){const l=W<700;txt(k<4?'Boss '+(k+1):['Runde 1 von 3','Runde 2 von 3','Runde 3 von 3'][k-4],W/2,l?92:84,l?26:34,BC[b.l],'center');if(!k&&e.hp===3)txt('Deine Powerups müssen für alle Bosse reichen',W/2,l?232:236,l?17:22,'#7ff0d2','center');if(e.hp<3)txt(e.hp===2?'Noch zwei Herzen':'Dein letztes Herz!',W/2,l?232:236,l?22:26,'#ff8a9a','center')}}
 /* Der Unbekannte: ein Umhang aus Nachthimmel, statt eines Kopfes ein schwarzes Loch mit einem Auge. Nach dem Sturz fällt er in sich zusammen */
 function bossGal(b,al){const t=flat?1.3:time,B=BOS[3],o=b.out||0,z=B.z*(o?Math.max(.02,1-o*.75):1),st=b.st||1;g.save();g.globalAlpha=al;g.translate(b.x,b.y-(o?70*Math.min(1,o):0));if(b.hurt>0&&!flat)g.translate(Math.sin(t*70)*7*b.hurt,Math.cos(t*61)*5*b.hurt);if(o)g.rotate(o*o*5);g.scale(z,z);g.lineJoin=g.lineCap='round';const hx=0,hy=-60,sw=Math.sin(t*2.2)*3,sv=Math.sin(t*2.2-1)*4;
  glow(0,-34,92,st>2?'#ff2f8a':'#8a3dff','77');glow(hx,hy,48,'#ffb0e0','88');
